@@ -10,6 +10,18 @@
 <p align="center">
 <a href="https://mcptry.com/servers/io.github.bauerpawel/dockyard"><img src="https://mcptry.com/badge/io.github.bauerpawel/dockyard" alt="mcptry"></a>
 <a href="https://mcpservers.org/servers/bauerpawel/dockyard"><img src="https://mcpservers.org/badge.svg" alt="mcpservers"></a>
+<a href="https://boternity.com/mcp-index/server?name=io.github.bauerpawel%2Fdockyard#clients">
+  <img src="https://boternity.com/mcp-index/badge.svg?name=io.github.bauerpawel%2Fdockyard&client=claude" alt="Works with Claude">
+</a>
+<a href="https://boternity.com/mcp-index/server?name=io.github.bauerpawel%2Fdockyard#clients">
+  <img src="https://boternity.com/mcp-index/badge.svg?name=io.github.bauerpawel%2Fdockyard&client=chatgpt" alt="Works with ChatGPT">
+</a>
+<a href="https://boternity.com/mcp-index/server?name=io.github.bauerpawel%2Fdockyard#clients">
+  <img src="https://boternity.com/mcp-index/badge.svg?name=io.github.bauerpawel%2Fdockyard&client=cursor" alt="Works with Cursor">
+</a>
+<a href="https://boternity.com/mcp-index/server?name=io.github.bauerpawel%2Fdockyard#clients">
+  <img src="https://boternity.com/mcp-index/badge.svg?name=io.github.bauerpawel%2Fdockyard&client=vscode" alt="Works with VS Code">
+</a>
 </p>
 <p align="center">
 A set of 790+ <a href="https://www.portainer.io/">Portainer</a> app templates (v3 format), plus a browsable static website ("Dockyard") for finding them.
