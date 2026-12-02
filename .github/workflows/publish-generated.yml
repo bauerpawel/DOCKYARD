@@ -122,7 +122,18 @@ jobs:
 
       - name: Move the branch to the tested commit
         if: steps.stage.outcome == 'success'
-        run: git push origin "HEAD:$GITHUB_REF"
+        # Branch protection may not see the statuses recorded a moment ago and refuse the push (GH006).
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if git push origin "HEAD:$GITHUB_REF"; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 5 ]; then
+              sleep 15
+            fi
+          done
+          echo "::error::$GITHUB_REF refused the tested commit 5 times."
+          exit 1
 
       - name: Delete the staging branch
         if: always() && steps.stage.outcome == 'success'
