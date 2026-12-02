@@ -192,7 +192,8 @@ Two scheduled GitHub Actions workflows handle both cadences automatically (see [
 Both build with a read-only token and the hash-pinned packages in `requirements/build.txt`. A separate job
 (`publish-generated.yml`) runs no Python packages and commits only the generated files. `main` requires the
 `test (3.14)` and `audit` checks, so the job pushes the commit to a temporary `publish/*` branch, runs the
-tests there, records the passed jobs as commit statuses and only then moves `main` to that commit.
+tests there, records the passed jobs as commit statuses and only then moves `main` to that commit. It tries
+that last push up to five times, because branch protection can take a moment to see the new statuses.
 
 Run `python -m gallery fetch-metadata` locally any time you want an out-of-band refresh.
 
