@@ -1,4 +1,11 @@
 {
+  "2fauth/2fauth": {
+    "description": "A web app to manage your Two-Factor Authentication (2FA) accounts and generate their security codes",
+    "docker_hub_url": "https://hub.docker.com/r/2fauth/2fauth",
+    "fetched_at": "2026-12-02T01:48:25.316758+00:00",
+    "pull_count": 2922447,
+    "star_count": 19
+  },
   "aaronleopold/stump": {
     "description": "A free and open source comics, manga and digital book server with OPDS support",
     "docker_hub_url": "https://hub.docker.com/r/aaronleopold/stump",
@@ -9,15 +16,15 @@
   "adguard/adguardhome": {
     "description": "Network-wide ads & trackers blocking DNS server",
     "docker_hub_url": "https://hub.docker.com/r/adguard/adguardhome",
-    "fetched_at": "2026-11-01T12:57:48.646090+00:00",
-    "pull_count": 200839172,
-    "star_count": 1434
+    "fetched_at": "2026-12-02T01:48:25.524819+00:00",
+    "pull_count": 210030611,
+    "star_count": 1440
   },
   "agentejo/cockpit": {
     "description": "API first / headless CMS",
     "docker_hub_url": "https://hub.docker.com/r/agentejo/cockpit",
-    "fetched_at": "2026-11-01T12:57:59.444296+00:00",
-    "pull_count": 1859138,
+    "fetched_at": "2026-12-02T01:48:38.290248+00:00",
+    "pull_count": 1864215,
     "star_count": 27
   },
   "alankent/gsd": {
@@ -34,12 +41,19 @@
     "pull_count": 49359875,
     "star_count": 161
   },
+  "alextselegidis/easyappointments": {
+    "description": "Easy!Appointments is a widely used, open source, online appointment scheduler application. ",
+    "docker_hub_url": "https://hub.docker.com/r/alextselegidis/easyappointments",
+    "fetched_at": "2026-12-02T01:48:50.103100+00:00",
+    "pull_count": 176460,
+    "star_count": 26
+  },
   "amir20/dozzle": {
     "description": "Dozzle is a real-time log viewer for docker containers.",
     "docker_hub_url": "https://hub.docker.com/r/amir20/dozzle",
-    "fetched_at": "2026-11-01T12:58:07.411784+00:00",
-    "pull_count": 359166556,
-    "star_count": 149
+    "fetched_at": "2026-12-02T01:48:48.032185+00:00",
+    "pull_count": 370649899,
+    "star_count": 153
   },
   "amruthpillai/reactive-resume": {
     "description": "A free and open-source resume builder that simplifies managing your resume.",
@@ -48,25 +62,53 @@
     "pull_count": 5068275,
     "star_count": 60
   },
+  "apache/answer": {
+    "description": "Apache Answer",
+    "docker_hub_url": "https://hub.docker.com/r/apache/answer",
+    "fetched_at": "2026-12-02T01:48:27.198818+00:00",
+    "pull_count": 3977975,
+    "star_count": 8
+  },
+  "apache/couchdb": {
+    "description": "Unofficial convenience binaries for CouchDB, the RESTful document-oriented database",
+    "docker_hub_url": "https://hub.docker.com/r/apache/couchdb",
+    "fetched_at": "2026-12-02T01:48:40.359659+00:00",
+    "pull_count": 65533620,
+    "star_count": 27
+  },
+  "apache/kafka": {
+    "description": "Apache Kafka",
+    "docker_hub_url": "https://hub.docker.com/r/apache/kafka",
+    "fetched_at": "2026-12-02T01:48:27.620333+00:00",
+    "pull_count": 61402611,
+    "star_count": 226
+  },
   "appwrite/appwrite": {
     "description": "End to end backend server for frontend and mobile apps. \ud83d\udc69\u200d\ud83d\udcbb\ud83d\udc68\u200d\ud83d\udcbb",
     "docker_hub_url": "https://hub.docker.com/r/appwrite/appwrite",
-    "fetched_at": "2026-11-01T12:57:50.417026+00:00",
-    "pull_count": 10735630,
-    "star_count": 83
+    "fetched_at": "2026-12-02T01:48:28.032331+00:00",
+    "pull_count": 10879526,
+    "star_count": 84
   },
   "archivebox/archivebox": {
     "description": "Official Docker image for the ArchiveBox self-hosted internet archiving tool.",
     "docker_hub_url": "https://hub.docker.com/r/archivebox/archivebox",
-    "fetched_at": "2026-11-01T12:57:50.857590+00:00",
-    "pull_count": 13925163,
+    "fetched_at": "2026-12-02T01:48:28.462101+00:00",
+    "pull_count": 15097175,
     "star_count": 99
+  },
+  "athou/commafeed": {
+    "description": "Google Reader inspired self-hosted personal RSS reader.",
+    "docker_hub_url": "https://hub.docker.com/r/athou/commafeed",
+    "fetched_at": "2026-12-02T01:48:39.327644+00:00",
+    "pull_count": 921157,
+    "star_count": 10
   },
   "authelia/authelia": {
     "description": "The Cloud ready multi-factor authentication portal for your Apps https://www.authelia.com",
     "docker_hub_url": "https://hub.docker.com/r/authelia/authelia",
-    "fetched_at": "2026-11-01T12:57:51.753099+00:00",
-    "pull_count": 86109691,
+    "fetched_at": "2026-12-02T01:48:29.304155+00:00",
+    "pull_count": 88708952,
     "star_count": 214
   },
   "axllent/mailpit": {
@@ -86,15 +128,22 @@
   "b4bz/homer": {
     "description": "A dead simple static HOMe for your servER to keep your services on hand from a simple yaml config.",
     "docker_hub_url": "https://hub.docker.com/r/b4bz/homer",
-    "fetched_at": "2026-11-01T12:58:21.947884+00:00",
-    "pull_count": 45515763,
+    "fetched_at": "2026-12-02T01:49:05.566174+00:00",
+    "pull_count": 46298022,
     "star_count": 204
+  },
+  "barassistant/server": {
+    "description": "Bar assistant is a self hosted application for managing your home bar.",
+    "docker_hub_url": "https://hub.docker.com/r/barassistant/server",
+    "fetched_at": "2026-12-02T01:48:30.148454+00:00",
+    "pull_count": 779379,
+    "star_count": 3
   },
   "baserow/baserow": {
     "description": "All in one docker image for Baserow, open source no-code platform tool and Airtable alternative",
     "docker_hub_url": "https://hub.docker.com/r/baserow/baserow",
-    "fetched_at": "2026-11-01T12:57:52.627974+00:00",
-    "pull_count": 3662196,
+    "fetched_at": "2026-12-02T01:48:30.358252+00:00",
+    "pull_count": 3979891,
     "star_count": 55
   },
   "benbusby/whoogle-search": {
@@ -114,15 +163,15 @@
   "bitwardenrs/server": {
     "description": "[DEPRECATED] The project has been renamed, use vaultwarden/server image",
     "docker_hub_url": "https://hub.docker.com/r/bitwardenrs/server",
-    "fetched_at": "2026-11-01T12:57:53.750446+00:00",
-    "pull_count": 328114357,
-    "star_count": 414
+    "fetched_at": "2026-12-02T01:48:31.412462+00:00",
+    "pull_count": 328148803,
+    "star_count": 412
   },
   "bropat/eufy-security-ws": {
     "description": "Small server wrapper around eufy-security-client library to access it via a WebSocket",
     "docker_hub_url": "https://hub.docker.com/r/bropat/eufy-security-ws",
-    "fetched_at": "2026-11-01T12:58:11.165736+00:00",
-    "pull_count": 2569983,
+    "fetched_at": "2026-12-02T01:48:53.018389+00:00",
+    "pull_count": 2685080,
     "star_count": 12
   },
   "buanet/iobroker": {
@@ -135,9 +184,23 @@
   "bugsink/bugsink": {
     "description": "Bugsink",
     "docker_hub_url": "https://hub.docker.com/r/bugsink/bugsink",
-    "fetched_at": "2026-11-01T12:57:55.502022+00:00",
-    "pull_count": 592798,
+    "fetched_at": "2026-12-02T01:48:33.104079+00:00",
+    "pull_count": 711115,
     "star_count": 0
+  },
+  "bytebase/bytebase": {
+    "description": "Database CI/CD for Developers and DBAs",
+    "docker_hub_url": "https://hub.docker.com/r/bytebase/bytebase",
+    "fetched_at": "2026-12-02T01:48:33.305822+00:00",
+    "pull_count": 5110650,
+    "star_count": 22
+  },
+  "calcom/cal.com": {
+    "description": "The official and verified Cal.com Docker Image",
+    "docker_hub_url": "https://hub.docker.com/r/calcom/cal.com",
+    "fetched_at": "2026-12-02T01:48:33.727076+00:00",
+    "pull_count": 5499301,
+    "star_count": 43
   },
   "cbcrowe/pihole-unbound": {
     "description": null,
@@ -146,6 +209,27 @@
     "pull_count": 2404028,
     "star_count": 67
   },
+  "chatwoot/chatwoot": {
+    "description": "The modern, open source, self-hosted customer support platform. Alternative to Intercom and Zendesk.",
+    "docker_hub_url": "https://hub.docker.com/r/chatwoot/chatwoot",
+    "fetched_at": "2026-12-02T01:48:35.400589+00:00",
+    "pull_count": 11914994,
+    "star_count": 109
+  },
+  "checkmk/check-mk-community": {
+    "description": "Official Checkmk Community (formerly Raw) container image",
+    "docker_hub_url": "https://hub.docker.com/r/checkmk/check-mk-community",
+    "fetched_at": "2026-12-02T01:48:35.602237+00:00",
+    "pull_count": 581334,
+    "star_count": 0
+  },
+  "clickhouse/clickhouse-server": {
+    "description": "ClickHouse is an open-source column-oriented database management system.",
+    "docker_hub_url": "https://hub.docker.com/r/clickhouse/clickhouse-server",
+    "fetched_at": "2026-12-02T01:48:37.063284+00:00",
+    "pull_count": 374606528,
+    "star_count": 282
+  },
   "cloudogu/reveal.js": {
     "description": "The HTML Presentation Framework conveniently usabe via Docker",
     "docker_hub_url": "https://hub.docker.com/r/cloudogu/reveal.js",
@@ -153,26 +237,40 @@
     "pull_count": 9468,
     "star_count": 5
   },
+  "cloudreve/cloudreve": {
+    "description": " Self-hosted file management and sharing system, supports multiple storage providers",
+    "docker_hub_url": "https://hub.docker.com/r/cloudreve/cloudreve",
+    "fetched_at": "2026-12-02T01:48:38.084383+00:00",
+    "pull_count": 1854329,
+    "star_count": 75
+  },
   "cockroachdb/cockroach": {
     "description": "CockroachDB \u2014 Distributed SQL database for always-on customer experiences",
     "docker_hub_url": "https://hub.docker.com/r/cockroachdb/cockroach",
-    "fetched_at": "2026-11-01T12:57:59.664533+00:00",
-    "pull_count": 389448190,
-    "star_count": 164
+    "fetched_at": "2026-12-02T01:48:38.498517+00:00",
+    "pull_count": 390741032,
+    "star_count": 163
   },
   "coderaiser/cloudcmd": {
     "description": "Cloud Commander web based orthodox file manager with console and editor.",
     "docker_hub_url": "https://hub.docker.com/r/coderaiser/cloudcmd",
-    "fetched_at": "2026-11-01T12:57:58.562046+00:00",
-    "pull_count": 88741476,
+    "fetched_at": "2026-12-02T01:48:37.265345+00:00",
+    "pull_count": 88953131,
     "star_count": 78
   },
   "codercom/code-server": {
     "description": "VS Code in the browser",
     "docker_hub_url": "https://hub.docker.com/r/codercom/code-server",
-    "fetched_at": "2026-11-01T12:57:59.882806+00:00",
-    "pull_count": 145551423,
-    "star_count": 592
+    "fetched_at": "2026-12-02T01:48:38.713682+00:00",
+    "pull_count": 146035205,
+    "star_count": 593
+  },
+  "collabora/code": {
+    "description": "Collabora Online Development Edition \u2013 an awesome, Online Office suite image suitable for home use.",
+    "docker_hub_url": "https://hub.docker.com/r/collabora/code",
+    "fetched_at": "2026-12-02T01:48:39.123162+00:00",
+    "pull_count": 126808772,
+    "star_count": 360
   },
   "containrrr/watchtower": {
     "description": "A process for automating Docker container base image updates.",
@@ -181,12 +279,26 @@
     "pull_count": 8243108955,
     "star_count": 1243
   },
+  "copyparty/ac": {
+    "description": "\u21c6\ud83c\udf89 portable file sharing hub (http,ftp,webdav)",
+    "docker_hub_url": "https://hub.docker.com/r/copyparty/ac",
+    "fetched_at": "2026-12-02T01:48:40.152875+00:00",
+    "pull_count": 3003749,
+    "star_count": 21
+  },
   "corentinth/it-tools": {
     "description": "Collection of handy online tools for developers, with great UX as a web app.",
     "docker_hub_url": "https://hub.docker.com/r/corentinth/it-tools",
     "fetched_at": "2026-11-01T12:58:24.350959+00:00",
     "pull_count": 28017383,
     "star_count": 235
+  },
+  "crazymax/diun": {
+    "description": "Docker image update notifier",
+    "docker_hub_url": "https://hub.docker.com/r/crazymax/diun",
+    "fetched_at": "2026-12-02T01:48:44.508916+00:00",
+    "pull_count": 204150047,
+    "star_count": 122
   },
   "crazymax/rtorrent-rutorrent": {
     "description": "rTorrent and ruTorrent Docker image based on Alpine Linux",
@@ -195,26 +307,47 @@
     "pull_count": 4129220,
     "star_count": 47
   },
+  "crocodilestick/calibre-web-automated": {
+    "description": "Calibre-Web but Automated and with tons of New Features! Fully automate and simplify your eBook set ",
+    "docker_hub_url": "https://hub.docker.com/r/crocodilestick/calibre-web-automated",
+    "fetched_at": "2026-12-02T01:48:34.353821+00:00",
+    "pull_count": 10525844,
+    "star_count": 18
+  },
+  "crowdsecurity/crowdsec": {
+    "description": "Crowdsec - An open-source, lightweight agent to detect and respond to bad behaviours.",
+    "docker_hub_url": "https://hub.docker.com/r/crowdsecurity/crowdsec",
+    "fetched_at": "2026-12-02T01:48:40.978527+00:00",
+    "pull_count": 30465875,
+    "star_count": 97
+  },
   "cturra/ntp": {
     "description": "\ud83d\udd52 NTP Server running in a Docker container (without the priviledged flag) ",
     "docker_hub_url": "https://hub.docker.com/r/cturra/ntp",
-    "fetched_at": "2026-11-01T12:57:58.133903+00:00",
-    "pull_count": 13362828,
-    "star_count": 91
+    "fetched_at": "2026-12-02T01:48:36.653112+00:00",
+    "pull_count": 13598898,
+    "star_count": 90
   },
   "datadog/agent": {
     "description": "Docker container for the new Datadog Agent",
     "docker_hub_url": "https://hub.docker.com/r/datadog/agent",
-    "fetched_at": "2026-11-01T12:58:02.782509+00:00",
-    "pull_count": 11307626366,
+    "fetched_at": "2026-12-02T01:48:42.438075+00:00",
+    "pull_count": 11326108863,
     "star_count": 175
   },
   "dbeaver/cloudbeaver": {
     "description": "CloudBeaver Community",
     "docker_hub_url": "https://hub.docker.com/r/dbeaver/cloudbeaver",
-    "fetched_at": "2026-11-01T12:57:58.789415+00:00",
-    "pull_count": 46335968,
-    "star_count": 134
+    "fetched_at": "2026-12-02T01:48:37.470232+00:00",
+    "pull_count": 47236546,
+    "star_count": 135
+  },
+  "dbgate/dbgate": {
+    "description": "Web based UI for managing and exploring SQL database data",
+    "docker_hub_url": "https://hub.docker.com/r/dbgate/dbgate",
+    "fetched_at": "2026-12-02T01:48:43.060999+00:00",
+    "pull_count": 3155143,
+    "star_count": 33
   },
   "delfer/alpine-ftp-server": {
     "description": " Small and flexible docker image with vsftpd server and FTPS TLS support",
@@ -223,46 +356,53 @@
     "pull_count": 5196597,
     "star_count": 66
   },
+  "directus/directus": {
+    "description": "Directus is an open-source headless CMS & API for managing agnostic content.",
+    "docker_hub_url": "https://hub.docker.com/r/directus/directus",
+    "fetched_at": "2026-12-02T01:48:44.086007+00:00",
+    "pull_count": 51483382,
+    "star_count": 178
+  },
   "dockurr/windows": {
     "description": "Windows inside a Docker container.",
     "docker_hub_url": "https://hub.docker.com/r/dockurr/windows",
-    "fetched_at": "2026-11-01T12:58:04.555574+00:00",
-    "pull_count": 3434065,
-    "star_count": 581
+    "fetched_at": "2026-12-02T01:48:45.334640+00:00",
+    "pull_count": 3693338,
+    "star_count": 586
   },
   "documenso/documenso": {
     "description": "The docker image for the Documenso application.",
     "docker_hub_url": "https://hub.docker.com/r/documenso/documenso",
-    "fetched_at": "2026-11-01T12:58:04.775326+00:00",
-    "pull_count": 909618,
+    "fetched_at": "2026-12-02T01:48:45.539342+00:00",
+    "pull_count": 1033150,
     "star_count": 7
   },
   "docuseal/docuseal": {
     "description": "#1 Open Source Document Signing",
     "docker_hub_url": "https://hub.docker.com/r/docuseal/docuseal",
-    "fetched_at": "2026-11-01T12:58:04.994204+00:00",
-    "pull_count": 2736812,
+    "fetched_at": "2026-12-02T01:48:45.740412+00:00",
+    "pull_count": 3104937,
     "star_count": 18
   },
   "dokku/dokku": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/dokku/dokku",
-    "fetched_at": "2026-11-01T12:58:05.432085+00:00",
-    "pull_count": 439770,
+    "fetched_at": "2026-12-02T01:48:46.152347+00:00",
+    "pull_count": 450726,
     "star_count": 15
   },
   "dolibarr/dolibarr": {
     "description": "Docker image for Dolibarr ERP CRM Open source web suite.",
     "docker_hub_url": "https://hub.docker.com/r/dolibarr/dolibarr",
-    "fetched_at": "2026-11-01T12:58:05.874262+00:00",
-    "pull_count": 1296148,
-    "star_count": 44
+    "fetched_at": "2026-12-02T01:48:46.565218+00:00",
+    "pull_count": 1543446,
+    "star_count": 45
   },
   "donetick/donetick": {
     "description": "Donetick An open-source, user-friendly app for managing tasks and chores",
     "docker_hub_url": "https://hub.docker.com/r/donetick/donetick",
-    "fetched_at": "2026-11-01T12:58:06.534033+00:00",
-    "pull_count": 2126752,
+    "fetched_at": "2026-12-02T01:48:47.198171+00:00",
+    "pull_count": 2458028,
     "star_count": 3
   },
   "dpage/pgadmin4": {
@@ -280,17 +420,66 @@
     "star_count": 676
   },
   "drumsergio/cashpilot": {
-    "description": "Self-hosted dashboard that runs passive-income services in Docker and tracks what they earn",
+    "description": "Every earner, every box, one view. Self-hosted dashboard for bandwidth, DePIN and mining earners",
     "docker_hub_url": "https://hub.docker.com/r/drumsergio/cashpilot",
-    "fetched_at": "2026-11-01T12:57:56.816511+00:00",
-    "pull_count": 63258,
+    "fetched_at": "2026-12-02T01:48:34.986654+00:00",
+    "pull_count": 96741,
     "star_count": 1
+  },
+  "dullage/flatnotes": {
+    "description": "A database-less note taking web app that utilises a flat folder of markdown files for storage.",
+    "docker_hub_url": "https://hub.docker.com/r/dullage/flatnotes",
+    "fetched_at": "2026-12-02T01:48:56.129318+00:00",
+    "pull_count": 2565208,
+    "star_count": 7
+  },
+  "dumbwareio/dumbdrop": {
+    "description": "A stupid simple file upload app. No read, only write.",
+    "docker_hub_url": "https://hub.docker.com/r/dumbwareio/dumbdrop",
+    "fetched_at": "2026-12-02T01:48:49.487237+00:00",
+    "pull_count": 525692,
+    "star_count": 2
+  },
+  "dxflrs/garage": {
+    "description": "S3-compatible object store for small self-hosted geo-distributed deployments",
+    "docker_hub_url": "https://hub.docker.com/r/dxflrs/garage",
+    "fetched_at": "2026-12-02T01:48:58.243009+00:00",
+    "pull_count": 14693650,
+    "star_count": 60
+  },
+  "espocrm/espocrm": {
+    "description": "LEGACY. Use the Docker Official Image: hub.docker.com/_/espocrm",
+    "docker_hub_url": "https://hub.docker.com/r/espocrm/espocrm",
+    "fetched_at": "2026-12-02T01:48:52.603081+00:00",
+    "pull_count": 3244671,
+    "star_count": 39
+  },
+  "etherpad/etherpad": {
+    "description": "This is the Etherpad image from the development team.",
+    "docker_hub_url": "https://hub.docker.com/r/etherpad/etherpad",
+    "fetched_at": "2026-12-02T01:48:52.808215+00:00",
+    "pull_count": 16696967,
+    "star_count": 57
+  },
+  "evcc/evcc": {
+    "description": "evcc - smart charging | open source energy management",
+    "docker_hub_url": "https://hub.docker.com/r/evcc/evcc",
+    "fetched_at": "2026-12-02T01:48:53.216763+00:00",
+    "pull_count": 6975873,
+    "star_count": 37
+  },
+  "factoriotools/factorio": {
+    "description": "Create a Factorio server to play with friends. ",
+    "docker_hub_url": "https://hub.docker.com/r/factoriotools/factorio",
+    "fetched_at": "2026-12-02T01:48:53.427389+00:00",
+    "pull_count": 30019058,
+    "star_count": 229
   },
   "failed2run/dashmachine": {
     "description": "rmountjoy/dashmachine build for ARM32/ARM64/AMD64.",
     "docker_hub_url": "https://hub.docker.com/r/failed2run/dashmachine",
-    "fetched_at": "2026-11-01T12:58:02.332662+00:00",
-    "pull_count": 4869606,
+    "fetched_at": "2026-12-02T01:48:42.020034+00:00",
+    "pull_count": 4870600,
     "star_count": 2
   },
   "fallenbagel/jellyseerr": {
@@ -303,30 +492,51 @@
   "favonia/cloudflare-ddns": {
     "description": "\ud83c\udf1f A small, feature-rich, and robust Cloudflare DDNS updater",
     "docker_hub_url": "https://hub.docker.com/r/favonia/cloudflare-ddns",
-    "fetched_at": "2026-11-01T12:57:59.005818+00:00",
-    "pull_count": 13357965,
-    "star_count": 39
+    "fetched_at": "2026-12-02T01:48:37.674980+00:00",
+    "pull_count": 14818894,
+    "star_count": 40
   },
   "felddy/foundryvtt": {
     "description": "An easy-to-deploy containerized Foundry Virtual Tabletop server.",
     "docker_hub_url": "https://hub.docker.com/r/felddy/foundryvtt",
-    "fetched_at": "2026-11-01T12:58:14.250273+00:00",
-    "pull_count": 30858467,
+    "fetched_at": "2026-12-02T01:48:57.180873+00:00",
+    "pull_count": 31188441,
     "star_count": 97
   },
   "filebrowser/filebrowser": {
     "description": "Middleware or standalone app that provides a web-based file manager within a specified directory.",
     "docker_hub_url": "https://hub.docker.com/r/filebrowser/filebrowser",
-    "fetched_at": "2026-11-01T12:58:12.277081+00:00",
-    "pull_count": 195663055,
+    "fetched_at": "2026-12-02T01:48:54.688871+00:00",
+    "pull_count": 203635301,
     "star_count": 623
   },
   "fireflyiii/core": {
     "description": "Official Firefly III image",
     "docker_hub_url": "https://hub.docker.com/r/fireflyiii/core",
-    "fetched_at": "2026-11-01T12:58:12.716459+00:00",
-    "pull_count": 31300857,
-    "star_count": 128
+    "fetched_at": "2026-12-02T01:48:55.307525+00:00",
+    "pull_count": 32748896,
+    "star_count": 129
+  },
+  "flagsmith/flagsmith": {
+    "description": "Flagsmith is an open source, fully featured, Feature Flag and Remote Config service.",
+    "docker_hub_url": "https://hub.docker.com/r/flagsmith/flagsmith",
+    "fetched_at": "2026-12-02T01:48:55.723511+00:00",
+    "pull_count": 7718546,
+    "star_count": 2
+  },
+  "fnsys/dockhand": {
+    "description": "Docker management, https://dockhand.pro",
+    "docker_hub_url": "https://hub.docker.com/r/fnsys/dockhand",
+    "fetched_at": "2026-12-02T01:48:45.129715+00:00",
+    "pull_count": 19248399,
+    "star_count": 40
+  },
+  "frappe/erpnext": {
+    "description": "ERPNext - Free and Open Source Enterprise Resource Planning (ERP).",
+    "docker_hub_url": "https://hub.docker.com/r/frappe/erpnext",
+    "fetched_at": "2026-12-02T01:48:52.390373+00:00",
+    "pull_count": 6411485,
+    "star_count": 109
   },
   "frooodle/s-pdf": {
     "description": "Stirling PDF - Local hosted web based PDF editor",
@@ -335,39 +545,60 @@
     "pull_count": 20852561,
     "star_count": 237
   },
+  "getfider/fider": {
+    "description": "A platform to collect and prioritize customer feedback. Visit https://fider.io to learn more.",
+    "docker_hub_url": "https://hub.docker.com/r/getfider/fider",
+    "fetched_at": "2026-12-02T01:48:54.481248+00:00",
+    "pull_count": 13888247,
+    "star_count": 8
+  },
   "gitea/gitea": {
     "description": "Gitea: Git with a cup of tea - A painless self-hosted Git service.",
     "docker_hub_url": "https://hub.docker.com/r/gitea/gitea",
-    "fetched_at": "2026-11-01T12:58:16.008223+00:00",
-    "pull_count": 392870028,
-    "star_count": 1063
+    "fetched_at": "2026-12-02T01:48:59.279405+00:00",
+    "pull_count": 398148361,
+    "star_count": 1067
   },
   "gitlab/gitlab-ce": {
     "description": "GitLab Community Edition docker image based on the Omnibus package",
     "docker_hub_url": "https://hub.docker.com/r/gitlab/gitlab-ce",
-    "fetched_at": "2026-11-01T12:58:16.444088+00:00",
-    "pull_count": 390732449,
-    "star_count": 4469
+    "fetched_at": "2026-12-02T01:48:59.692028+00:00",
+    "pull_count": 393133163,
+    "star_count": 4473
   },
   "glanceapp/glance": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/glanceapp/glance",
-    "fetched_at": "2026-11-01T12:58:16.881975+00:00",
-    "pull_count": 9847439,
+    "fetched_at": "2026-12-02T01:49:00.104787+00:00",
+    "pull_count": 11061082,
     "star_count": 9
   },
+  "glitchtip/glitchtip": {
+    "description": "Open source application monitoring. Sentry-compatible error collection, uptime, and performance.",
+    "docker_hub_url": "https://hub.docker.com/r/glitchtip/glitchtip",
+    "fetched_at": "2026-12-02T01:49:00.312838+00:00",
+    "pull_count": 9889991,
+    "star_count": 30
+  },
+  "glpi/glpi": {
+    "description": "GLPI is a Free Asset and IT Management Software package",
+    "docker_hub_url": "https://hub.docker.com/r/glpi/glpi",
+    "fetched_at": "2026-12-02T01:49:00.528561+00:00",
+    "pull_count": 2141077,
+    "star_count": 44
+  },
   "gotenberg/gotenberg": {
-    "description": "A Docker-based API for converting documents to PDF",
+    "description": "A developer-friendly API for converting many document formats into PDF files, and more!",
     "docker_hub_url": "https://hub.docker.com/r/gotenberg/gotenberg",
-    "fetched_at": "2026-11-01T12:58:17.318874+00:00",
-    "pull_count": 102090345,
-    "star_count": 52
+    "fetched_at": "2026-12-02T01:49:00.947720+00:00",
+    "pull_count": 112842403,
+    "star_count": 53
   },
   "gotify/server-arm7": {
     "description": "a simple server for sending and receiving messages",
     "docker_hub_url": "https://hub.docker.com/r/gotify/server-arm7",
-    "fetched_at": "2026-11-01T12:58:17.538904+00:00",
-    "pull_count": 1599975,
+    "fetched_at": "2026-12-02T01:49:01.157398+00:00",
+    "pull_count": 1616721,
     "star_count": 3
   },
   "gotson/komga": {
@@ -380,22 +611,29 @@
   "grafana/grafana": {
     "description": "The official Grafana docker container",
     "docker_hub_url": "https://hub.docker.com/r/grafana/grafana",
-    "fetched_at": "2026-11-01T12:58:17.974613+00:00",
-    "pull_count": 5374355396,
-    "star_count": 3592
+    "fetched_at": "2026-12-02T01:49:01.785343+00:00",
+    "pull_count": 5410740010,
+    "star_count": 3598
+  },
+  "grafana/loki": {
+    "description": "Loki - Cloud Native Log Aggregation by Grafana",
+    "docker_hub_url": "https://hub.docker.com/r/grafana/loki",
+    "fetched_at": "2026-12-02T01:49:01.570194+00:00",
+    "pull_count": 4835618044,
+    "star_count": 338
   },
   "gregyankovoy/chowdown": {
     "description": "chowdown.io alpine container",
     "docker_hub_url": "https://hub.docker.com/r/gregyankovoy/chowdown",
-    "fetched_at": "2026-11-01T12:57:57.471923+00:00",
-    "pull_count": 1229155,
+    "fetched_at": "2026-12-02T01:48:36.017379+00:00",
+    "pull_count": 1231800,
     "star_count": 3
   },
   "gristlabs/grist-oss": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/gristlabs/grist-oss",
-    "fetched_at": "2026-11-01T12:58:18.409574+00:00",
-    "pull_count": 285416,
+    "fetched_at": "2026-12-02T01:49:02.216477+00:00",
+    "pull_count": 328052,
     "star_count": 0
   },
   "haugene/transmission-openvpn": {
@@ -408,9 +646,9 @@
   "headscale/headscale": {
     "description": "Official images for Headscale - an open source implementation of the Tailscale control server",
     "docker_hub_url": "https://hub.docker.com/r/headscale/headscale",
-    "fetched_at": "2026-11-01T12:58:19.949770+00:00",
-    "pull_count": 6741549,
-    "star_count": 112
+    "fetched_at": "2026-12-02T01:49:03.682901+00:00",
+    "pull_count": 7850108,
+    "star_count": 113
   },
   "hkotel/mealie": {
     "description": "A Self Hosted Recipe Manager",
@@ -422,15 +660,15 @@
   "homebridge/homebridge": {
     "description": "Docker Homebridge - HomeKit support for the impatient using Docker on x86_64 and rPi arm / aarch64.",
     "docker_hub_url": "https://hub.docker.com/r/homebridge/homebridge",
-    "fetched_at": "2026-11-01T12:58:21.495688+00:00",
-    "pull_count": 15055871,
+    "fetched_at": "2026-12-02T01:49:05.139875+00:00",
+    "pull_count": 16033309,
     "star_count": 106
   },
   "housewrecker/gaps": {
     "description": "Search your movies and find missing movies from MovieDB collections.",
     "docker_hub_url": "https://hub.docker.com/r/housewrecker/gaps",
-    "fetched_at": "2026-11-01T12:58:14.909034+00:00",
-    "pull_count": 10937063,
+    "fetched_at": "2026-12-02T01:48:58.031901+00:00",
+    "pull_count": 10960835,
     "star_count": 23
   },
   "hrfee/jfa-go": {
@@ -443,8 +681,8 @@
   "hurlenko/aria2-ariang": {
     "description": "Aria2 + AriaNg webui inside a docker container",
     "docker_hub_url": "https://hub.docker.com/r/hurlenko/aria2-ariang",
-    "fetched_at": "2026-11-01T12:57:51.307348+00:00",
-    "pull_count": 1055835,
+    "fetched_at": "2026-12-02T01:48:28.885264+00:00",
+    "pull_count": 1130495,
     "star_count": 44
   },
   "instantlinux/nut-upsd": {
@@ -520,8 +758,8 @@
   "justarchi/archisteamfarm": {
     "description": "C# application with primary purpose of farming Steam cards from multiple accounts simultaneously.",
     "docker_hub_url": "https://hub.docker.com/r/justarchi/archisteamfarm",
-    "fetched_at": "2026-11-01T12:57:50.636859+00:00",
-    "pull_count": 8499511,
+    "fetched_at": "2026-12-02T01:48:28.246722+00:00",
+    "pull_count": 8650080,
     "star_count": 108
   },
   "kartikey31choudhary/reach-me-out": {
@@ -545,47 +783,61 @@
     "pull_count": 1308935,
     "star_count": 13
   },
+  "langgenius/dify-api": {
+    "description": "The Dify.AI Backend Docker Image.",
+    "docker_hub_url": "https://hub.docker.com/r/langgenius/dify-api",
+    "fetched_at": "2026-12-02T01:48:43.672553+00:00",
+    "pull_count": 26705132,
+    "star_count": 77
+  },
+  "library/adminer": {
+    "description": "Database management in a single PHP file.",
+    "docker_hub_url": "https://hub.docker.com/r/library/adminer",
+    "fetched_at": "2026-12-02T01:48:25.938223+00:00",
+    "pull_count": 413476827,
+    "star_count": 982
+  },
   "library/caddy": {
     "description": "Caddy 2 is a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go.",
     "docker_hub_url": "https://hub.docker.com/r/library/caddy",
-    "fetched_at": "2026-11-01T12:57:55.720538+00:00",
-    "pull_count": 756599519,
-    "star_count": 993
+    "fetched_at": "2026-12-02T01:48:33.517679+00:00",
+    "pull_count": 788666206,
+    "star_count": 999
   },
   "library/crate": {
     "description": "CrateDB is an open-source, distributed SQL database empowering you to turn data into business value.",
     "docker_hub_url": "https://hub.docker.com/r/library/crate",
-    "fetched_at": "2026-11-01T12:58:01.229191+00:00",
-    "pull_count": 20444109,
-    "star_count": 229
+    "fetched_at": "2026-12-02T01:48:40.773992+00:00",
+    "pull_count": 20582648,
+    "star_count": 230
   },
   "library/drupal": {
     "description": "Drupal is an open source content management platform powering millions of websites and applications.",
     "docker_hub_url": "https://hub.docker.com/r/library/drupal",
-    "fetched_at": "2026-11-01T12:58:08.068308+00:00",
-    "pull_count": 210658268,
+    "fetched_at": "2026-12-02T01:48:48.659344+00:00",
+    "pull_count": 212203137,
     "star_count": 1088
   },
   "library/eclipse-mosquitto": {
     "description": "Eclipse Mosquitto is an open source message broker which implements MQTT version 5, 3.1.1 and 3.1",
     "docker_hub_url": "https://hub.docker.com/r/library/eclipse-mosquitto",
-    "fetched_at": "2026-11-01T12:58:09.182962+00:00",
-    "pull_count": 692586398,
-    "star_count": 1392
+    "fetched_at": "2026-12-02T01:48:50.309068+00:00",
+    "pull_count": 701419672,
+    "star_count": 1391
   },
   "library/ghost": {
     "description": "Publish by web and email newsletter, with member signups and subscription payments.",
     "docker_hub_url": "https://hub.docker.com/r/library/ghost",
-    "fetched_at": "2026-11-01T12:58:15.566206+00:00",
-    "pull_count": 382188884,
-    "star_count": 1810
+    "fetched_at": "2026-12-02T01:48:58.866608+00:00",
+    "pull_count": 383668877,
+    "star_count": 1811
   },
   "library/httpd": {
     "description": "The Apache HTTP Server Project",
     "docker_hub_url": "https://hub.docker.com/r/library/httpd",
-    "fetched_at": "2026-11-01T12:57:49.983505+00:00",
-    "pull_count": 4751927594,
-    "star_count": 4932
+    "fetched_at": "2026-12-02T01:48:27.405995+00:00",
+    "pull_count": 4764468639,
+    "star_count": 4933
   },
   "library/influxdb": {
     "description": "InfluxDB is the open source time series database built for real-time analytic workloads.",
@@ -639,9 +891,9 @@
   "library/postgres": {
     "description": "The PostgreSQL object-relational database system provides reliability and data integrity.",
     "docker_hub_url": "https://hub.docker.com/r/library/postgres",
-    "fetched_at": "2026-11-01T12:58:03.003196+00:00",
-    "pull_count": 12152925088,
-    "star_count": 15044
+    "fetched_at": "2026-12-02T01:48:42.645452+00:00",
+    "pull_count": 12878420601,
+    "star_count": 15065
   },
   "library/rabbitmq": {
     "description": "RabbitMQ is an open source multi-protocol messaging broker.",
@@ -709,548 +961,548 @@
   "linuxserver/adguardhome-sync": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/adguardhome-sync",
-    "fetched_at": "2026-11-01T12:57:48.875562+00:00",
-    "pull_count": 878499,
-    "star_count": 53
+    "fetched_at": "2026-12-02T01:48:25.732675+00:00",
+    "pull_count": 922650,
+    "star_count": 52
   },
   "linuxserver/airsonic": {
     "description": "An Airsonic container, brought to you by LinuxServer.io.",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/airsonic",
-    "fetched_at": "2026-11-01T12:57:49.320724+00:00",
-    "pull_count": 69249307,
+    "fetched_at": "2026-12-02T01:48:26.352653+00:00",
+    "pull_count": 69268029,
     "star_count": 109
   },
   "linuxserver/airsonic-advanced": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/airsonic-advanced",
-    "fetched_at": "2026-11-01T12:57:49.096587+00:00",
-    "pull_count": 601166,
-    "star_count": 36
+    "fetched_at": "2026-12-02T01:48:26.146015+00:00",
+    "pull_count": 612657,
+    "star_count": 37
   },
   "linuxserver/altus": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/altus",
-    "fetched_at": "2026-11-01T12:57:49.752714+00:00",
-    "pull_count": 73916,
+    "fetched_at": "2026-12-02T01:48:26.775036+00:00",
+    "pull_count": 82452,
     "star_count": 4
   },
   "linuxserver/apprise-api": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/apprise-api",
-    "fetched_at": "2026-11-01T12:57:50.198591+00:00",
-    "pull_count": 10615695,
+    "fetched_at": "2026-12-02T01:48:27.824966+00:00",
+    "pull_count": 10657689,
     "star_count": 20
   },
   "linuxserver/ardour": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/ardour",
-    "fetched_at": "2026-11-01T12:57:51.087555+00:00",
-    "pull_count": 35276,
+    "fetched_at": "2026-12-02T01:48:28.675002+00:00",
+    "pull_count": 39443,
     "star_count": 32
   },
   "linuxserver/audacity": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/audacity",
-    "fetched_at": "2026-11-01T12:57:51.534663+00:00",
-    "pull_count": 70101,
+    "fetched_at": "2026-12-02T01:48:29.094256+00:00",
+    "pull_count": 75541,
     "star_count": 17
   },
   "linuxserver/azahar": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/azahar",
-    "fetched_at": "2026-11-01T12:57:51.974417+00:00",
-    "pull_count": 12812,
+    "fetched_at": "2026-12-02T01:48:29.514702+00:00",
+    "pull_count": 14522,
     "star_count": 0
   },
   "linuxserver/babybuddy": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/babybuddy",
-    "fetched_at": "2026-11-01T12:57:52.194208+00:00",
-    "pull_count": 986736,
+    "fetched_at": "2026-12-02T01:48:29.725833+00:00",
+    "pull_count": 1009416,
     "star_count": 11
   },
   "linuxserver/bambustudio": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/bambustudio",
-    "fetched_at": "2026-11-01T12:57:52.410111+00:00",
-    "pull_count": 301489,
-    "star_count": 10
+    "fetched_at": "2026-12-02T01:48:29.937487+00:00",
+    "pull_count": 316809,
+    "star_count": 11
   },
   "linuxserver/bazarr": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/bazarr",
-    "fetched_at": "2026-11-01T12:57:52.852536+00:00",
-    "pull_count": 478188216,
-    "star_count": 489
+    "fetched_at": "2026-12-02T01:48:30.576763+00:00",
+    "pull_count": 479519305,
+    "star_count": 488
   },
   "linuxserver/beets": {
     "description": "A Beets container, brought to you by LinuxServer.io. ",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/beets",
-    "fetched_at": "2026-11-01T12:57:53.069596+00:00",
-    "pull_count": 50993185,
-    "star_count": 162
+    "fetched_at": "2026-12-02T01:48:30.783462+00:00",
+    "pull_count": 51076555,
+    "star_count": 164
   },
   "linuxserver/bitcoin-knots": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/bitcoin-knots",
-    "fetched_at": "2026-11-01T12:57:53.530884+00:00",
-    "pull_count": 29732,
+    "fetched_at": "2026-12-02T01:48:31.202908+00:00",
+    "pull_count": 34152,
     "star_count": 2
   },
   "linuxserver/blade-of-agony": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/blade-of-agony",
-    "fetched_at": "2026-11-01T12:57:53.973725+00:00",
-    "pull_count": 13257,
+    "fetched_at": "2026-12-02T01:48:31.623000+00:00",
+    "pull_count": 15222,
     "star_count": 0
   },
   "linuxserver/blender": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/blender",
-    "fetched_at": "2026-11-01T12:57:54.191708+00:00",
-    "pull_count": 21589183,
+    "fetched_at": "2026-12-02T01:48:31.833788+00:00",
+    "pull_count": 21609971,
     "star_count": 43
   },
   "linuxserver/boinc": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/boinc",
-    "fetched_at": "2026-11-01T12:57:54.406695+00:00",
-    "pull_count": 1221319,
-    "star_count": 38
+    "fetched_at": "2026-12-02T01:48:32.042384+00:00",
+    "pull_count": 1229825,
+    "star_count": 39
   },
   "linuxserver/booksonic": {
     "description": "A Booksonic container, brought to you by LinuxServer.io.",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/booksonic",
-    "fetched_at": "2026-11-01T12:57:54.627946+00:00",
-    "pull_count": 50792449,
+    "fetched_at": "2026-12-02T01:48:32.250208+00:00",
+    "pull_count": 50802801,
     "star_count": 85
   },
   "linuxserver/bookstack": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/bookstack",
-    "fetched_at": "2026-11-01T12:57:54.846031+00:00",
-    "pull_count": 75159272,
+    "fetched_at": "2026-12-02T01:48:32.461036+00:00",
+    "pull_count": 75406166,
     "star_count": 350
   },
   "linuxserver/brave": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/brave",
-    "fetched_at": "2026-11-01T12:57:55.069660+00:00",
-    "pull_count": 174345,
+    "fetched_at": "2026-12-02T01:48:32.667672+00:00",
+    "pull_count": 195516,
     "star_count": 5
   },
   "linuxserver/budge": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/budge",
-    "fetched_at": "2026-11-01T12:57:55.285654+00:00",
-    "pull_count": 88523,
+    "fetched_at": "2026-12-02T01:48:32.886311+00:00",
+    "pull_count": 91650,
     "star_count": 13
   },
   "linuxserver/calibre": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/calibre",
-    "fetched_at": "2026-11-01T12:57:55.936342+00:00",
-    "pull_count": 51602063,
+    "fetched_at": "2026-12-02T01:48:33.931568+00:00",
+    "pull_count": 51896038,
     "star_count": 370
   },
   "linuxserver/calibre-web": {
     "description": "A Calibre-Web container, brought to you by LinuxServer.io.",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/calibre-web",
-    "fetched_at": "2026-11-01T12:57:56.153153+00:00",
-    "pull_count": 203311202,
-    "star_count": 954
+    "fetched_at": "2026-12-02T01:48:34.140163+00:00",
+    "pull_count": 203810840,
+    "star_count": 956
   },
   "linuxserver/calligra": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/calligra",
-    "fetched_at": "2026-11-01T12:57:56.373439+00:00",
-    "pull_count": 54667,
+    "fetched_at": "2026-12-02T01:48:34.562917+00:00",
+    "pull_count": 58252,
     "star_count": 1
   },
   "linuxserver/cardigann": {
     "description": "A cardigann container, brought to you by LinuxServer.io. ",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/cardigann",
-    "fetched_at": "2026-11-01T12:57:56.596886+00:00",
-    "pull_count": 19211827,
+    "fetched_at": "2026-12-02T01:48:34.777848+00:00",
+    "pull_count": 19214174,
     "star_count": 30
   },
   "linuxserver/changedetection.io": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/changedetection.io",
-    "fetched_at": "2026-11-01T12:57:57.031091+00:00",
-    "pull_count": 780553,
+    "fetched_at": "2026-12-02T01:48:35.195837+00:00",
+    "pull_count": 804471,
     "star_count": 56
   },
   "linuxserver/chrome": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/chrome",
-    "fetched_at": "2026-11-01T12:57:57.696079+00:00",
-    "pull_count": 144579,
+    "fetched_at": "2026-12-02T01:48:36.226084+00:00",
+    "pull_count": 168189,
     "star_count": 12
   },
   "linuxserver/chromium": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/chromium",
-    "fetched_at": "2026-11-01T12:57:57.911249+00:00",
-    "pull_count": 824719,
+    "fetched_at": "2026-12-02T01:48:36.438441+00:00",
+    "pull_count": 891614,
     "star_count": 53
   },
   "linuxserver/codiad": {
     "description": "A Codiad container, brought to you by LinuxServer.io. ",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/codiad",
-    "fetched_at": "2026-11-01T12:58:00.098579+00:00",
-    "pull_count": 2402109,
+    "fetched_at": "2026-12-02T01:48:38.919207+00:00",
+    "pull_count": 2410858,
     "star_count": 24
   },
   "linuxserver/cops": {
     "description": "A COPS container, brought to you by LinuxServer.io. ",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/cops",
-    "fetched_at": "2026-11-01T12:58:00.774784+00:00",
-    "pull_count": 22730019,
+    "fetched_at": "2026-12-02T01:48:39.953784+00:00",
+    "pull_count": 22749085,
     "star_count": 97
   },
   "linuxserver/couchpotato": {
     "description": "A CouchPotato container, brought to you by LinuxServer.io. ",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/couchpotato",
-    "fetched_at": "2026-11-01T12:58:01.005382+00:00",
-    "pull_count": 149851449,
+    "fetched_at": "2026-12-02T01:48:40.569449+00:00",
+    "pull_count": 149871991,
     "star_count": 390
   },
   "linuxserver/cura": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/cura",
-    "fetched_at": "2026-11-01T12:58:01.673545+00:00",
-    "pull_count": 43282,
+    "fetched_at": "2026-12-02T01:48:41.391814+00:00",
+    "pull_count": 46821,
     "star_count": 5
   },
   "linuxserver/daapd": {
     "description": "A Forked-daapd container, brought to you by LinuxServer.io. ",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/daapd",
-    "fetched_at": "2026-11-01T12:58:01.891456+00:00",
-    "pull_count": 7649710,
+    "fetched_at": "2026-12-02T01:48:41.606375+00:00",
+    "pull_count": 7666020,
     "star_count": 70
   },
   "linuxserver/darktable": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/darktable",
-    "fetched_at": "2026-11-01T12:58:02.115310+00:00",
-    "pull_count": 325673,
-    "star_count": 21
+    "fetched_at": "2026-12-02T01:48:41.810671+00:00",
+    "pull_count": 333251,
+    "star_count": 20
   },
   "linuxserver/davos": {
     "description": "A Davos container, brought to you by LinuxServer.io. ",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/davos",
-    "fetched_at": "2026-11-01T12:58:03.223282+00:00",
-    "pull_count": 4725320,
+    "fetched_at": "2026-12-02T01:48:42.854494+00:00",
+    "pull_count": 4729521,
     "star_count": 43
   },
   "linuxserver/ddclient": {
     "description": "A ddclient container, brought to you by LinuxServer.io.",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/ddclient",
-    "fetched_at": "2026-11-01T12:58:03.448888+00:00",
-    "pull_count": 82458737,
+    "fetched_at": "2026-12-02T01:48:43.266908+00:00",
+    "pull_count": 82519572,
     "star_count": 186
   },
   "linuxserver/deluge": {
     "description": "A Deluge container, brought to you by LinuxServer.io. ",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/deluge",
-    "fetched_at": "2026-11-01T12:58:03.672883+00:00",
-    "pull_count": 333183507,
+    "fetched_at": "2026-12-02T01:48:43.467642+00:00",
+    "pull_count": 333440171,
     "star_count": 607
   },
   "linuxserver/digikam": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/digikam",
-    "fetched_at": "2026-11-01T12:58:03.897462+00:00",
-    "pull_count": 511957,
+    "fetched_at": "2026-12-02T01:48:43.884909+00:00",
+    "pull_count": 518207,
     "star_count": 33
   },
   "linuxserver/diskover": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/diskover",
-    "fetched_at": "2026-11-01T12:58:04.117112+00:00",
-    "pull_count": 6138607,
+    "fetched_at": "2026-12-02T01:48:44.297912+00:00",
+    "pull_count": 6155918,
     "star_count": 67
   },
   "linuxserver/dogwalk": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/dogwalk",
-    "fetched_at": "2026-11-01T12:58:05.209995+00:00",
-    "pull_count": 13402,
+    "fetched_at": "2026-12-02T01:48:45.946316+00:00",
+    "pull_count": 14407,
     "star_count": 0
   },
   "linuxserver/dokuwiki": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/dokuwiki",
-    "fetched_at": "2026-11-01T12:58:05.654911+00:00",
-    "pull_count": 24101987,
+    "fetched_at": "2026-12-02T01:48:46.359739+00:00",
+    "pull_count": 24148692,
     "star_count": 141
   },
   "linuxserver/dolphin": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/dolphin",
-    "fetched_at": "2026-11-01T12:58:06.095134+00:00",
-    "pull_count": 36810,
+    "fetched_at": "2026-12-02T01:48:46.781304+00:00",
+    "pull_count": 38504,
     "star_count": 1
   },
   "linuxserver/domoticz": {
     "description": "A Domoticz container, brought to you by LinuxServer.io.",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/domoticz",
-    "fetched_at": "2026-11-01T12:58:06.316398+00:00",
-    "pull_count": 25689869,
+    "fetched_at": "2026-12-02T01:48:46.993837+00:00",
+    "pull_count": 25695981,
     "star_count": 112
   },
   "linuxserver/doplarr_rs": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/doplarr_rs",
-    "fetched_at": "2026-11-01T12:58:06.755028+00:00",
-    "pull_count": 10098,
+    "fetched_at": "2026-12-02T01:48:47.408999+00:00",
+    "pull_count": 12836,
     "star_count": 0
   },
   "linuxserver/dosbox-staging": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/dosbox-staging",
-    "fetched_at": "2026-11-01T12:58:06.974607+00:00",
-    "pull_count": 14908,
+    "fetched_at": "2026-12-02T01:48:47.618118+00:00",
+    "pull_count": 20848,
     "star_count": 1
   },
   "linuxserver/doublecommander": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/doublecommander",
-    "fetched_at": "2026-11-01T12:58:07.199008+00:00",
-    "pull_count": 6547193,
+    "fetched_at": "2026-12-02T01:48:47.830143+00:00",
+    "pull_count": 6564277,
     "star_count": 47
   },
   "linuxserver/duckdns": {
     "description": "A DuckDNS container, brought to you by LinuxServer.io. ",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/duckdns",
-    "fetched_at": "2026-11-01T12:58:08.293508+00:00",
-    "pull_count": 212568566,
-    "star_count": 425
+    "fetched_at": "2026-12-02T01:48:48.867508+00:00",
+    "pull_count": 212752926,
+    "star_count": 426
   },
   "linuxserver/duckstation": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/duckstation",
-    "fetched_at": "2026-11-01T12:58:08.511612+00:00",
-    "pull_count": 56855,
+    "fetched_at": "2026-12-02T01:48:49.078306+00:00",
+    "pull_count": 64308,
     "star_count": 1
   },
   "linuxserver/duplicati": {
     "description": "A Duplicati container, brought to you by LinuxServer.io.\n",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/duplicati",
-    "fetched_at": "2026-11-01T12:58:08.956756+00:00",
-    "pull_count": 182589344,
+    "fetched_at": "2026-12-02T01:48:49.899637+00:00",
+    "pull_count": 182868385,
     "star_count": 431
   },
   "linuxserver/eden": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/eden",
-    "fetched_at": "2026-11-01T12:58:09.402101+00:00",
-    "pull_count": 15897,
+    "fetched_at": "2026-12-02T01:48:50.520123+00:00",
+    "pull_count": 18200,
     "star_count": 0
   },
   "linuxserver/emby": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/emby",
-    "fetched_at": "2026-11-01T12:58:10.723256+00:00",
-    "pull_count": 46015494,
+    "fetched_at": "2026-12-02T01:48:51.974910+00:00",
+    "pull_count": 46196968,
     "star_count": 226
   },
   "linuxserver/embystat": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/embystat",
-    "fetched_at": "2026-11-01T12:58:10.951667+00:00",
-    "pull_count": 10530306,
+    "fetched_at": "2026-12-02T01:48:52.179752+00:00",
+    "pull_count": 10534543,
     "star_count": 32
   },
   "linuxserver/fail2ban": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/fail2ban",
-    "fetched_at": "2026-11-01T12:58:11.383733+00:00",
-    "pull_count": 446341,
+    "fetched_at": "2026-12-02T01:48:53.639677+00:00",
+    "pull_count": 464418,
     "star_count": 62
   },
   "linuxserver/faster-whisper": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/faster-whisper",
-    "fetched_at": "2026-11-01T12:58:11.606671+00:00",
-    "pull_count": 749694,
+    "fetched_at": "2026-12-02T01:48:53.854581+00:00",
+    "pull_count": 816051,
     "star_count": 24
   },
   "linuxserver/ferdium": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/ferdium",
-    "fetched_at": "2026-11-01T12:58:11.840690+00:00",
-    "pull_count": 86521,
+    "fetched_at": "2026-12-02T01:48:54.068032+00:00",
+    "pull_count": 92629,
     "star_count": 18
   },
   "linuxserver/ffmpeg": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/ffmpeg",
-    "fetched_at": "2026-11-01T12:58:12.061392+00:00",
-    "pull_count": 6150548,
-    "star_count": 177
+    "fetched_at": "2026-12-02T01:48:54.276264+00:00",
+    "pull_count": 6497902,
+    "star_count": 180
   },
   "linuxserver/filezilla": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/filezilla",
-    "fetched_at": "2026-11-01T12:58:12.500949+00:00",
-    "pull_count": 660939,
+    "fetched_at": "2026-12-02T01:48:55.100449+00:00",
+    "pull_count": 680247,
     "star_count": 59
   },
   "linuxserver/firefox": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/firefox",
-    "fetched_at": "2026-11-01T12:58:12.932773+00:00",
-    "pull_count": 2099929,
+    "fetched_at": "2026-12-02T01:48:55.515051+00:00",
+    "pull_count": 2180545,
     "star_count": 102
   },
   "linuxserver/flexget": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/flexget",
-    "fetched_at": "2026-11-01T12:58:13.371802+00:00",
-    "pull_count": 183733,
+    "fetched_at": "2026-12-02T01:48:56.339791+00:00",
+    "pull_count": 196881,
     "star_count": 28
   },
   "linuxserver/flycast": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/flycast",
-    "fetched_at": "2026-11-01T12:58:13.805877+00:00",
-    "pull_count": 16671,
+    "fetched_at": "2026-12-02T01:48:56.760417+00:00",
+    "pull_count": 18281,
     "star_count": 0
   },
   "linuxserver/foldingathome": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/foldingathome",
-    "fetched_at": "2026-11-01T12:58:14.027589+00:00",
-    "pull_count": 4941415,
-    "star_count": 75
+    "fetched_at": "2026-12-02T01:48:56.975776+00:00",
+    "pull_count": 4955388,
+    "star_count": 77
   },
   "linuxserver/freecad": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/freecad",
-    "fetched_at": "2026-11-01T12:58:14.476002+00:00",
-    "pull_count": 128833,
+    "fetched_at": "2026-12-02T01:48:57.403868+00:00",
+    "pull_count": 143138,
     "star_count": 11
   },
   "linuxserver/freshrss": {
     "description": "A Freshrss container, brought to you by LinuxServer.io. ",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/freshrss",
-    "fetched_at": "2026-11-01T12:58:14.698045+00:00",
-    "pull_count": 49083696,
+    "fetched_at": "2026-12-02T01:48:57.615230+00:00",
+    "pull_count": 49245022,
     "star_count": 210
   },
   "linuxserver/gazee": {
     "description": "A Gazee container, brought to you by LinuxServer.io.",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/gazee",
-    "fetched_at": "2026-11-01T12:58:15.346849+00:00",
-    "pull_count": 3110885,
+    "fetched_at": "2026-12-02T01:48:58.655005+00:00",
+    "pull_count": 3113067,
     "star_count": 14
   },
   "linuxserver/gimp": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/gimp",
-    "fetched_at": "2026-11-01T12:58:15.787677+00:00",
-    "pull_count": 76677,
+    "fetched_at": "2026-12-02T01:48:59.075207+00:00",
+    "pull_count": 81707,
     "star_count": 7
   },
   "linuxserver/github-desktop": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/github-desktop",
-    "fetched_at": "2026-11-01T12:58:16.225968+00:00",
-    "pull_count": 81926,
+    "fetched_at": "2026-12-02T01:48:59.488322+00:00",
+    "pull_count": 86827,
     "star_count": 10
   },
   "linuxserver/gitqlient": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/gitqlient",
-    "fetched_at": "2026-11-01T12:58:16.665797+00:00",
-    "pull_count": 56068,
+    "fetched_at": "2026-12-02T01:48:59.891346+00:00",
+    "pull_count": 61601,
     "star_count": 1
   },
   "linuxserver/grav": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/grav",
-    "fetched_at": "2026-11-01T12:58:18.190445+00:00",
-    "pull_count": 781405,
+    "fetched_at": "2026-12-02T01:49:02.003317+00:00",
+    "pull_count": 810429,
     "star_count": 46
   },
   "linuxserver/grocy": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/grocy",
-    "fetched_at": "2026-11-01T12:58:18.627361+00:00",
-    "pull_count": 58195513,
+    "fetched_at": "2026-12-02T01:49:02.425009+00:00",
+    "pull_count": 58302617,
     "star_count": 192
   },
   "linuxserver/gzdoom": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/gzdoom",
-    "fetched_at": "2026-11-01T12:58:19.059300+00:00",
-    "pull_count": 41996,
+    "fetched_at": "2026-12-02T01:49:02.840274+00:00",
+    "pull_count": 46072,
     "star_count": 3
   },
   "linuxserver/habridge": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/habridge",
-    "fetched_at": "2026-11-01T12:58:19.286223+00:00",
-    "pull_count": 3980435,
+    "fetched_at": "2026-12-02T01:49:03.058816+00:00",
+    "pull_count": 3989376,
     "star_count": 67
   },
   "linuxserver/handbrake": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/handbrake",
-    "fetched_at": "2026-11-01T12:58:19.504778+00:00",
-    "pull_count": 21716,
+    "fetched_at": "2026-12-02T01:49:03.262765+00:00",
+    "pull_count": 25061,
     "star_count": 3
   },
   "linuxserver/headphones": {
     "description": "A Headphones container, brought to you by LinuxServer.io. ",
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/headphones",
-    "fetched_at": "2026-11-01T12:58:19.731756+00:00",
-    "pull_count": 89029477,
+    "fetched_at": "2026-12-02T01:49:03.474328+00:00",
+    "pull_count": 89036429,
     "star_count": 224
   },
   "linuxserver/healthchecks": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/healthchecks",
-    "fetched_at": "2026-11-01T12:58:20.166202+00:00",
-    "pull_count": 18730833,
-    "star_count": 129
+    "fetched_at": "2026-12-02T01:49:03.890594+00:00",
+    "pull_count": 18761604,
+    "star_count": 130
   },
   "linuxserver/hedgedoc": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/hedgedoc",
-    "fetched_at": "2026-11-01T12:58:20.389301+00:00",
-    "pull_count": 596267,
+    "fetched_at": "2026-12-02T01:49:04.102944+00:00",
+    "pull_count": 607530,
     "star_count": 35
   },
   "linuxserver/heimdall": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/heimdall",
-    "fetched_at": "2026-11-01T12:58:20.608304+00:00",
-    "pull_count": 588681387,
+    "fetched_at": "2026-12-02T01:49:04.320470+00:00",
+    "pull_count": 589269852,
     "star_count": 1158
   },
   "linuxserver/helium": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/helium",
-    "fetched_at": "2026-11-01T12:58:20.828669+00:00",
-    "pull_count": 36332,
+    "fetched_at": "2026-12-02T01:49:04.527733+00:00",
+    "pull_count": 43849,
     "star_count": 0
   },
   "linuxserver/hishtory-server": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/hishtory-server",
-    "fetched_at": "2026-11-01T12:58:21.052810+00:00",
-    "pull_count": 117843,
+    "fetched_at": "2026-12-02T01:49:04.731131+00:00",
+    "pull_count": 123353,
     "star_count": 10
   },
   "linuxserver/homeassistant": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/linuxserver/homeassistant",
-    "fetched_at": "2026-11-01T12:58:21.272580+00:00",
-    "pull_count": 5353608,
-    "star_count": 273
+    "fetched_at": "2026-12-02T01:49:04.934705+00:00",
+    "pull_count": 5490075,
+    "star_count": 275
   },
   "linuxserver/htpcmanager": {
     "description": "An HTPCManager container, brought to you by LinuxServer.io. ",
@@ -2277,9 +2529,9 @@
   "lissy93/dashy": {
     "description": "A dashboard for your homelab \ud83d\ude80",
     "docker_hub_url": "https://hub.docker.com/r/lissy93/dashy",
-    "fetched_at": "2026-11-01T12:58:02.559626+00:00",
-    "pull_count": 22136280,
-    "star_count": 202
+    "fetched_at": "2026-12-02T01:48:42.230461+00:00",
+    "pull_count": 23777189,
+    "star_count": 203
   },
   "logzio/docker-collector-logs": {
     "description": "Docker container that collect logs from other containers and forward those logs to Logz.io\n",
@@ -2323,6 +2575,13 @@
     "pull_count": 1610,
     "star_count": 0
   },
+  "mailserver/docker-mailserver": {
+    "description": "A fullstack but simple mail server with SMTP, IMAP, LDAP, Antispam, Antivirus, etc.",
+    "docker_hub_url": "https://hub.docker.com/r/mailserver/docker-mailserver",
+    "fetched_at": "2026-12-02T01:48:44.921851+00:00",
+    "pull_count": 12805395,
+    "star_count": 268
+  },
   "mautic/mautic": {
     "description": "Mautic is an open source marketing automation platform.",
     "docker_hub_url": "https://hub.docker.com/r/mautic/mautic",
@@ -2340,8 +2599,8 @@
   "mediadepot/duplicacy": {
     "description": "duplicacy",
     "docker_hub_url": "https://hub.docker.com/r/mediadepot/duplicacy",
-    "fetched_at": "2026-11-01T12:58:08.738419+00:00",
-    "pull_count": 4785,
+    "fetched_at": "2026-12-02T01:48:49.689857+00:00",
+    "pull_count": 4994,
     "star_count": 0
   },
   "mediadepot/rclone": {
@@ -2372,11 +2631,18 @@
     "pull_count": 1832747873,
     "star_count": 1031
   },
+  "mintplexlabs/anythingllm": {
+    "description": "All in one multi-user and private RAG & AI Agent application and UI for any LLM!",
+    "docker_hub_url": "https://hub.docker.com/r/mintplexlabs/anythingllm",
+    "fetched_at": "2026-12-02T01:48:26.986571+00:00",
+    "pull_count": 5386122,
+    "star_count": 159
+  },
   "mjysci/huginn": {
     "description": "huginn for ARM",
     "docker_hub_url": "https://hub.docker.com/r/mjysci/huginn",
-    "fetched_at": "2026-11-01T12:58:22.390779+00:00",
-    "pull_count": 2562,
+    "fetched_at": "2026-12-02T01:49:06.137842+00:00",
+    "pull_count": 2869,
     "star_count": 3
   },
   "mklements/oled_stats": {
@@ -2389,8 +2655,8 @@
   "mkodockx/docker-clamav": {
     "description": "Self updating dockerized antivirus based on clam-av.",
     "docker_hub_url": "https://hub.docker.com/r/mkodockx/docker-clamav",
-    "fetched_at": "2026-11-01T12:57:58.347372+00:00",
-    "pull_count": 192778539,
+    "fetched_at": "2026-12-02T01:48:36.858130+00:00",
+    "pull_count": 192845479,
     "star_count": 42
   },
   "mozilla/syncserver": {
@@ -2459,15 +2725,15 @@
   "nmtan/chevereto": {
     "description": "chevereto-free - Deprecated",
     "docker_hub_url": "https://hub.docker.com/r/nmtan/chevereto",
-    "fetched_at": "2026-11-01T12:57:57.252967+00:00",
+    "fetched_at": "2026-12-02T01:48:35.807717+00:00",
     "pull_count": 13163721,
     "star_count": 115
   },
   "novaspirit/alpine_xfce4_novnc": {
     "description": "Simple and minimal Alpine Docker Image providing XFCE4 through html5 noVNC connection",
     "docker_hub_url": "https://hub.docker.com/r/novaspirit/alpine_xfce4_novnc",
-    "fetched_at": "2026-11-01T12:57:49.538951+00:00",
-    "pull_count": 28196,
+    "fetched_at": "2026-12-02T01:48:26.562291+00:00",
+    "pull_count": 30365,
     "star_count": 4
   },
   "octoprint/octoprint": {
@@ -2501,22 +2767,22 @@
   "ortussolutions/commandbox": {
     "description": "Official CommandBox Servlet Images for running BoxLang JVM Applications and CFML applications.",
     "docker_hub_url": "https://hub.docker.com/r/ortussolutions/commandbox",
-    "fetched_at": "2026-11-01T12:58:00.334011+00:00",
-    "pull_count": 2120596,
+    "fetched_at": "2026-12-02T01:48:39.534371+00:00",
+    "pull_count": 2182140,
     "star_count": 58
   },
   "ortussolutions/contentbox": {
     "description": "ContentBox is a modern modular CMS for Java/ColdFusion servers based on ColdBox MVC and Hibernate",
     "docker_hub_url": "https://hub.docker.com/r/ortussolutions/contentbox",
-    "fetched_at": "2026-11-01T12:58:00.553225+00:00",
-    "pull_count": 61760,
+    "fetched_at": "2026-12-02T01:48:39.745403+00:00",
+    "pull_count": 64631,
     "star_count": 5
   },
   "oznu/guacamole": {
     "description": "A self-contained guacamole docker container. Supports x64 and ARM.",
     "docker_hub_url": "https://hub.docker.com/r/oznu/guacamole",
-    "fetched_at": "2026-11-01T12:58:18.841127+00:00",
-    "pull_count": 57210497,
+    "fetched_at": "2026-12-02T01:49:02.629713+00:00",
+    "pull_count": 57261065,
     "star_count": 204
   },
   "passivelemon/terraria-docker": {
@@ -2529,8 +2795,8 @@
   "pawelmalak/flame": {
     "description": "Flame is self-hosted startpage for your server with built-in apps and bookmarks editors.",
     "docker_hub_url": "https://hub.docker.com/r/pawelmalak/flame",
-    "fetched_at": "2026-11-01T12:58:13.151782+00:00",
-    "pull_count": 11502275,
+    "fetched_at": "2026-12-02T01:48:55.924618+00:00",
+    "pull_count": 11786091,
     "star_count": 127
   },
   "pawelmalak/snippet-box": {
@@ -2543,8 +2809,8 @@
   "pbauer/docker-cleaner": {
     "description": "Clean up unused Docker images \u2014 web panel + scheduled console mode",
     "docker_hub_url": "https://hub.docker.com/r/pbauer/docker-cleaner",
-    "fetched_at": "2026-11-01T12:58:04.333977+00:00",
-    "pull_count": 2969,
+    "fetched_at": "2026-12-02T01:48:44.714912+00:00",
+    "pull_count": 4158,
     "star_count": 1
   },
   "pducharme/unifi-video-controller": {
@@ -2560,6 +2826,13 @@
     "fetched_at": "2026-08-10T08:44:04.706068+00:00",
     "pull_count": 472484,
     "star_count": 10
+  },
+  "phalcode/gamevault-backend": {
+    "description": "the self-hosted gaming platform for drm-free games",
+    "docker_hub_url": "https://hub.docker.com/r/phalcode/gamevault-backend",
+    "fetched_at": "2026-12-02T01:48:57.820664+00:00",
+    "pull_count": 626608,
+    "star_count": 3
   },
   "pihole/pihole": {
     "description": "The official Pi-hole Docker image from pi-hole.net",
@@ -2599,8 +2872,8 @@
   "raesene/dradis": {
     "description": "Not maintained. Please Use https://hub.docker.com/r/dradis/dradis-ce",
     "docker_hub_url": "https://hub.docker.com/r/raesene/dradis",
-    "fetched_at": "2026-11-01T12:58:07.629216+00:00",
-    "pull_count": 112444,
+    "fetched_at": "2026-12-02T01:48:48.239618+00:00",
+    "pull_count": 112462,
     "star_count": 2
   },
   "rdavidoff/twitch-channel-points-miner-v2": {
@@ -2609,6 +2882,13 @@
     "fetched_at": "2026-08-10T08:45:13.721396+00:00",
     "pull_count": 1582166,
     "star_count": 32
+  },
+  "revenz/fileflows": {
+    "description": "Official image for FileFlows, a file processing application.",
+    "docker_hub_url": "https://hub.docker.com/r/revenz/fileflows",
+    "fetched_at": "2026-12-02T01:48:54.893067+00:00",
+    "pull_count": 4719203,
+    "star_count": 13
   },
   "rustdesk/rustdesk-server-s6": {
     "description": "https://github.com/rustdesk/rustdesk-server#s6-overlay-based-images",
@@ -2620,9 +2900,9 @@
   "rustmailer/bichon": {
     "description": null,
     "docker_hub_url": "https://hub.docker.com/r/rustmailer/bichon",
-    "fetched_at": "2026-11-01T12:57:53.299527+00:00",
-    "pull_count": 1178809,
-    "star_count": 1
+    "fetched_at": "2026-12-02T01:48:30.991190+00:00",
+    "pull_count": 1436294,
+    "star_count": 2
   },
   "sameersbn/wowza": {
     "description": null,
@@ -2669,8 +2949,8 @@
   "serjs/go-socks5-proxy": {
     "description": "go-socks5-proxy",
     "docker_hub_url": "https://hub.docker.com/r/serjs/go-socks5-proxy",
-    "fetched_at": "2026-11-01T12:58:17.099482+00:00",
-    "pull_count": 20343959,
+    "fetched_at": "2026-12-02T01:49:00.744614+00:00",
+    "pull_count": 20680221,
     "star_count": 130
   },
   "shenxn/protonmail-bridge": {
@@ -2687,18 +2967,25 @@
     "pull_count": 34586193,
     "star_count": 80
   },
+  "sigoden/dufs": {
+    "description": "Dufs is a file server supports static serving, uploading, searching, accessing control, webdav...",
+    "docker_hub_url": "https://hub.docker.com/r/sigoden/dufs",
+    "fetched_at": "2026-12-02T01:48:49.279444+00:00",
+    "pull_count": 1775447,
+    "star_count": 28
+  },
   "sikamikaniko123/homelab-monitor": {
     "description": "Plug-and-play homelab dashboard: GPU, AI VRAM, Docker, systemd, host. One container.",
     "docker_hub_url": "https://hub.docker.com/r/sikamikaniko123/homelab-monitor",
-    "fetched_at": "2026-11-01T12:58:21.725719+00:00",
-    "pull_count": 49626,
+    "fetched_at": "2026-12-02T01:49:05.354003+00:00",
+    "pull_count": 70712,
     "star_count": 1
   },
   "silverwind/droppy": {
     "description": "Self-hosted file storage server - https://github.com/silverwind/droppy",
     "docker_hub_url": "https://hub.docker.com/r/silverwind/droppy",
-    "fetched_at": "2026-11-01T12:58:07.847064+00:00",
-    "pull_count": 14499035,
+    "fetched_at": "2026-12-02T01:48:48.450091+00:00",
+    "pull_count": 14526580,
     "star_count": 30
   },
   "sipeed/picoclaw": {
@@ -2725,43 +3012,43 @@
   "softingindustrial/edgeaggregator": {
     "description": "OPC UA aggregation server with IoT connection",
     "docker_hub_url": "https://hub.docker.com/r/softingindustrial/edgeaggregator",
-    "fetched_at": "2026-11-01T12:58:09.835411+00:00",
-    "pull_count": 7438,
+    "fetched_at": "2026-12-02T01:48:50.930152+00:00",
+    "pull_count": 8914,
     "star_count": 1
   },
   "softingindustrial/edgeconnector-840d": {
     "description": "Access Siemens SINUMERIK 840D SL/PL controllers and provide data via OPC UA and MQTT",
     "docker_hub_url": "https://hub.docker.com/r/softingindustrial/edgeconnector-840d",
-    "fetched_at": "2026-11-01T12:58:09.617377+00:00",
-    "pull_count": 16458,
+    "fetched_at": "2026-12-02T01:48:50.721671+00:00",
+    "pull_count": 18786,
     "star_count": 3
   },
   "softingindustrial/edgeconnector-fanuc-cnc": {
     "description": "Access FANUC CNC controllers and provide the data via OPC UA and MQTT.",
     "docker_hub_url": "https://hub.docker.com/r/softingindustrial/edgeconnector-fanuc-cnc",
-    "fetched_at": "2026-11-01T12:58:10.061333+00:00",
-    "pull_count": 4633,
+    "fetched_at": "2026-12-02T01:48:51.140270+00:00",
+    "pull_count": 5334,
     "star_count": 0
   },
   "softingindustrial/edgeconnector-modbus": {
     "description": "Connect Modbus TCP Sensors/PLCs and provide the data via OPC UA and MQTT",
     "docker_hub_url": "https://hub.docker.com/r/softingindustrial/edgeconnector-modbus",
-    "fetched_at": "2026-11-01T12:58:10.278708+00:00",
-    "pull_count": 13281,
+    "fetched_at": "2026-12-02T01:48:51.343607+00:00",
+    "pull_count": 15542,
     "star_count": 2
   },
   "softingindustrial/edgeconnector-siemens": {
     "description": "Connect Siemens SIMATIC S7-300/400/1200/1500 PLCs and provide the data via OPC UA and MQTT",
     "docker_hub_url": "https://hub.docker.com/r/softingindustrial/edgeconnector-siemens",
-    "fetched_at": "2026-11-01T12:58:10.504060+00:00",
-    "pull_count": 28511,
+    "fetched_at": "2026-12-02T01:48:51.558613+00:00",
+    "pull_count": 30781,
     "star_count": 8
   },
   "softingindustrial/floating-license-server": {
     "description": "Containerized Floating License Server for Softing edgeConnector Products",
     "docker_hub_url": "https://hub.docker.com/r/softingindustrial/floating-license-server",
-    "fetched_at": "2026-11-01T12:58:13.588220+00:00",
-    "pull_count": 5239,
+    "fetched_at": "2026-12-02T01:48:56.554116+00:00",
+    "pull_count": 5368,
     "star_count": 0
   },
   "stalwartlabs/stalwart": {
@@ -2788,8 +3075,8 @@
   "superseriousbusiness/gotosocial": {
     "description": "A Golang fediverse server!",
     "docker_hub_url": "https://hub.docker.com/r/superseriousbusiness/gotosocial",
-    "fetched_at": "2026-11-01T12:58:17.757275+00:00",
-    "pull_count": 1188181,
+    "fetched_at": "2026-12-02T01:49:01.362703+00:00",
+    "pull_count": 1233245,
     "star_count": 13
   },
   "tailscale/tailscale": {
@@ -2823,8 +3110,8 @@
   "twinproduction/gatus": {
     "description": "\u26d1 Automated service health dashboard",
     "docker_hub_url": "https://hub.docker.com/r/twinproduction/gatus",
-    "fetched_at": "2026-11-01T12:58:15.126015+00:00",
-    "pull_count": 61662368,
+    "fetched_at": "2026-12-02T01:48:58.446693+00:00",
+    "pull_count": 62490341,
     "star_count": 22
   },
   "tzahi12345/youtubedl-material": {
@@ -2848,18 +3135,25 @@
     "pull_count": 314617093,
     "star_count": 1480
   },
+  "vectorim/element-web": {
+    "description": "A glossy Matrix collaboration client for the web.",
+    "docker_hub_url": "https://hub.docker.com/r/vectorim/element-web",
+    "fetched_at": "2026-12-02T01:48:51.766277+00:00",
+    "pull_count": 14582005,
+    "star_count": 48
+  },
   "wisdomsky/cloudflared-web": {
     "description": "Cloudflare tunnel with a simple web-based user interface",
     "docker_hub_url": "https://hub.docker.com/r/wisdomsky/cloudflared-web",
-    "fetched_at": "2026-11-01T12:57:59.228282+00:00",
-    "pull_count": 2499178,
-    "star_count": 24
+    "fetched_at": "2026-12-02T01:48:37.885222+00:00",
+    "pull_count": 2794734,
+    "star_count": 25
   },
   "xtrendence/cryptofolio": {
     "description": "Track your cryptocurrency holdings with an open-source web, mobile, and desktop application.",
     "docker_hub_url": "https://hub.docker.com/r/xtrendence/cryptofolio",
-    "fetched_at": "2026-11-01T12:58:01.450650+00:00",
-    "pull_count": 220806,
+    "fetched_at": "2026-12-02T01:48:41.188770+00:00",
+    "pull_count": 223723,
     "star_count": 17
   },
   "yhaenggi/murmur": {
