@@ -10,6 +10,18 @@
 <p align="center">
 <a href="https://mcptry.com/servers/io.github.bauerpawel/dockyard"><img src="https://mcptry.com/badge/io.github.bauerpawel/dockyard" alt="mcptry"></a>
 <a href="https://mcpservers.org/servers/bauerpawel/dockyard"><img src="https://mcpservers.org/badge.svg" alt="mcpservers"></a>
+<a href="https://boternity.com/mcp-index/server?name=io.github.bauerpawel%2Fdockyard#clients">
+  <img src="https://boternity.com/mcp-index/badge.svg?name=io.github.bauerpawel%2Fdockyard&client=claude" alt="Works with Claude">
+</a>
+<a href="https://boternity.com/mcp-index/server?name=io.github.bauerpawel%2Fdockyard#clients">
+  <img src="https://boternity.com/mcp-index/badge.svg?name=io.github.bauerpawel%2Fdockyard&client=chatgpt" alt="Works with ChatGPT">
+</a>
+<a href="https://boternity.com/mcp-index/server?name=io.github.bauerpawel%2Fdockyard#clients">
+  <img src="https://boternity.com/mcp-index/badge.svg?name=io.github.bauerpawel%2Fdockyard&client=cursor" alt="Works with Cursor">
+</a>
+<a href="https://boternity.com/mcp-index/server?name=io.github.bauerpawel%2Fdockyard#clients">
+  <img src="https://boternity.com/mcp-index/badge.svg?name=io.github.bauerpawel%2Fdockyard&client=vscode" alt="Works with VS Code">
+</a>
 </p>
 <p align="center">
 A set of 790+ <a href="https://www.portainer.io/">Portainer</a> app templates (v3 format), plus a browsable static website ("Dockyard") for finding them.
@@ -180,7 +192,8 @@ Two scheduled GitHub Actions workflows handle both cadences automatically (see [
 Both build with a read-only token and the hash-pinned packages in `requirements/build.txt`. A separate job
 (`publish-generated.yml`) runs no Python packages and commits only the generated files. `main` requires the
 `test (3.14)` and `audit` checks, so the job pushes the commit to a temporary `publish/*` branch, runs the
-tests there, records the passed jobs as commit statuses and only then moves `main` to that commit.
+tests there, records the passed jobs as commit statuses and only then moves `main` to that commit. It tries
+that last push up to five times, because branch protection can take a moment to see the new statuses.
 
 Run `python -m gallery fetch-metadata` locally any time you want an out-of-band refresh.
 
