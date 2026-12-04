@@ -297,17 +297,24 @@ def test_compose_reading_portainer_credentials_is_blocked_even_with_approval(com
     assert any("PORTAINER_" in reason for reason in plan["blockers"])
 
 
-def test_yaml_alias_bomb_is_blocked_quickly(compose_fixture, tmp_path):
+@pytest.mark.parametrize("depth,padding,reasons", [
+    # 80 aliases expand to 2**40 values. symfony/yaml 7.4.24+ stops this at its own node bound.
+    (40, 0, ("YAML anchors", "collection aliases")),
+    # The parser allows 128 expanded nodes per input byte, so a long file passes it
+    # and must still stop at the MCP server's own node budget.
+    (15, 4000, ("YAML anchors",)),
+])
+def test_yaml_alias_bomb_is_blocked_quickly(compose_fixture, tmp_path, depth, padding, reasons):
     clone, env = compose_fixture
-    # 80 aliases expand to 2**40 values; the parser only limits the number of aliases.
-    levels = ["x-l0: &l0 [a]"] + [f"x-l{i}: &l{i} [*l{i - 1}, *l{i - 1}]" for i in range(1, 41)]
+    levels = ["x-l0: &l0 [a]"] + [f"x-l{i}: &l{i} [*l{i - 1}, *l{i - 1}]" for i in range(1, depth + 1)]
     (clone / "stacks/review/docker-compose.yml").write_text(
-        "\n".join(levels) + "\nservices: {app: {image: busybox, security_opt: [*l40]}}\n", encoding="utf-8")
+        f"# {'p' * padding}\n" + "\n".join(levels)
+        + f"\nservices: {{app: {{image: busybox, security_opt: [*l{depth}]}}}}\n", encoding="utf-8")
     started = time.monotonic()
     plan = php_json(tmp_path, "echo json_encode(dockyard_prepare_deploy(['slug'=>'review','confirm'=>true,'allow_privileged'=>true]));", index=clone / "mcp/index.php", env=env)
     assert time.monotonic() - started < 10
     assert plan["ready"] is False
-    assert any("YAML anchors" in reason for reason in plan["blockers"])
+    assert any(word in reason for reason in plan["blockers"] for word in reasons), plan["blockers"]
 
 
 def test_container_values_cannot_break_out_of_their_yaml_line(compose_fixture, tmp_path):
