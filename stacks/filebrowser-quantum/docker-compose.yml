@@ -1,0 +1,22 @@
+services:
+  files-init:
+    image: gtstef/filebrowser:2.1.0-stable@sha256:17de8d0ac6a6bcfd5ef9aca43d6c0aa2fd031a07d6ee9b8a3b7c6c646efe35bf
+    restart: "no"
+    user: "0:0"
+    entrypoint: [chown, "1000:1000", /srv]
+    volumes:
+      - files:/srv
+  filebrowser:
+    image: gtstef/filebrowser:2.1.0-stable@sha256:17de8d0ac6a6bcfd5ef9aca43d6c0aa2fd031a07d6ee9b8a3b7c6c646efe35bf
+    restart: unless-stopped
+    depends_on:
+      files-init:
+        condition: service_completed_successfully
+    ports:
+      - 127.0.0.1:${FILEBROWSER_PORT:-8080}:80
+    volumes:
+      - files:/srv
+      - data:/home/filebrowser/data
+volumes:
+  files: {}
+  data: {}

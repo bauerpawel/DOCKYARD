@@ -50,6 +50,7 @@ SLUGS = [
     "wg-easy", "crowdsec", "copyparty", "cloudreve", "kutt", "coder", "onedev", "flagsmith",
     "apache-kafka", "jupyterlab", "overleaf", "calibre-web-automated", "openhab", "misskey",
     "pretix", "inventree", "typesense", "jaeger", "factorio", "endurain",
+    "filebrowser-quantum",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -1171,7 +1172,7 @@ def test_required_compose_values_cannot_be_silently_omitted(tmp_path, additions)
         text = (ROOT / app["compose"]).read_text(encoding="utf-8")
         # Escaped $${...} belongs to embedded scripts executed inside containers.
         required = set(re.findall(r"(?<!\$)\$\{([A-Z_0-9]+):\?", text))
-        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger"}, slug
+        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum"}, slug
         declared = {spec["name"] for spec in app["env"]}
         assert required <= declared, (slug, required - declared)
         for missing in required:
@@ -1364,3 +1365,22 @@ def test_next_batch_inline_configurations_parse_with_template_values(tmp_path, a
     kafka = resolved_stack(tmp_path, additions, "apache-kafka")["services"]["kafka"]["environment"]
     assert len(base64.urlsafe_b64decode(kafka["CLUSTER_ID"] + "==")) == 16
     assert kafka["KAFKA_ADVERTISED_LISTENERS"] == "PLAINTEXT://kafka:19092,PLAINTEXT_HOST://localhost:9092"
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_filebrowser_quantum_gives_the_files_volume_to_its_user_and_keeps_ui_passwords(tmp_path, additions):
+    services = resolved_stack(tmp_path, additions, "filebrowser-quantum")["services"]
+    init, app = services["files-init"], services["filebrowser"]
+    # The image ships /srv as root:root while the server runs as UID 1000, so uploads need this job.
+    assert init["user"] == "0:0"
+    assert init["entrypoint"] == ["chown", "1000:1000", "/srv"]
+    assert init["image"] == app["image"]
+    assert not init.get("ports")
+    assert app["depends_on"]["files-init"]["condition"] == "service_completed_successfully"
+    mounts = {volume["target"]: volume["source"] for volume in app["volumes"]}
+    assert mounts == {"/srv": "files", "/home/filebrowser/data": "data"}
+    assert {volume["target"]: volume["source"] for volume in init["volumes"]} == {"/srv": "files"}
+    assert [(port["host_ip"], port["target"]) for port in app["ports"]] == [("127.0.0.1", 80)]
+    # While set, FILEBROWSER_ADMIN_PASSWORD resets the admin password at every start.
+    assert "FILEBROWSER_ADMIN_PASSWORD" not in (app.get("environment") or {})
+    assert "Generated initial admin password" in additions["filebrowser-quantum"]["note"]
