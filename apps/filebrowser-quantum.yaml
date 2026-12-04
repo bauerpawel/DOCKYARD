@@ -1,0 +1,29 @@
+name: FileBrowser Quantum
+slug: filebrowser-quantum
+category: Cloud & Storage
+type: compose
+image: gtstef/filebrowser:2.1.0-stable@sha256:17de8d0ac6a6bcfd5ef9aca43d6c0aa2fd031a07d6ee9b8a3b7c6c646efe35bf
+compose: stacks/filebrowser-quantum/docker-compose.yml
+description: >-
+  Web file manager forked from File Browser, with multiple sources, indexed real-time search, folder sizes,
+  thumbnails for videos, office documents and album art, configurable share links, WebDAV and API tokens.
+  Sign-in supports passwords with 2FA, OIDC, LDAP and proxy authentication. Serves one files volume; the web
+  UI listens on host loopback.
+note: >-
+  On the first start the server creates the admin account and prints its one-time password in the
+  filebrowser container log: search for "Generated initial admin password". Open local port 8080, sign in as
+  admin and set a new password, which the first login requires. A one-shot job gives the files volume to UID
+  1000, the user the server runs as. To manage an existing host folder instead, edit the stack and mount it at
+  /srv in place of the files volume; the folder must be writable by UID 1000. Settings are in config.yaml in
+  the data volume, copied from the image on the first start; restart after editing it. To reset a lost admin
+  password, add FILEBROWSER_ADMIN_PASSWORD to the service for one start and then remove it: while it is set,
+  it overwrites the admin password at every start. Publish the port through an HTTPS reverse proxy for remote
+  access. Preserve the data volume, which holds the SQLite database. Documentation:
+  https://filebrowserquantum.com/en/docs/getting-started/docker/
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/filebrowser-quantum.png
+website: https://filebrowserquantum.com/
+env:
+  - name: FILEBROWSER_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI and WebDAV.
+    default: '8080'
