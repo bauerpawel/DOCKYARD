@@ -1,0 +1,29 @@
+name: FerretDB
+slug: ferretdb
+category: Database
+type: compose
+image: ghcr.io/ferretdb/ferretdb:2.7.0@sha256:5706414241eb84f0515512c37b46db0f1b1eac9e5ceb7e4c2523211c184b1985
+compose: stacks/ferretdb/docker-compose.yml
+description: >-
+  MongoDB-compatible database that speaks the MongoDB wire protocol and stores data in PostgreSQL with the
+  DocumentDB extension. Works with MongoDB drivers, mongosh and many applications. The MongoDB port listens
+  on host loopback.
+note: >-
+  Generate FERRETDB_PASSWORD with openssl rand -hex 32. Clients connect with mongodb://FERRETDB_USER:FERRETDB_PASSWORD@127.0.0.1:27017/;
+  the same credentials are the PostgreSQL account. TLS is not configured: to reach the database from other
+  hosts, publish the port only on a trusted network or tunnel it. Telemetry is disabled. Data stays in the
+  database volume. Documentation: https://github.com/FerretDB/FerretDB/blob/main/website/docs/installation/ferretdb/docker.md
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/ferretdb.png
+website: https://github.com/FerretDB/FerretDB
+env:
+  - name: FERRETDB_USER
+    label: User name
+    description: Database user; use letters and digits only.
+    default: ferretdb
+  - name: FERRETDB_PASSWORD
+    label: Password
+    description: Required. Generate with openssl rand -hex 32; hex keeps the connection URLs valid.
+  - name: FERRETDB_PORT
+    label: Local MongoDB port
+    description: Free host TCP port bound to 127.0.0.1 for MongoDB clients.
+    default: '27017'

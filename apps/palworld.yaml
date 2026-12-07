@@ -1,0 +1,72 @@
+name: Palworld Server
+slug: palworld
+category: Gaming
+type: container
+image: thijsvanloef/palworld-server-docker:v2.8.1@sha256:86fc7470949f6fcc931cb6443f61facc79bacc09e3f40d46e628d9e1ef6e56cd
+description: >-
+  Dedicated server for Palworld on Linux, installed and updated with SteamCMD on start, with automatic backups,
+  scheduled restarts, RCON and REST API administration and Discord notifications. Game ports are published
+  on all interfaces.
+note: >-
+  The first start downloads the server with SteamCMD, which needs several gigabytes and some time. Forward
+  UDP 8211 to this host; players join with HOST:8211 and SERVER_PASSWORD. Set COMMUNITY to true and forward
+  UDP 27015 to list the server in the community browser. ADMIN_PASSWORD unlocks admin commands in the game
+  and the REST API on port 8212, which stays unpublished. Allow 16 GB of RAM or more for larger worlds. Saves
+  and backups stay in /palworld. Documentation: https://palworld-server-docker.loef.dev/
+logo: https://raw.githubusercontent.com/thijsvanloef/palworld-server-docker/main/docusaurus/static/img/palworld.png
+website: https://palworld-server-docker.loef.dev/
+restart_policy: unless-stopped
+ports:
+  - 8211:8211/udp
+  - 27015:27015/udp
+volumes:
+  - container: /palworld
+env:
+  - name: SERVER_NAME
+    label: Server name
+    description: Name shown in the server list.
+    default: Palworld Server
+  - name: SERVER_DESCRIPTION
+    label: Server description
+    description: Description shown in the server list.
+    default: ''
+  - name: SERVER_PASSWORD
+    label: Server password
+    description: Required. Password players enter to join.
+  - name: ADMIN_PASSWORD
+    label: Admin password
+    description: Required. Password for admin commands and the REST API.
+  - name: PLAYERS
+    label: Maximum players
+    description: Maximum number of players, 1 to 32.
+    default: '16'
+  - name: COMMUNITY
+    label: Community server
+    description: Set true to list the server in the community browser.
+    default: 'false'
+  - name: CROSSPLAY_PLATFORMS
+    label: Crossplay platforms
+    description: Platforms allowed to join.
+    default: (Steam,Xbox,PS5,Mac)
+  - name: PORT
+    label: Game port
+    description: Container UDP port for the game.
+    default: '8211'
+    preset: true
+  - name: REST_API_ENABLED
+    label: REST API
+    description: Used for graceful saves and shutdowns.
+    default: 'true'
+    preset: true
+  - name: PUID
+    label: User ID
+    description: Owner of the server files.
+    default: '1000'
+  - name: PGID
+    label: Group ID
+    description: Group of the server files.
+    default: '1000'
+  - name: TZ
+    label: Time zone
+    description: IANA time zone, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

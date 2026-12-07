@@ -1,0 +1,469 @@
+services:
+  signoz-signoz-0:
+    image: signoz/signoz:v0.153.0@sha256:61dd615805faeb916f71179d8f0d673b92abe1d2b721e2af565a2d69d203015e
+    restart: unless-stopped
+    depends_on:
+      signoz-metastore-postgres-0:
+        condition: service_healthy
+      signoz-telemetrystore-clickhouse-0-0:
+        condition: service_healthy
+      signoz-telemetrystore-migrator:
+        condition: service_completed_successfully
+    environment:
+      SIGNOZ_SQLSTORE_PROVIDER: postgres
+      SIGNOZ_SQLSTORE_POSTGRES_DSN: postgres://signoz:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@signoz-metastore-postgres-0:5432/signoz?sslmode=disable
+      SIGNOZ_TELEMETRYSTORE_PROVIDER: clickhouse
+      SIGNOZ_TELEMETRYSTORE_CLICKHOUSE_DSN: tcp://signoz-telemetrystore-clickhouse-0-0:9000
+    ports:
+      - 127.0.0.1:${SIGNOZ_PORT:-8080}:8080
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - --spider
+        - -q
+        - http://localhost:8080/api/v1/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+  ingester:
+    image: signoz/signoz-otel-collector:v0.166.0@sha256:304876ba20a1da1f018bc63a0404fc51a4281159585fd1d557ed7de2affffac2
+    restart: unless-stopped
+    depends_on:
+      signoz-telemetrystore-migrator:
+        condition: service_completed_successfully
+    entrypoint:
+      - /bin/sh
+      - -c
+    command:
+      - /signoz-otel-collector migrate sync check && exec /signoz-otel-collector --config=/etc/otel-collector-config.yaml
+        --manager-config=/etc/opamp-config.yaml --copy-path=/var/tmp/collector-config.yaml
+    environment:
+      SIGNOZ_OTEL_COLLECTOR_CLICKHOUSE_DSN: tcp://signoz-telemetrystore-clickhouse-0-0:9000
+      SIGNOZ_OTEL_COLLECTOR_TIMEOUT: 10m
+    ports:
+      - 4317:4317/tcp
+      - 4318:4318/tcp
+    configs:
+      - source: ingester
+        target: /etc/otel-collector-config.yaml
+      - source: opamp
+        target: /etc/opamp-config.yaml
+  signoz-metastore-postgres-0:
+    image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: signoz
+      POSTGRES_DB: signoz
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U signoz -d signoz
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  signoz-telemetrykeeper-clickhousekeeper-0:
+    image: clickhouse/clickhouse-keeper:25.12.5@sha256:525b8b0f93ccb371131c46f22a066ea43d33d74aba314203e8044609945d8524
+    restart: unless-stopped
+    entrypoint:
+      - /usr/bin/clickhouse-keeper
+      - --config-file=/etc/clickhouse-keeper/keeper.yaml
+    volumes:
+      - keeper:/var/lib/clickhouse-keeper
+    configs:
+      - source: keeper
+        target: /etc/clickhouse-keeper/keeper.yaml
+    healthcheck:
+      test:
+        - CMD
+        - clickhouse-keeper-client
+        - -h
+        - localhost
+        - -p
+        - '9181'
+        - -q
+        - ls
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 40s
+  signoz-telemetrystore-clickhouse-0-0:
+    image: clickhouse/clickhouse-server:25.12.5@sha256:cacf32d6884291dc2ff5e0156a97f46fc53ff7c929a7906d114e268a929dfd3a
+    restart: unless-stopped
+    depends_on:
+      signoz-telemetrykeeper-clickhousekeeper-0:
+        condition: service_healthy
+      signoz-telemetrystore-user-scripts:
+        condition: service_completed_successfully
+    environment:
+      CLICKHOUSE_SKIP_USER_SETUP: '1'
+      CLICKHOUSE_CONFIG: /etc/clickhouse-server/config-0-0.yaml
+    volumes:
+      - clickhouse:/var/lib/clickhouse
+      - user-scripts:/var/lib/clickhouse/user_scripts:ro
+    configs:
+      - source: clickhouse
+        target: /etc/clickhouse-server/config-0-0.yaml
+      - source: functions
+        target: /etc/clickhouse-server/functions.yaml
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - --spider
+        - -q
+        - http://localhost:8123/ping
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 40s
+  signoz-telemetrystore-user-scripts:
+    image: clickhouse/clickhouse-server:25.12.5@sha256:cacf32d6884291dc2ff5e0156a97f46fc53ff7c929a7906d114e268a929dfd3a
+    restart: 'no'
+    entrypoint:
+      - bash
+      - -c
+    command:
+      - "set -eu\ncase \"$$(uname -m)\" in\n  x86_64) arch=amd64; sum=33997073eb6d82b7be4f27f9fc8ec9e28a395e0f20674d5d54bb2fa28a75488d\
+        \ ;;\n  aarch64) arch=arm64; sum=e5605ebffa82a450ebbcdf6cf19dad546e1e40d52dbf3e03cfd2d2d5b7394211\
+        \ ;;\n  *) echo \"unsupported architecture\" >&2; exit 1 ;;\nesac\ncd /tmp\nwget -q -O histogram-quantile.tar.gz\
+        \ \"https://github.com/SigNoz/signoz/releases/download/histogram-quantile%2Fv0.0.1/histogram-quantile_linux_$${arch}.tar.gz\"\
+        \necho \"$${sum}  histogram-quantile.tar.gz\" | sha256sum -c -\ntar -xzf histogram-quantile.tar.gz\
+        \ histogram-quantile\ninstall -m 0755 histogram-quantile /var/lib/clickhouse/user_scripts/histogramQuantile\n"
+    volumes:
+      - user-scripts:/var/lib/clickhouse/user_scripts
+  signoz-telemetrystore-migrator:
+    image: signoz/signoz-otel-collector:v0.166.0@sha256:304876ba20a1da1f018bc63a0404fc51a4281159585fd1d557ed7de2affffac2
+    restart: 'no'
+    depends_on:
+      signoz-telemetrystore-clickhouse-0-0:
+        condition: service_healthy
+    entrypoint:
+      - /bin/sh
+      - -c
+    command:
+      - /signoz-otel-collector migrate ready && /signoz-otel-collector migrate bootstrap && /signoz-otel-collector
+        migrate sync up && /signoz-otel-collector migrate async up
+    environment:
+      SIGNOZ_OTEL_COLLECTOR_CLICKHOUSE_DSN: tcp://signoz-telemetrystore-clickhouse-0-0:9000
+      SIGNOZ_OTEL_COLLECTOR_TIMEOUT: 10m
+volumes:
+  database: {}
+  keeper: {}
+  clickhouse: {}
+  user-scripts: {}
+configs:
+  ingester:
+    content: |
+      connectors:
+        signozmeter:
+          dimensions:
+          - name: service.name
+          - name: deployment.environment
+          - name: host.name
+          metrics_flush_interval: 1h
+      exporters:
+        clickhouselogsexporter:
+          dsn: tcp://signoz-telemetrystore-clickhouse-0-0:9000/signoz_logs
+          sending_queue:
+            enabled: false
+          timeout: 45s
+          use_new_schema: true
+        clickhousetraces:
+          datasource: tcp://signoz-telemetrystore-clickhouse-0-0:9000/signoz_traces
+          low_cardinal_exception_grouping: false
+          sending_queue:
+            enabled: false
+          timeout: 45s
+          use_new_schema: true
+        metadataexporter:
+          cache:
+            provider: in_memory
+          dsn: tcp://signoz-telemetrystore-clickhouse-0-0:9000/signoz_metadata
+          enabled: true
+          timeout: 45s
+        signozclickhousemeter:
+          dsn: tcp://signoz-telemetrystore-clickhouse-0-0:9000/signoz_meter
+          sending_queue:
+            enabled: false
+          timeout: 45s
+        signozclickhousemetrics:
+          dsn: tcp://signoz-telemetrystore-clickhouse-0-0:9000/signoz_metrics
+          sending_queue:
+            enabled: false
+          timeout: 45s
+      extensions:
+        pprof:
+          endpoint: 0.0.0.0:1777
+        signoz_health_check:
+          endpoint: 0.0.0.0:13133
+      processors:
+        batch:
+          send_batch_max_size: 55000
+          send_batch_size: 50000
+          timeout: 5s
+        batch/meter:
+          send_batch_max_size: 25000
+          send_batch_size: 20000
+          timeout: 5s
+        filter/drop_stale:
+          error_mode: ignore
+          logs:
+            log_record:
+            - time_unix_nano != 0 and time < Now() - Duration("360h")
+            - time_unix_nano == 0 and observed_time_unix_nano != 0 and observed_time < Now()
+              - Duration("360h")
+          metrics:
+            datapoint:
+            - time_unix_nano != 0 and time < Now() - Duration("360h")
+          traces:
+            span:
+            - start_time_unix_nano != 0 and start_time < Now() - Duration("360h")
+        signozllmpricing:
+          attrs:
+            cache_read: gen_ai.usage.cache_read.input_tokens
+            cache_write: gen_ai.usage.cache_creation.input_tokens
+            in: gen_ai.usage.input_tokens
+            model: gen_ai.request.model
+            out: gen_ai.usage.output_tokens
+          default_pricing:
+            rules: []
+          output_attrs:
+            cache_read: signoz.gen_ai.usage.cache_read.input_tokens.cost
+            cache_write: signoz.gen_ai.usage.cache_write.input_tokens.cost
+            in: signoz.gen_ai.usage.input_tokens.cost
+            out: signoz.gen_ai.usage.output_tokens.cost
+            total: signoz.gen_ai.usage.tokens.cost
+        signozlogsnormalizer: {}
+        signozspanmapper:
+          groups: []
+        signozspanmetrics/delta:
+          aggregation_temporality: AGGREGATION_TEMPORALITY_DELTA
+          dimensions:
+          - default: default
+            name: service.namespace
+          - default: default
+            name: deployment.environment
+          - name: signoz.collector.id
+          - name: service.version
+          dimensions_cache_size: 100000
+          enable_exp_histogram: true
+          latency_histogram_buckets:
+          - 100us
+          - 1ms
+          - 2ms
+          - 6ms
+          - 10ms
+          - 50ms
+          - 100ms
+          - 250ms
+          - 500ms
+          - 1000ms
+          - 1400ms
+          - 2000ms
+          - 5s
+          - 10s
+          - 20s
+          - 40s
+          - 60s
+          metrics_exporter: signozclickhousemetrics
+          metrics_flush_interval: 60s
+      receivers:
+        otlp:
+          protocols:
+            grpc:
+              endpoint: 0.0.0.0:4317
+            http:
+              endpoint: 0.0.0.0:4318
+      service:
+        extensions:
+        - signoz_health_check
+        - pprof
+        pipelines:
+          logs:
+            exporters:
+            - clickhouselogsexporter
+            - signozmeter
+            - metadataexporter
+            processors:
+            - signozlogsnormalizer
+            - filter/drop_stale
+            - batch
+            receivers:
+            - otlp
+          metrics:
+            exporters:
+            - signozclickhousemetrics
+            - signozmeter
+            - metadataexporter
+            processors:
+            - filter/drop_stale
+            - batch
+            receivers:
+            - otlp
+          metrics/meter:
+            exporters:
+            - signozclickhousemeter
+            processors:
+            - batch/meter
+            receivers:
+            - signozmeter
+          traces:
+            exporters:
+            - clickhousetraces
+            - signozmeter
+            - metadataexporter
+            processors:
+            - signozspanmetrics/delta
+            - signozspanmapper
+            - signozllmpricing
+            - filter/drop_stale
+            - batch
+            receivers:
+            - otlp
+        telemetry:
+          logs:
+            encoding: json
+  opamp:
+    content: |
+      server_endpoint: ws://signoz-signoz-0:4320/v1/opamp
+  keeper:
+    content: |
+      keeper_server:
+        coordination_settings:
+          force_sync: false
+          operation_timeout_ms: 10000
+          raft_logs_level: warning
+          session_timeout_ms: 30000
+          snapshot_distance: 100000
+          snapshots_to_keep: 3
+        four_letter_word_white_list: '*'
+        log_storage_path: /var/lib/clickhouse-keeper/coordination/log
+        raft_configuration:
+          server:
+          - hostname: signoz-telemetrykeeper-clickhousekeeper-0
+            id: 0
+            port: 9234
+        server_id: 0
+        snapshot_storage_path: /var/lib/clickhouse-keeper/coordination/snapshots
+        tcp_port: 9181
+      listen_host: 0.0.0.0
+      logger:
+        console: true
+        level: information
+  clickhouse:
+    content: |
+      asynchronous_metric_log:
+        ttl: event_date + INTERVAL 1 DAY DELETE
+      dictionaries_config: '*_dictionary.xml'
+      display_name: cluster
+      distributed_ddl:
+        path: /clickhouse/task_queue/ddl
+      error_log:
+        ttl: event_date + INTERVAL 1 DAY DELETE
+      format_schema_path: /var/lib/clickhouse/format_schemas/
+      http_port: 8123
+      interserver_http_port: 9009
+      latency_log:
+        ttl: event_date + INTERVAL 1 DAY DELETE
+      listen_host: 0.0.0.0
+      logger:
+        console: 1
+        count: 10
+        formatting:
+          type: console
+        level: information
+        size: 1000M
+      macros:
+        replica: "00"
+        shard: "00"
+      metric_log:
+        flush_interval_milliseconds: 30000
+        ttl: event_date + INTERVAL 1 DAY DELETE
+      part_log:
+        ttl: event_date + INTERVAL 1 DAY DELETE
+      path: /var/lib/clickhouse/
+      processors_profile_log:
+        flush_interval_milliseconds: 30000
+        ttl: event_date + INTERVAL 1 DAY DELETE
+      profiles:
+        default:
+          load_balancing: random
+          log_queries: 1
+      query_log:
+        flush_interval_milliseconds: 30000
+        partition_by: toYYYYMM(event_date)
+        ttl: event_date + INTERVAL 1 DAY DELETE
+      query_metric_log:
+        ttl: event_date + INTERVAL 1 DAY DELETE
+      query_thread_log:
+        ttl: event_date + INTERVAL 1 DAY DELETE
+      query_views_log:
+        ttl: event_date + INTERVAL 1 DAY DELETE
+      quotas:
+        default:
+          interval:
+            duration: 3600
+            errors: 0
+            execution_time: 0
+            queries: 0
+            read_rows: 0
+            result_rows: 0
+      remote_servers:
+        cluster:
+          shard:
+          - replica:
+            - host: signoz-telemetrystore-clickhouse-0-0
+              port: 9000
+      session_log:
+        ttl: event_date + INTERVAL 1 DAY DELETE
+      tcp_port: 9000
+      text_log:
+        flush_interval_milliseconds: 30000
+        ttl: event_date + INTERVAL 1 DAY DELETE
+      tmp_path: /var/lib/clickhouse/tmp/
+      trace_log:
+        flush_interval_milliseconds: 30000
+        ttl: event_date + INTERVAL 1 DAY DELETE
+      user_defined_executable_functions_config: '*functions.yaml'
+      user_directories:
+        users_xml:
+          path: config-0-0.yaml
+      user_files_path: /var/lib/clickhouse/user_files/
+      user_scripts_path: /var/lib/clickhouse/user_scripts/
+      users:
+        default:
+          access_management: 1
+          named_collection_control: 1
+          networks:
+            ip: ::/0
+          password: ""
+          profile: default
+          quota: default
+          show_named_collection: 1
+          show_named_collection_secrets: 1
+      zookeeper:
+        node:
+        - host: signoz-telemetrykeeper-clickhousekeeper-0
+          port: 9181
+      zookeeper_log:
+        ttl: event_date + INTERVAL 1 DAY DELETE
+  functions:
+    content: |
+      functions:
+        argument:
+        - name: buckets
+          type: Array(Float64)
+        - name: counts
+          type: Array(Float64)
+        - name: quantile
+          type: Float64
+        command: ./histogramQuantile
+        format: CSV
+        name: histogramQuantile
+        return_type: Float64
+        type: executable

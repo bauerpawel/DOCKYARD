@@ -54,6 +54,9 @@ SLUGS = [
     "kroki", "vane", "label-studio", "rstudio", "azuracast", "go2rtc", "pigallery2", "pelican-panel",
     "akaunting", "ezbookkeeping", "tuwunel", "hortusfox", "part-db",
     "openclaw", "portainer-agent",
+    "ersatztv", "multi-scrobbler", "ejabberd", "otterwiki", "langflow", "sillytavern", "kokoro-fastapi",
+    "open-notebook", "growthbook", "nexus-repository", "chroma", "ferretdb", "frps", "nginx-ui", "oxidized",
+    "signoz", "enclosed", "erugo", "limesurvey", "palworld", "keystone",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -218,6 +221,13 @@ EXAMPLES = {
     "TUWUNEL_PUBLIC_URL": "https://matrix.example.com",
     "TUWUNEL_FEDERATION_HOST": "matrix.example.com:443",
     "HORTUSFOX_ADMIN_EMAIL": "admin@example.com",
+    "ERSATZTV_MEDIA_DIR": "/srv/media",
+    "EJABBERD_MACRO_HOST": "chat.example.com",
+    "LIMESURVEY_ADMIN_EMAIL": "admin@example.com",
+    "LIMESURVEY_PUBLIC_URL": "https://survey.example.com",
+    "OXIDIZED_DEVICE": "192.0.2.10",
+    "OXIDIZED_USERNAME": "backup",
+    "KEYSTONE_CONTROLLER_HOST": "192.0.2.20",
 }
 
 
@@ -323,12 +333,12 @@ def test_new_apps_keep_descriptions_setup_notes_and_secrets_in_mcp(additions, mc
     assert plan["description"] == app["description"]
     assert plan["note"] == app["note"]
     assert plan["ready"] is True, plan["blockers"]
-    if slug not in {"komodo", "windmill", "anythingllm", "librenms", "dockhand", "phpipam", "music-assistant", "borgmatic", "shoko-server", "lyrion", "scrypted", "zigbee2mqtt", "zwave-js-ui", "diun", "ntopng", "wud", "photoview", "docker-mailserver", "wg-easy", "crowdsec", "coder", "gluetun", "pigallery2", "portainer-agent"}:
+    if slug not in {"komodo", "windmill", "anythingllm", "librenms", "dockhand", "phpipam", "music-assistant", "borgmatic", "shoko-server", "lyrion", "scrypted", "zigbee2mqtt", "zwave-js-ui", "diun", "ntopng", "wud", "photoview", "docker-mailserver", "wg-easy", "crowdsec", "coder", "gluetun", "pigallery2", "portainer-agent", "ersatztv", "keystone"}:
         assert result["plan"]["ready"] is True, result["plan"]["blockers"]
     if source["type"] == "compose":
-        assert bool(plan["published_ports"]) is (slug not in {"borgmatic", "recyclarr", "scrypted"}), slug
+        assert bool(plan["published_ports"]) is (slug not in {"borgmatic", "recyclarr", "scrypted", "keystone"}), slug
         assert not any("${" in port for port in plan["published_ports"])
-    if slug in {"valkey", "borgmatic", "recyclarr", "scrypted"}:
+    if slug in {"valkey", "borgmatic", "recyclarr", "scrypted", "keystone"}:
         assert plan["suggested_url"] is None
     if slug == "paperless-gpt":
         assert plan["suggested_url"] == "http://localhost:8087"
@@ -1196,7 +1206,7 @@ def test_required_compose_values_cannot_be_silently_omitted(tmp_path, additions)
         text = (ROOT / app["compose"]).read_text(encoding="utf-8")
         # Escaped $${...} belongs to embedded scripts executed inside containers.
         required = set(re.findall(r"(?<!\$)\$\{([A-Z_0-9]+):\?", text))
-        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane"}, slug
+        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane", "multi-scrobbler", "kokoro-fastapi", "chroma"}, slug
         declared = {spec["name"] for spec in app["env"]}
         assert required <= declared, (slug, required - declared)
         for missing in required:
@@ -1647,3 +1657,132 @@ def test_portainer_agent_host_control_requires_approval(additions, mcp_results):
     assert any('volume "/" mounts' in item for item in result["plan"]["warnings"])
     assert "MCP approval" in app["description"]
     assert "AGENT_SECRET" in app["note"] and "first Portainer Server" in app["note"]
+
+
+@pytest.mark.parametrize("slug,warning", [("ersatztv", "ERSATZTV_MEDIA_DIR"), ("keystone", "network_mode")])
+def test_media_directory_and_host_network_require_approval(mcp_results, slug, warning):
+    result = mcp_results[slug]
+    assert result["plan"]["ready"] is False
+    assert result["approved"]["ready"] is True
+    assert any(warning in item for item in result["plan"]["warnings"])
+    assert "MCP approval" in result["app"]["description"]
+
+
+def test_ersatztv_batch_reuses_catalog_services_and_keeps_web_ports_local(additions):
+    postgres = yaml.safe_load((ROOT / "apps/postgresql.yaml").read_text(encoding="utf-8"))["image"]
+    mariadb = yaml.safe_load((ROOT / "stacks/glpi/docker-compose.yml").read_text(encoding="utf-8"))["services"]["db"]["image"]
+    mongo = yaml.safe_load((ROOT / additions["rocket-chat"]["compose"]).read_text(encoding="utf-8"))["services"]["mongodb"]["image"]
+    slugs = ["ersatztv", "multi-scrobbler", "langflow", "kokoro-fastapi", "open-notebook", "growthbook", "chroma",
+             "ferretdb", "frps", "oxidized", "signoz", "limesurvey", "keystone"]
+    stacks = {slug: yaml.safe_load((ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))["services"]
+              for slug in slugs}
+    expected = {("langflow", "db"): postgres, ("signoz", "signoz-metastore-postgres-0"): postgres,
+                ("limesurvey", "db"): mariadb, ("growthbook", "mongo"): mongo}
+    for (slug, service), image in expected.items():
+        assert stacks[slug][service]["image"] == image, (slug, service)
+    public = {("ersatztv", "${ERSATZTV_PORT:-8409}:8409"), ("frps", "7000:7000/tcp"),
+              ("frps", "6000-6010:6000-6010/tcp"), ("frps", "6000-6010:6000-6010/udp"),
+              ("signoz", "4317:4317/tcp"), ("signoz", "4318:4318/tcp")}
+    for slug, services in stacks.items():
+        for name, service in services.items():
+            assert "@sha256:" in service["image"], (slug, name)
+            for port in service.get("ports", []):
+                assert port.startswith("127.0.0.1:") or (slug, port) in public, (slug, name, port)
+    assert stacks["keystone"]["keystone"]["network_mode"] == "host" and "ports" not in stacks["keystone"]["keystone"]
+    for slug, service in [("langflow", "db"), ("signoz", "signoz-metastore-postgres-0"), ("limesurvey", "db"),
+                          ("growthbook", "mongo"), ("ferretdb", "postgres"), ("open-notebook", "surrealdb")]:
+        assert not stacks[slug][service].get("ports"), (slug, service)
+    langflow = stacks["langflow"]["langflow"]["environment"]
+    assert langflow["LANGFLOW_AUTO_LOGIN"] == "false" and langflow["LANGFLOW_NEW_USER_IS_ACTIVE"] == "false"
+    assert stacks["open-notebook"]["surrealdb"]["environment"]["SURREAL_PASS"] == "${SURREAL_PASSWORD:?Set SURREAL_PASSWORD}"
+    assert "--pass" not in stacks["open-notebook"]["surrealdb"]["command"]
+    assert stacks["ferretdb"]["ferretdb"]["environment"]["FERRETDB_TELEMETRY"] == "disable"
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_ersatztv_reads_media_from_an_existing_host_directory(tmp_path, additions):
+    app = resolved_stack(tmp_path, additions, "ersatztv")["services"]["ersatztv"]
+    mount = next(volume for volume in app["volumes"] if volume["target"] == "/media")
+    assert mount["type"] == "bind" and mount["read_only"] is True
+    assert mount["source"].replace("\\", "/").endswith(EXAMPLES["ERSATZTV_MEDIA_DIR"])
+    assert_bind_refuses_to_create_host_path(mount, (ROOT / additions["ersatztv"]["compose"]).read_text(encoding="utf-8"))
+    assert "no login" in additions["ersatztv"]["note"]
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_ersatztv_batch_first_run_jobs_read_secrets_from_the_environment(tmp_path, additions):
+    oxidized = resolved_stack(tmp_path, additions, "oxidized")
+    services = oxidized["services"]
+    script = services["router-db"]["command"][0].replace("$$", "$")
+    password = env_for(additions["oxidized"])["OXIDIZED_PASSWORD"]
+    assert password not in script and '"$OXIDIZED_PASSWORD"' in script and '[ -s "$db" ] ||' in script
+    assert services["router-db"]["restart"] == "no" and services["router-db"]["user"] == "root"
+    assert services["oxidized"]["depends_on"]["router-db"]["condition"] == "service_completed_successfully"
+    config = oxidized["configs"]["oxidized-config"]["content"]
+    assert "rest: 0.0.0.0:8888" in config and "file: /home/oxidized/.config/oxidized/router.db" in config
+    assert password not in config
+    limesurvey = resolved_stack(tmp_path, additions, "limesurvey")["services"]
+    keys = limesurvey["encryption-keys"]["command"][0].replace("$$", "$")
+    assert "[ -s secretboxkey ] ||" in keys and "sodium_crypto_secretbox_keygen()" in keys and "chmod 0400" in keys
+    assert limesurvey["limesurvey"]["depends_on"]["encryption-keys"]["condition"] == "service_completed_successfully"
+    environment = limesurvey["limesurvey"]["environment"]
+    assert {environment[name] for name in environment if name.startswith("ENCRYPT_")} == {
+        "/security/keypair", "/security/publickey", "/security/secretkey", "/security/nonce", "/security/secretboxkey"}
+    assert any(volume["source"] == "security" and volume.get("read_only") for volume in limesurvey["limesurvey"]["volumes"])
+    signoz = resolved_stack(tmp_path, additions, "signoz")
+    histogram = signoz["services"]["signoz-telemetrystore-user-scripts"]["command"][0]
+    assert "sha256sum -c -" in histogram and histogram.count("sha256sum") == 1
+    assert "33997073eb6d82b7be4f27f9fc8ec9e28a395e0f20674d5d54bb2fa28a75488d" in histogram
+    assert "e5605ebffa82a450ebbcdf6cf19dad546e1e40d52dbf3e03cfd2d2d5b7394211" in histogram
+    for name in ["signoz-signoz-0", "ingester"]:
+        assert signoz["services"][name]["depends_on"]["signoz-telemetrystore-migrator"]["condition"] == \
+            "service_completed_successfully"
+    for name in ["ingester", "opamp", "keeper", "clickhouse", "functions"]:
+        assert "$" not in signoz["configs"][name]["content"]
+        yaml.safe_load(signoz["configs"][name]["content"])
+    hosts = set(signoz["services"])
+    clickhouse = yaml.safe_load(signoz["configs"]["clickhouse"]["content"])
+    assert clickhouse["zookeeper"]["node"][0]["host"] in hosts
+    assert clickhouse["remote_servers"]["cluster"]["shard"][0]["replica"][0]["host"] in hosts
+    assert "ws://signoz-signoz-0:4320/" in signoz["configs"]["opamp"]["content"]
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_frps_config_reads_the_token_and_dashboard_password_from_the_environment(tmp_path, additions):
+    frps = resolved_stack(tmp_path, additions, "frps")
+    config = tomllib.loads(frps["configs"]["frps-config"]["content"])
+    assert config["auth"] == {"method": "token", "token": "{{ .Envs.FRPS_AUTH_TOKEN }}"}
+    assert config["webServer"]["password"] == "{{ .Envs.FRPS_DASHBOARD_PASSWORD }}"
+    assert config["allowPorts"] == [{"start": 6000, "end": 6010}] and config["bindPort"] == 7000
+    values = env_for(additions["frps"])
+    assert frps["services"]["frps"]["environment"]["FRPS_AUTH_TOKEN"] == values["FRPS_AUTH_TOKEN"]
+    assert values["FRPS_AUTH_TOKEN"] not in frps["configs"]["frps-config"]["content"]
+    ports = {(port.get("host_ip"), port["published"], port["target"], port["protocol"])
+             for port in frps["services"]["frps"]["ports"]}
+    assert ("127.0.0.1", "7500", 7500, "tcp") in ports and (None, "7000", 7000, "tcp") in ports
+    assert {(str(n), n, protocol) for n in range(6000, 6011) for protocol in ("tcp", "udp")} <= {
+        (published, target, protocol) for _, published, target, protocol in ports}
+
+
+def test_ersatztv_batch_container_templates_keep_first_accounts_private(additions):
+    def env(slug):
+        return {spec["name"]: spec for spec in additions[slug].get("env", [])}
+    otterwiki = env("otterwiki")
+    for name in ["READ_ACCESS", "WRITE_ACCESS", "ATTACHMENT_ACCESS"]:
+        assert [item["value"] for item in otterwiki[name]["select"] if item.get("default")] == ["APPROVED"], name
+    assert otterwiki["AUTO_APPROVAL"]["default"] == "False"
+    sillytavern = env("sillytavern")
+    assert sillytavern["SILLYTAVERN_BASICAUTHMODE"]["default"] == "true" and sillytavern["SILLYTAVERN_BASICAUTHMODE"]["preset"]
+    assert sillytavern["SILLYTAVERN_WHITELISTMODE"]["default"] == "false"
+    for slug, name in [("sillytavern", "SILLYTAVERN_BASICAUTHUSER_PASSWORD"), ("ejabberd", "REGISTER_ADMIN_PASSWORD"),
+                       ("palworld", "SERVER_PASSWORD"), ("palworld", "ADMIN_PASSWORD")]:
+        assert "default" not in env(slug)[name], (slug, name)
+    assert additions["ejabberd"]["ports"][0] == "5443:5443/tcp"
+    assert "/opt/ejabberd/database" in {volume["container"] for volume in additions["ejabberd"]["volumes"]}
+    assert additions["palworld"]["ports"] == ["8211:8211/udp", "27015:27015/udp"]
+    assert additions["nexus-repository"]["volumes"] == [{"container": "/nexus-data"}]
+    assert "admin.password" in additions["nexus-repository"]["note"]
+    for slug in ["erugo", "nginx-ui", "otterwiki"]:
+        assert "first" in additions[slug]["note"], slug
+    for slug in ["ejabberd", "otterwiki", "sillytavern", "nexus-repository", "nginx-ui", "enclosed", "erugo", "palworld"]:
+        assert additions[slug]["type"] == "container" and additions[slug]["restart_policy"] == "unless-stopped"

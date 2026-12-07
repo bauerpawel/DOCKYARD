@@ -1,0 +1,70 @@
+services:
+  encryption-keys:
+    image: martialblog/limesurvey:7.13.0-261130-apache@sha256:ea9fe6403c5ee008ac874770ac11d2a54463d891de2a6dfcab93cf642cdd1e64
+    restart: 'no'
+    user: root
+    entrypoint:
+      - sh
+      - -c
+    command:
+      - set -eu; cd /security; [ -s secretboxkey ] || php -r '$$k = sodium_crypto_box_keypair(); file_put_contents("keypair",
+        bin2hex($$k)); file_put_contents("publickey", bin2hex(sodium_crypto_box_publickey($$k))); file_put_contents("secretkey",
+        bin2hex(sodium_crypto_box_secretkey($$k))); file_put_contents("nonce", bin2hex(random_bytes(SODIUM_CRYPTO_SECRETBOX_NONCEBYTES)));
+        file_put_contents("secretboxkey", bin2hex(sodium_crypto_secretbox_keygen()));'; chown 33:33 keypair
+        publickey secretkey nonce secretboxkey; chmod 0400 keypair publickey secretkey nonce secretboxkey
+    volumes:
+      - security:/security
+  limesurvey:
+    image: martialblog/limesurvey:7.13.0-261130-apache@sha256:ea9fe6403c5ee008ac874770ac11d2a54463d891de2a6dfcab93cf642cdd1e64
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      encryption-keys:
+        condition: service_completed_successfully
+    environment:
+      DB_TYPE: mysql
+      DB_HOST: db
+      DB_PORT: '3306'
+      DB_NAME: limesurvey
+      DB_USERNAME: limesurvey
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      DB_MYSQL_ENGINE: InnoDB
+      ADMIN_USER: ${LIMESURVEY_ADMIN_USER:-admin}
+      ADMIN_NAME: Administrator
+      ADMIN_EMAIL: ${LIMESURVEY_ADMIN_EMAIL:?Set LIMESURVEY_ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${LIMESURVEY_ADMIN_PASSWORD:?Set LIMESURVEY_ADMIN_PASSWORD}
+      PUBLIC_URL: ${LIMESURVEY_PUBLIC_URL:-}
+      ENCRYPT_KEYPAIR_FILE: /security/keypair
+      ENCRYPT_PUBLIC_KEY_FILE: /security/publickey
+      ENCRYPT_SECRET_KEY_FILE: /security/secretkey
+      ENCRYPT_NONCE_FILE: /security/nonce
+      ENCRYPT_SECRET_BOX_KEY_FILE: /security/secretboxkey
+    ports:
+      - 127.0.0.1:${LIMESURVEY_PORT:-8080}:8080
+    volumes:
+      - upload:/var/www/html/upload
+      - security:/security:ro
+  db:
+    image: mariadb:11.8@sha256:c4124d1afa875e47f2892edf26b482fa54f796e2f342d3717a04ca091a22a9bd
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: limesurvey
+      MARIADB_USER: limesurvey
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD}
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD
+        - healthcheck.sh
+        - --connect
+        - --innodb_initialized
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  upload: {}
+  security: {}
+  database: {}

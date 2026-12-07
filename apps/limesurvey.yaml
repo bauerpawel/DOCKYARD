@@ -1,0 +1,44 @@
+name: LimeSurvey
+slug: limesurvey
+category: Business & Finance
+type: compose
+image: martialblog/limesurvey:7.13.0-261130-apache@sha256:ea9fe6403c5ee008ac874770ac11d2a54463d891de2a6dfcab93cf642cdd1e64
+compose: stacks/limesurvey/docker-compose.yml
+description: >-
+  Online survey platform with dozens of question types, conditions and quotas, multilingual surveys, tokens
+  for closed participant lists and statistics with export to spreadsheets and SPSS. Uses a private MariaDB;
+  the web UI listens on host loopback.
+note: >-
+  Generate DB_PASSWORD, DB_ROOT_PASSWORD and LIMESURVEY_ADMIN_PASSWORD with openssl rand -hex 32. The first
+  start installs the database and creates the administrator; later changes to the ADMIN values have no effect,
+  so change the password in the application. A one-shot job generates the data encryption keys once and keeps
+  them in the security volume: back it up with the database, because encrypted responses cannot be read without
+  it. Open local port 8080 and sign in at /admin. Set LIMESURVEY_PUBLIC_URL behind an HTTPS proxy so survey
+  links use the public address, and configure email in Global settings. Documentation: https://github.com/martialblog/docker-limesurvey#readme
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/limesurvey.png
+website: https://www.limesurvey.org/
+env:
+  - name: LIMESURVEY_ADMIN_USER
+    label: Admin user
+    description: Login of the first administrator.
+    default: admin
+  - name: LIMESURVEY_ADMIN_EMAIL
+    label: Admin email
+    description: Required. Email address of the first administrator.
+  - name: LIMESURVEY_ADMIN_PASSWORD
+    label: Admin password
+    description: Required. Generate with openssl rand -hex 32 and keep it with backups.
+  - name: LIMESURVEY_PUBLIC_URL
+    label: Public URL
+    description: Address used in survey links, for example https://survey.example.com. Leave empty to use
+      the request address.
+  - name: DB_PASSWORD
+    label: Database password
+    description: Required. Generate with openssl rand -hex 32 and keep it with backups.
+  - name: DB_ROOT_PASSWORD
+    label: Database root password
+    description: Required. Generate with openssl rand -hex 32 and keep it with backups.
+  - name: LIMESURVEY_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '8080'

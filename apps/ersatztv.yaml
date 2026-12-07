@@ -1,0 +1,32 @@
+name: ErsatzTV
+slug: ersatztv
+category: Media
+type: compose
+image: ghcr.io/ersatztv/legacy:v26.15.0@sha256:354d096f31f81df964e38125a3dcd918ea946916f2742623ed9b2b9501f13aae
+compose: stacks/ersatztv/docker-compose.yml
+description: >-
+  Builds live IPTV channels from your own movies, shows and music videos and streams them as an M3U playlist,
+  XMLTV guide and HDHomeRun tuner for Plex, Jellyfin, Emby and IPTV players. The media directory is mounted
+  read-only from the host, so deployment through the MCP plan needs MCP approval. Port 8409 is published on
+  all interfaces for players on the local network.
+note: >-
+  Set ERSATZTV_MEDIA_DIR to an existing host directory with your media; it is mounted read-only at /media.
+  Open port 8409, add a local library that points at /media, scan it, then build collections, schedules and
+  channels. Players use http://HOST:8409/iptv/channels.m3u and the XMLTV guide, or add the HDHomeRun tuner.
+  ErsatzTV has no login: keep port 8409 on a trusted network and never forward it to the internet. Transcoding
+  uses the CPU; hardware acceleration needs devices added to the service. The configuration database stays
+  in the config volume. Documentation: https://ersatztv.org/docs/installation/docker
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/ersatztv.png
+website: https://ersatztv.org/
+env:
+  - name: ERSATZTV_MEDIA_DIR
+    label: Media directory
+    description: Required. Existing host directory with media, mounted read-only.
+  - name: ERSATZTV_PORT
+    label: Host port
+    description: Free host TCP port published on all interfaces for the web UI and IPTV streams.
+    default: '8409'
+  - name: TZ
+    label: Time zone
+    description: IANA time zone, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

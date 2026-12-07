@@ -1,0 +1,36 @@
+name: Open Notebook
+slug: open-notebook
+category: Productivity
+type: compose
+image: lfnovo/open_notebook:1.16.0@sha256:c68615cc01ce2c6fc1b57ef368e114bd9dc7eff8ff555f3100e3e9986dc356a6
+compose: stacks/open-notebook/docker-compose.yml
+description: >-
+  Research notebook in the style of NotebookLM: collects PDFs, web pages, audio and video as sources, answers
+  questions with citations, writes notes and generates podcasts with the AI providers you choose. Stores data
+  in a private SurrealDB. Password-protected; the web UI and API listen on host loopback.
+note: >-
+  Generate OPEN_NOTEBOOK_ENCRYPTION_KEY, OPEN_NOTEBOOK_PASSWORD and SURREAL_PASSWORD with openssl rand -hex
+  32. The encryption key protects the provider API keys saved in the app; keep it with backups, because a
+  new key cannot decrypt stored keys. Open local port 8502, sign in with the password, and add model providers
+  in Settings. Port 5055 serves the REST API with the same password. Sources, uploads and the database stay
+  in the data and surrealdb volumes. Documentation: https://github.com/lfnovo/open-notebook/blob/main/docs/1-INSTALLATION/docker-compose.md
+logo: https://raw.githubusercontent.com/lfnovo/open-notebook/main/frontend/public/logo.svg
+website: https://www.open-notebook.ai/
+env:
+  - name: OPEN_NOTEBOOK_PASSWORD
+    label: Password
+    description: Required. Login password for the web UI and API.
+  - name: OPEN_NOTEBOOK_ENCRYPTION_KEY
+    label: Encryption key
+    description: Required. Generate with openssl rand -hex 32 and keep it with backups.
+  - name: SURREAL_PASSWORD
+    label: SurrealDB password
+    description: Required. Generate with openssl rand -hex 32 and keep it with backups.
+  - name: OPEN_NOTEBOOK_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '8502'
+  - name: OPEN_NOTEBOOK_API_PORT
+    label: Local API port
+    description: Free host TCP port bound to 127.0.0.1 for the REST API.
+    default: '5055'

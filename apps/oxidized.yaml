@@ -1,0 +1,38 @@
+name: Oxidized
+slug: oxidized
+category: Networking
+type: compose
+image: oxidized/oxidized:0.38.1@sha256:bc73a214316c18ab50a3021a34ab99eb72eb9845e13f0e7513f459546d411fc6
+compose: stacks/oxidized/docker-compose.yml
+description: >-
+  Network device configuration backup tool, a RANCID replacement: logs in to routers, switches and firewalls
+  over SSH, saves their configuration to a Git repository and shows versions and diffs in a web interface.
+  The web interface listens on host loopback.
+note: >-
+  Set the first device: its address or name, Oxidized model (for example ios, junos, routeros, procurve or
+  fortios) and SSH credentials. A one-shot job writes it to router.db in the data volume if the file is empty;
+  Oxidized refuses to start without devices. Add more devices as name:model:username:password lines with docker
+  compose exec oxidized sh -c 'cat >> /home/oxidized/.config/oxidized/router.db'; avoid colons in passwords.
+  Changes are picked up within 10 minutes. SSH host keys are not verified. Open local port 8888 to see nodes,
+  versions and diffs; the web interface has no login. Configurations are kept in configs.git in the data volume.
+  Documentation: https://github.com/ytti/oxidized/blob/master/docs/Docker.md
+logo: https://github.com/ytti.png
+website: https://github.com/ytti/oxidized
+env:
+  - name: OXIDIZED_DEVICE
+    label: First device
+    description: Required. Host name or IP address of the first device.
+  - name: OXIDIZED_MODEL
+    label: Device model
+    description: Oxidized model name of the first device.
+    default: ios
+  - name: OXIDIZED_USERNAME
+    label: Device user
+    description: Required. SSH user name on the first device.
+  - name: OXIDIZED_PASSWORD
+    label: Device password
+    description: Required. SSH password on the first device; no colons.
+  - name: OXIDIZED_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web interface.
+    default: '8888'

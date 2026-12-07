@@ -1,0 +1,29 @@
+services:
+  frps:
+    image: ghcr.io/fatedier/frps:v0.72.0@sha256:17abb20dd392557a44070d9726954630c0eb1f7a9bd6ead5ae9150d165179ea4
+    restart: unless-stopped
+    command:
+      - -c
+      - /etc/frp/frps.toml
+    environment:
+      FRPS_AUTH_TOKEN: ${FRPS_AUTH_TOKEN:?Set FRPS_AUTH_TOKEN}
+      FRPS_DASHBOARD_PASSWORD: ${FRPS_DASHBOARD_PASSWORD:?Set FRPS_DASHBOARD_PASSWORD}
+    ports:
+      - 127.0.0.1:${FRPS_DASHBOARD_PORT:-7500}:7500
+      - 7000:7000/tcp
+      - 6000-6010:6000-6010/tcp
+      - 6000-6010:6000-6010/udp
+    configs:
+      - source: frps-config
+        target: /etc/frp/frps.toml
+configs:
+  frps-config:
+    content: |
+      bindPort = 7000
+      auth.method = "token"
+      auth.token = "{{ .Envs.FRPS_AUTH_TOKEN }}"
+      allowPorts = [{ start = 6000, end = 6010 }]
+      webServer.addr = "0.0.0.0"
+      webServer.port = 7500
+      webServer.user = "admin"
+      webServer.password = "{{ .Envs.FRPS_DASHBOARD_PASSWORD }}"

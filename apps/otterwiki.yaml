@@ -1,0 +1,68 @@
+name: An Otter Wiki
+slug: otterwiki
+category: Productivity
+type: container
+image: redimp/otterwiki:2.28.0@sha256:e5d25dc6ca74cef16c6b94cb1f8f7829cefa77e86d27d8663881b268b8547cf9
+description: >-
+  Minimalist Markdown wiki that stores every page in a Git repository, with page history, diffs, attachments,
+  a sidebar page index and full-text search. Defaults to a private wiki where only approved accounts can read
+  and edit.
+note: >-
+  Open port 8080 right after the first start and register the first account; it becomes the administrator.
+  Later registrations wait for approval in the user management page. Change READ_ACCESS, WRITE_ACCESS or ATTACHMENT_ACCESS
+  to open the wiki to registered users or to everyone. Email confirmation is off because no mail server is
+  configured; add MAIL_* settings in Settings before enabling it. The Git repository with all pages and the
+  SQLite user database stay in /app-data. Documentation: https://otterwiki.com/Installation
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/an-otter-wiki.png
+website: https://otterwiki.com/
+restart_policy: unless-stopped
+ports:
+  - 8080:80/tcp
+volumes:
+  - container: /app-data
+env:
+  - name: SITE_NAME
+    label: Site name
+    description: Name shown in the header and page titles.
+    default: An Otter Wiki
+  - name: READ_ACCESS
+    label: Read access
+    description: Who can read pages and attachments.
+    select:
+      - text: Anyone
+        value: ANONYMOUS
+      - text: Registered users
+        value: REGISTERED
+      - text: Approved users
+        value: APPROVED
+        default: true
+  - name: WRITE_ACCESS
+    label: Write access
+    description: Who can edit pages.
+    select:
+      - text: Anyone
+        value: ANONYMOUS
+      - text: Registered users
+        value: REGISTERED
+      - text: Approved users
+        value: APPROVED
+        default: true
+  - name: ATTACHMENT_ACCESS
+    label: Attachment access
+    description: Who can upload attachments.
+    select:
+      - text: Anyone
+        value: ANONYMOUS
+      - text: Registered users
+        value: REGISTERED
+      - text: Approved users
+        value: APPROVED
+        default: true
+  - name: AUTO_APPROVAL
+    label: Approve new accounts automatically
+    description: Keep False to approve accounts manually.
+    default: 'False'
+  - name: EMAIL_NEEDS_CONFIRMATION
+    label: Require email confirmation
+    description: Needs a configured mail server.
+    default: 'False'

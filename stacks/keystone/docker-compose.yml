@@ -1,0 +1,13 @@
+services:
+  keystone:
+    image: ghcr.io/seearms/keystone-aio:0.1.10@sha256:65cf581be3f655d533ff63111aad2bf45240e4c026075149ca4c38146b45510e
+    restart: unless-stopped
+    network_mode: host
+    stop_grace_period: 60s
+    environment:
+      KEYSTONE_CONTROLLER_HOST: ${KEYSTONE_CONTROLLER_HOST:?Set KEYSTONE_CONTROLLER_HOST}
+      TZ: ${TZ:-Etc/UTC}
+    volumes:
+      - data:/data
+volumes:
+  data: {}
