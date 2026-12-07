@@ -53,6 +53,7 @@ SLUGS = [
     "filebrowser-quantum", "gluetun", "coturn", "warpgate", "graylog", "kener", "psono", "langfuse",
     "kroki", "vane", "label-studio", "rstudio", "azuracast", "go2rtc", "pigallery2", "pelican-panel",
     "akaunting", "ezbookkeeping", "tuwunel", "hortusfox", "part-db",
+    "openclaw", "portainer-agent",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -322,7 +323,7 @@ def test_new_apps_keep_descriptions_setup_notes_and_secrets_in_mcp(additions, mc
     assert plan["description"] == app["description"]
     assert plan["note"] == app["note"]
     assert plan["ready"] is True, plan["blockers"]
-    if slug not in {"komodo", "windmill", "anythingllm", "librenms", "dockhand", "phpipam", "music-assistant", "borgmatic", "shoko-server", "lyrion", "scrypted", "zigbee2mqtt", "zwave-js-ui", "diun", "ntopng", "wud", "photoview", "docker-mailserver", "wg-easy", "crowdsec", "coder", "gluetun", "pigallery2"}:
+    if slug not in {"komodo", "windmill", "anythingllm", "librenms", "dockhand", "phpipam", "music-assistant", "borgmatic", "shoko-server", "lyrion", "scrypted", "zigbee2mqtt", "zwave-js-ui", "diun", "ntopng", "wud", "photoview", "docker-mailserver", "wg-easy", "crowdsec", "coder", "gluetun", "pigallery2", "portainer-agent"}:
         assert result["plan"]["ready"] is True, result["plan"]["blockers"]
     if source["type"] == "compose":
         assert bool(plan["published_ports"]) is (slug not in {"borgmatic", "recyclarr", "scrypted"}), slug
@@ -1602,3 +1603,47 @@ def test_gluetun_batch_container_templates_keep_first_accounts_private(additions
     assert "EBK_USER_ENABLE_REGISTER to false" in additions["ezbookkeeping"]["note"]
     for slug in ["label-studio", "rstudio", "ezbookkeeping", "part-db"]:
         assert additions[slug]["type"] == "container" and additions[slug]["restart_policy"] == "unless-stopped"
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_openclaw_runs_the_pinned_image_onboards_once_and_keeps_the_gateway_local(tmp_path, additions):
+    app = additions["openclaw"]
+    assert "repository" not in app and app["compose"] == "stacks/openclaw/docker-compose.yml"
+    lock = json.loads((ROOT / "stacks.lock.json").read_text(encoding="utf-8"))
+    assert "openclaw/openclaw" not in lock["repositories"]
+    services = resolved_stack(tmp_path, additions, "openclaw")["services"]
+    assert set(services) == {"openclaw-init", "openclaw-gateway"}
+    for service in services.values():
+        assert service["image"] == app["image"] and "@sha256:" in service["image"]
+        assert "build" not in service
+        assert {"NET_RAW", "NET_ADMIN"} <= set(service["cap_drop"])
+        assert service["environment"]["OPENCLAW_GATEWAY_TOKEN"] == env_for(app)["OPENCLAW_GATEWAY_TOKEN"]
+        assert {volume["source"] for volume in service["volumes"]} == {"data", "auth-secrets"}
+    init, gateway = services["openclaw-init"], services["openclaw-gateway"]
+    assert init["restart"] == "no" and init["entrypoint"] == ["sh", "-c"]
+    script = init["command"][0].replace("$$", "$")
+    assert script.startswith('[ -s "$OPENCLAW_CONFIG_PATH" ] || exec node dist/index.js onboard --non-interactive')
+    assert "--gateway-token-ref-env OPENCLAW_GATEWAY_TOKEN" in script and "--auth-choice skip" in script
+    assert env_for(app)["OPENCLAW_GATEWAY_TOKEN"] not in script
+    assert gateway["depends_on"]["openclaw-init"]["condition"] == "service_completed_successfully"
+    assert gateway["command"][2:5] == ["gateway", "--bind", "lan"]
+    [port] = gateway["ports"]
+    assert (port["host_ip"], port["target"], port["published"]) == ("127.0.0.1", 18789, "18789")
+    assert {spec["name"] for spec in app["env"]} == {"OPENCLAW_GATEWAY_TOKEN", "OPENCLAW_PORT", "TZ"}
+
+
+def test_portainer_agent_host_control_requires_approval(additions, mcp_results):
+    app = additions["portainer-agent"]
+    assert app["type"] == "container" and app["image"].startswith("portainer/agent:2.45.4@sha256:")
+    assert {(volume["bind"], volume["container"]) for volume in app["volumes"]} == {
+        ("/var/run/docker.sock", "/var/run/docker.sock"), ("/var/lib/docker/volumes", "/var/lib/docker/volumes"),
+        ("/", "/host")}
+    assert app["ports"] == ["9001:9001/tcp"]
+    assert "default" not in app["env"][0] and app["env"][0]["name"] == "AGENT_SECRET"
+    result = mcp_results["portainer-agent"]
+    assert result["plan"]["ready"] is False
+    assert result["approved"]["ready"] is True
+    assert any("docker.sock" in item for item in result["plan"]["warnings"])
+    assert any('volume "/" mounts' in item for item in result["plan"]["warnings"])
+    assert "MCP approval" in app["description"]
+    assert "AGENT_SECRET" in app["note"] and "first Portainer Server" in app["note"]

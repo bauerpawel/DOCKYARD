@@ -2,32 +2,35 @@ name: OpenClaw
 slug: openclaw
 category: Automation
 type: compose
-repository:
-  url: https://github.com/openclaw/openclaw
-  stackfile: docker-compose.yml
-description: Personal AI assistant platform running on your own hardware. Connects to multiple messaging
-  channels (WhatsApp, Telegram, Discord, Slack, Mattermost and more) and acts as a self-hosted AI gateway.
-  Built on Node.js 22 with a local-first, privacy-focused architecture.
-logo: https://github.com/openclaw.png
-website: https://github.com/openclaw
+image: ghcr.io/openclaw/openclaw:2026.12.4@sha256:390647b005178da03112c382fcfc93a8fac82b3f08603ba13de32b717bdb4cf9
+compose: stacks/openclaw/docker-compose.yml
+description: >-
+  Self-hosted personal AI assistant gateway. Connects model providers to messaging channels such as WhatsApp,
+  Telegram, Discord, Slack and Mattermost, and manages agents, sessions, skills and tools from a browser Control
+  UI. Uses the official prebuilt image; a one-shot job writes the local gateway configuration on the first
+  start. The Control UI listens on host loopback.
+note: >-
+  Generate OPENCLAW_GATEWAY_TOKEN with openssl rand -hex 32; clients and the Control UI authenticate with
+  it. On the first start the openclaw-init job runs non-interactive local onboarding (token authentication
+  from the environment, no model provider, no channels) and skips an existing configuration. Open local port
+  18789 and paste the token under Settings. If the UI reports that pairing is required, run docker compose
+  exec openclaw-gateway node dist/index.js devices list, then devices approve REQUEST_ID. Connect a model
+  provider by rerunning onboarding interactively: docker compose exec -it openclaw-gateway node dist/index.js
+  onboard. Add channels with channels add or channels login (WhatsApp QR) in the same way. Agents run commands
+  and tools inside the container: keep the port private and use an SSH tunnel or an HTTPS proxy with gateway.publicOrigin
+  for remote access. Configuration, sessions, the workspace and stored credentials stay in the data and auth-secrets
+  volumes. Documentation: https://docs.openclaw.ai/install/docker
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/openclaw.png
+website: https://openclaw.ai/
 env:
-- name: OPENCLAW_GATEWAY_TOKEN
-  label: Gateway Token
-  description: Authentication token for the OpenClaw gateway WebSocket endpoint (required).
-  default: ''
-- name: OPENCLAW_CONFIG_DIR
-  label: Config Directory
-  description: Host path for persistent configuration, sessions and workspace data.
-  default: /data/openclaw/config
-- name: OPENCLAW_WORKSPACE_DIR
-  label: Workspace Directory
-  description: Host path for agent files and skills.
-  default: /data/openclaw/workspace
-- name: CLAUDE_AI_SESSION_KEY
-  label: Claude AI Session Key
-  description: Session key for Claude AI provider (optional).
-  default: ''
-- name: OPENCLAW_INSTALL_BROWSER
-  label: Install Browser
-  description: Set to 'true' to enable Chromium browser automation support.
-  default: 'false'
+  - name: OPENCLAW_GATEWAY_TOKEN
+    label: Gateway token
+    description: Required. Shared token for the Control UI and clients. Generate with openssl rand -hex 32.
+  - name: OPENCLAW_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the Control UI and gateway WebSocket.
+    default: '18789'
+  - name: TZ
+    label: Time zone
+    description: IANA time zone, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

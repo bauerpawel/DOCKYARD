@@ -41,12 +41,6 @@
         "docker-compose.yml": "15c83c5d02757a84bb1477feb712d3d76ca6bfec446f6949212b4adb9d0e0535"
       }
     },
-    "openclaw/openclaw": {
-      "commit": "086548f2463bfa1e4e8bafad78756ebbf5535cfa",
-      "stackfiles": {
-        "docker-compose.yml": "8a9d5279021958ae020aa9863f1401983072924d5c789a9d32ff675fd49170c8"
-      }
-    },
     "pi-hosted/pi-hosted": {
       "commit": "b941b3c80d788256b35ac9208815a8b926a84ead",
       "stackfiles": {
