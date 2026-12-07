@@ -56,7 +56,7 @@ SLUGS = [
     "openclaw", "portainer-agent",
     "ersatztv", "multi-scrobbler", "ejabberd", "otterwiki", "langflow", "sillytavern", "kokoro-fastapi",
     "open-notebook", "growthbook", "nexus-repository", "chroma", "ferretdb", "frps", "nginx-ui", "oxidized",
-    "signoz", "enclosed", "erugo", "limesurvey", "palworld", "keystone",
+    "signoz", "enclosed", "erugo", "limesurvey", "palworld", "keystone", "hermes-agent", "opencode",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -1786,3 +1786,23 @@ def test_ersatztv_batch_container_templates_keep_first_accounts_private(addition
         assert "first" in additions[slug]["note"], slug
     for slug in ["ejabberd", "otterwiki", "sillytavern", "nexus-repository", "nginx-ui", "enclosed", "erugo", "palworld"]:
         assert additions[slug]["type"] == "container" and additions[slug]["restart_policy"] == "unless-stopped"
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_agent_servers_require_passwords_and_listen_on_loopback(tmp_path, additions):
+    hermes = resolved_stack(tmp_path, additions, "hermes-agent")["services"]["hermes"]
+    values = env_for(additions["hermes-agent"])
+    assert hermes["command"] == ["gateway", "run"]
+    assert hermes["environment"]["HERMES_DASHBOARD"] == "1"
+    assert hermes["environment"]["HERMES_DASHBOARD_BASIC_AUTH_PASSWORD"] == values["HERMES_DASHBOARD_PASSWORD"]
+    assert hermes["environment"]["HERMES_DASHBOARD_BASIC_AUTH_SECRET"] == values["HERMES_DASHBOARD_SECRET"]
+    assert "API_SERVER_ENABLED" not in hermes["environment"]
+    opencode = resolved_stack(tmp_path, additions, "opencode")["services"]["opencode"]
+    assert opencode["command"] == ["serve", "--hostname", "0.0.0.0", "--port", "4096"]
+    assert opencode["environment"]["OPENCODE_SERVER_PASSWORD"] == env_for(additions["opencode"])["OPENCODE_SERVER_PASSWORD"]
+    assert opencode["working_dir"] == "/workspace"
+    for service, target in [(hermes, 9119), (opencode, 4096)]:
+        [port] = service["ports"]
+        assert (port["host_ip"], port["target"]) == ("127.0.0.1", target)
+    for slug in ["hermes-agent", "opencode"]:
+        assert all("default" not in spec for spec in additions[slug]["env"] if "PASSWORD" in spec["name"])

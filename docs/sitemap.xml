@@ -969,6 +969,9 @@
     <loc>https://dockyard.kim1.ovh/apps/helium/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/hermes-agent/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/hishtory-server/</loc>
   </url>
   <url>
@@ -1705,6 +1708,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/opencloud/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/opencode/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/opengist/</loc>
