@@ -1,0 +1,45 @@
+name: GrowthBook
+slug: growthbook
+category: Development
+type: compose
+image: growthbook/growthbook:5.2.1@sha256:0da8afcb9ed92d8e09abca3ea9d9531e29b7e39b0bccba03d9a3d4cc47f1f60d
+compose: stacks/growthbook/docker-compose.yml
+description: >-
+  Feature flag and A/B testing platform with targeting rules, gradual rollouts, SDKs for many languages and
+  experiment analysis on top of your data warehouse. Stores its data in a private MongoDB. The web UI and
+  API listen on host loopback.
+note: >-
+  Generate MONGO_PASSWORD, GROWTHBOOK_JWT_SECRET and GROWTHBOOK_ENCRYPTION_KEY with openssl rand -hex 32.
+  The browser calls both addresses, so GROWTHBOOK_APP_ORIGIN and GROWTHBOOK_API_HOST must match how users
+  reach ports 3000 and 3100, including behind an HTTPS proxy. Open the app right after the first start and
+  create the first account and organization; later users join through invitations. Keep the encryption key
+  unchanged: it protects stored data source credentials. Back up the mongodb and uploads volumes. Documentation:
+  https://docs.growthbook.io/self-host
+logo: https://github.com/growthbook.png
+website: https://www.growthbook.io/
+env:
+  - name: GROWTHBOOK_APP_ORIGIN
+    label: App URL
+    description: Address of the web UI as the browser sees it.
+    default: http://localhost:3000
+  - name: GROWTHBOOK_API_HOST
+    label: API URL
+    description: Address of the API as the browser sees it.
+    default: http://localhost:3100
+  - name: GROWTHBOOK_JWT_SECRET
+    label: JWT secret
+    description: Required. Generate with openssl rand -hex 32 and keep it with backups.
+  - name: GROWTHBOOK_ENCRYPTION_KEY
+    label: Encryption key
+    description: Required. Generate with openssl rand -hex 32 and keep it with backups.
+  - name: MONGO_PASSWORD
+    label: MongoDB password
+    description: Required. Generate with openssl rand -hex 32; hex keeps the MongoDB URI valid.
+  - name: GROWTHBOOK_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '3000'
+  - name: GROWTHBOOK_API_PORT
+    label: Local API port
+    description: Free host TCP port bound to 127.0.0.1 for the API.
+    default: '3100'

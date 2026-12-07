@@ -1,0 +1,23 @@
+name: Nexus Repository
+slug: nexus-repository
+category: Development
+type: container
+image: sonatype/nexus3:3.99.0@sha256:88b503a63083c9b24c56de9f24b4fd991d7de4afe4c7bf6572835157e574e62b
+description: >-
+  Artifact repository manager for Maven, npm, PyPI, NuGet, Docker, Helm, APT, raw and other formats, with
+  proxy caches of public registries and private hosted repositories. This is Sonatype Nexus Repository Community
+  Edition.
+note: >-
+  The first start takes a few minutes. Read the generated admin password with docker exec CONTAINER cat /nexus-data/admin.password,
+  sign in on port 8081 as admin, and finish the setup wizard, which replaces the password and asks whether
+  anonymous access stays enabled. Docker repositories need an extra connector port added to the container
+  or a reverse proxy path. Allow at least 4 GB of RAM; the JVM heap defaults to 2703 MB. Community Edition
+  has usage limits listed by Sonatype. Everything is kept in /nexus-data, owned by UID 200. Documentation:
+  https://hub.docker.com/r/sonatype/nexus3
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/sonatype-nexus-repository.png
+website: https://www.sonatype.com/products/sonatype-nexus-repository
+restart_policy: unless-stopped
+ports:
+  - 8081:8081/tcp
+volumes:
+  - container: /nexus-data

@@ -1,0 +1,43 @@
+name: SillyTavern
+slug: sillytavern
+category: Productivity
+type: container
+image: ghcr.io/sillytavern/sillytavern:1.19.1@sha256:660d1a23c70517fa6d5b9b76f4456ee11f002cd911007d838569e4a771a096bc
+description: >-
+  Chat frontend for language models with characters, group chats, world info, prompt presets, extensions and
+  connections to OpenAI-compatible APIs, Claude, Gemini, OpenRouter, KoboldCpp and Ollama. The template enables
+  HTTP basic authentication.
+note: >-
+  Choose the basic authentication user and password before the first start; they are read from the environment
+  on every start. Open port 8000, sign in, and add API connections in the plug icon menu. API keys, chats,
+  characters and settings are stored in the data volume. Basic authentication sends the password with every
+  request, so use an HTTPS proxy for access outside the local network. For several users, enable user accounts
+  in config.yaml in the config volume instead. Documentation: https://docs.sillytavern.app/installation/docker/
+logo: https://raw.githubusercontent.com/SillyTavern/SillyTavern/release/public/img/apple-icon-192x192.png
+website: https://sillytavern.app/
+restart_policy: unless-stopped
+ports:
+  - 8000:8000/tcp
+volumes:
+  - container: /home/node/app/config
+  - container: /home/node/app/data
+  - container: /home/node/app/plugins
+  - container: /home/node/app/public/scripts/extensions/third-party
+env:
+  - name: SILLYTAVERN_WHITELISTMODE
+    label: IP whitelist
+    description: 'Off: access is controlled by basic authentication.'
+    default: 'false'
+    preset: true
+  - name: SILLYTAVERN_BASICAUTHMODE
+    label: Basic authentication
+    description: Required for access from other hosts.
+    default: 'true'
+    preset: true
+  - name: SILLYTAVERN_BASICAUTHUSER_USERNAME
+    label: Username
+    description: Basic authentication user name.
+    default: admin
+  - name: SILLYTAVERN_BASICAUTHUSER_PASSWORD
+    label: Password
+    description: Required. Basic authentication password. Generate with openssl rand -hex 32.

@@ -1,0 +1,72 @@
+services:
+  router-db:
+    image: oxidized/oxidized:0.38.1@sha256:bc73a214316c18ab50a3021a34ab99eb72eb9845e13f0e7513f459546d411fc6
+    restart: 'no'
+    user: root
+    entrypoint:
+      - sh
+      - -c
+    command:
+      - set -eu; db=/home/oxidized/.config/oxidized/router.db; [ -s "$$db" ] || printf "%s:%s:%s:%s\n" "$$OXIDIZED_DEVICE"
+        "$$OXIDIZED_MODEL" "$$OXIDIZED_USERNAME" "$$OXIDIZED_PASSWORD" > "$$db"; chown -R 30000:30000 /home/oxidized/.config/oxidized;
+        chmod 0600 "$$db"
+    environment:
+      OXIDIZED_DEVICE: ${OXIDIZED_DEVICE:?Set OXIDIZED_DEVICE}
+      OXIDIZED_MODEL: ${OXIDIZED_MODEL:-ios}
+      OXIDIZED_USERNAME: ${OXIDIZED_USERNAME:?Set OXIDIZED_USERNAME}
+      OXIDIZED_PASSWORD: ${OXIDIZED_PASSWORD:?Set OXIDIZED_PASSWORD}
+    volumes:
+      - data:/home/oxidized/.config/oxidized
+  oxidized:
+    image: oxidized/oxidized:0.38.1@sha256:bc73a214316c18ab50a3021a34ab99eb72eb9845e13f0e7513f459546d411fc6
+    restart: unless-stopped
+    depends_on:
+      router-db:
+        condition: service_completed_successfully
+    environment:
+      CONFIG_RELOAD_INTERVAL: '600'
+    ports:
+      - 127.0.0.1:${OXIDIZED_PORT:-8888}:8888
+    volumes:
+      - data:/home/oxidized/.config/oxidized
+    configs:
+      - source: oxidized-config
+        target: /home/oxidized/.config/oxidized/config
+volumes:
+  data: {}
+configs:
+  oxidized-config:
+    content: |
+      ---
+      model: ios
+      interval: 3600
+      debug: false
+      threads: 30
+      timeout: 20
+      retries: 3
+      prompt: !ruby/regexp /^([\w.@-]+[#>]\s?)$/
+      rest: 0.0.0.0:8888
+      vars: {}
+      groups: {}
+      pid: /home/oxidized/.config/oxidized/pid
+      input:
+        default: ssh
+        debug: false
+        ssh:
+          secure: false
+      output:
+        default: git
+        git:
+          user: Oxidized
+          email: oxidized@localhost
+          repo: /home/oxidized/.config/oxidized/configs.git
+      source:
+        default: csv
+        csv:
+          file: /home/oxidized/.config/oxidized/router.db
+          delimiter: !ruby/regexp /:/
+          map:
+            name: 0
+            model: 1
+            username: 2
+            password: 3

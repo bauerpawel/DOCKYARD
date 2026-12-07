@@ -1,0 +1,21 @@
+name: Erugo
+slug: erugo
+category: Cloud & Storage
+type: container
+image: wardy784/erugo:0.4.0@sha256:2a58268e8a178a73ca52aa70ff60402fd934b91dd4b162d50b73ea7affdbe013
+description: >-
+  File-sharing platform in the style of WeTransfer: upload files, share links with optional passwords and
+  expiry, request files from others with reverse shares and manage users, branding and storage limits. Uses
+  SQLite inside the storage volume.
+note: >-
+  Open port 9998 right after the first start and complete the setup screen, which creates the administrator
+  account; until then anyone who reaches the port can claim it. Configure the application URL, SMTP and sharing
+  limits in Settings. Large uploads behind a reverse proxy need matching body size limits and timeouts. Uploads,
+  the database and settings stay in /var/www/html/storage. Documentation: https://github.com/ErugoOSS/Erugo#readme
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/erugo.png
+website: https://erugo.app/
+restart_policy: unless-stopped
+ports:
+  - 9998:80/tcp
+volumes:
+  - container: /var/www/html/storage

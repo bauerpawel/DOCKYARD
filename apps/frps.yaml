@@ -1,0 +1,30 @@
+name: frp Server
+slug: frps
+category: Networking
+type: compose
+image: ghcr.io/fatedier/frps:v0.72.0@sha256:17abb20dd392557a44070d9726954630c0eb1f7a9bd6ead5ae9150d165179ea4
+compose: stacks/frps/docker-compose.yml
+description: >-
+  Server side of frp, the fast reverse proxy: exposes TCP and UDP services behind NAT or firewalls through
+  outbound connections from frpc clients. Clients authenticate with a shared token. Port 7000 and remote ports
+  6000-6010 are published on all interfaces; the dashboard listens on host loopback.
+note: >-
+  Generate FRPS_AUTH_TOKEN and FRPS_DASHBOARD_PASSWORD with openssl rand -hex 32 and forward TCP 7000 and
+  the 6000-6010 TCP/UDP range to this host. In frpc.toml set serverAddr, serverPort = 7000, auth.token, and
+  one proxy per service with remotePort between 6000 and 6010; frpc encrypts the connection with TLS by default.
+  The dashboard on local port 7500 signs in as admin. HTTP virtual hosts, KCP and QUIC are not enabled; edit
+  the inline frps.toml in the stack to add them. The configuration is generated from the stack, so no data
+  volume is needed. Documentation: https://gofrp.org/en/docs/
+logo: https://raw.githubusercontent.com/gofrp/frp-doc/master/assets/icons/logo.svg
+website: https://gofrp.org/
+env:
+  - name: FRPS_AUTH_TOKEN
+    label: Client token
+    description: Required. Shared token for frpc. Generate with openssl rand -hex 32.
+  - name: FRPS_DASHBOARD_PASSWORD
+    label: Dashboard password
+    description: Required. Generate with openssl rand -hex 32 and keep it with backups.
+  - name: FRPS_DASHBOARD_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the dashboard.
+    default: '7500'

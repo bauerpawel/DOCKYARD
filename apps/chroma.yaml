@@ -1,0 +1,20 @@
+name: Chroma
+slug: chroma
+category: Database
+type: compose
+image: chromadb/chroma:1.5.9@sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6
+compose: stacks/chroma/docker-compose.yml
+description: >-
+  Open-source vector database for embeddings, full-text and metadata search, used by RAG and agent frameworks
+  through its Python and JavaScript clients. The HTTP API has no authentication and listens on host loopback.
+note: >-
+  Open local port 8000; /docs lists the API. Clients connect with chromadb.HttpClient(host, 8000) or the JavaScript
+  client. Chroma has no built-in authentication: keep the port private, attach applications to the stack network,
+  or put an authenticating proxy in front. Collections are kept in the data volume. Documentation: https://docs.trychroma.com/guides/deploy/docker
+logo: https://github.com/chroma-core.png
+website: https://www.trychroma.com/
+env:
+  - name: CHROMA_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the HTTP API.
+    default: '8000'

@@ -1,0 +1,32 @@
+name: Multi-Scrobbler
+slug: multi-scrobbler
+category: Media
+type: compose
+image: foxxmd/multi-scrobbler:0.21.5@sha256:1af623231a300fa00fc8b563ab7aa4944e44618d8a822b03cbf123413b866f3a
+compose: stacks/multi-scrobbler/docker-compose.yml
+description: >-
+  Collects plays from Spotify, Plex, Jellyfin, Subsonic, YouTube Music, Last.fm, ListenBrainz and other sources
+  and scrobbles them to Last.fm, ListenBrainz, Maloja or Koito. The dashboard and webhook endpoints listen
+  on host loopback.
+note: >-
+  Set MS_BASE_URL to the address the dashboard is reached at; OAuth redirect URIs for Spotify, Last.fm and
+  similar sources are derived from it. Configure sources and clients in JSON files in the config volume or
+  with the environment variables from the documentation, then restart the container. Open local port 9078
+  to follow authentication links and scrobble status. The dashboard has no login: use an SSH tunnel or an
+  HTTPS proxy with access control, and expose only the webhook paths that Plex, Jellyfin or ListenBrainz clients
+  need. Documentation: https://foxxmd.github.io/multi-scrobbler/installation/
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/multi-scrobbler.png
+website: https://foxxmd.github.io/multi-scrobbler/
+env:
+  - name: MS_BASE_URL
+    label: Base URL
+    description: Address of the dashboard, for example https://scrobble.example.com.
+    default: http://localhost:9078
+  - name: MS_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the dashboard and webhooks.
+    default: '9078'
+  - name: TZ
+    label: Time zone
+    description: IANA time zone, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

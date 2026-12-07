@@ -1,0 +1,28 @@
+name: Keystone
+slug: keystone
+category: Monitoring
+type: compose
+image: ghcr.io/seearms/keystone-aio:0.1.10@sha256:65cf581be3f655d533ff63111aad2bf45240e4c026075149ca4c38146b45510e
+compose: stacks/keystone/docker-compose.yml
+description: >-
+  Unofficial virtual AI Key and AI Port for UniFi Protect, not affiliated with Ubiquiti: adds plain-language
+  search, event descriptions, license plate and face recognition and detections for third-party cameras with
+  local models. The all-in-one image includes PostgreSQL with pgvector. It uses host networking, so deployment
+  through the MCP plan needs MCP approval.
+note: >-
+  Set KEYSTONE_CONTROLLER_HOST to the IP address of the UniFi Protect console. UniFi Protect expects TCP 8080,
+  5432 and 443 and UDP 10001 on this host's address, so those ports must be free; the status dashboard listens
+  on 127.0.0.1:8088 without a login. The first start downloads about 1.6 GB of models; allow 4 to 5 GB of
+  RAM. Adopt the virtual AI Key in UniFi Protect when it appears. The AI Port is disabled; enable it and choose
+  a vision provider in /data/config.yaml as described in the README. Tested by the author with UniFi Protect
+  7.3 and 7.4. Configuration, models, state and the database stay in the data volume. Documentation: https://github.com/seeARMS/keystone#readme
+logo: https://raw.githubusercontent.com/seeARMS/keystone/main/docs/images/icon.png
+website: https://keystone.armstr.ng/
+env:
+  - name: KEYSTONE_CONTROLLER_HOST
+    label: UniFi Protect address
+    description: Required. IP address of the UniFi Protect console.
+  - name: TZ
+    label: Time zone
+    description: IANA time zone, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

@@ -1,0 +1,30 @@
+name: Nginx UI
+slug: nginx-ui
+category: Networking
+type: container
+image: uozi/nginx-ui:v3.0.9@sha256:8dcc03f202fcb559378aa8801e820ee4ce5f4371788e5dd9497493913c14be88
+description: >-
+  Web interface for Nginx bundled with Nginx itself: edits sites and upstreams with templates, issues Let's
+  Encrypt certificates, shows logs and server status, and includes a web terminal. Ports 80 and 443 are published
+  on all interfaces, and the panel is served on port 80.
+note: >-
+  Open http://HOST/install immediately after the first start and create the administrator: until then anyone
+  who reaches port 80 can claim the panel, which includes a root shell in the container. Then restrict the
+  panel, for example by changing conf.d/nginx-ui.conf to a separate server name or an allow list. Free ports
+  80 and 443 on the host first. Sites, certificates and Nginx configuration stay in the /etc/nginx and /etc/nginx-ui
+  volumes; put static files in /var/www. Documentation: https://nginxui.com/guide/getting-started.html
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/nginx-ui.png
+website: https://nginxui.com/
+restart_policy: unless-stopped
+ports:
+  - 80:80/tcp
+  - 443:443/tcp
+volumes:
+  - container: /etc/nginx
+  - container: /etc/nginx-ui
+  - container: /var/www
+env:
+  - name: TZ
+    label: Time zone
+    description: IANA time zone, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

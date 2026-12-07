@@ -1,0 +1,28 @@
+name: OpenCode
+slug: opencode
+category: Development
+type: compose
+image: ghcr.io/anomalyco/opencode:2.4.5@sha256:43f16071bfdb76c734c30d9b93d56cbfd6702846f821ac28ada5d2dc386ba15a
+compose: stacks/opencode/docker-compose.yml
+description: >-
+  Open-source AI coding agent that works with Claude, GPT, Gemini, local models and many other providers.
+  This stack runs the headless OpenCode server with its web UI and API for browser and remote clients, protected
+  by a server password; it listens on host loopback.
+note: >-
+  Generate OPENCODE_SERVER_PASSWORD with openssl rand -hex 32. To sign in a browser, print a one-time link
+  with docker compose exec opencode opencode pair --server http://127.0.0.1:4096 and open it on the Docker
+  host or through an SSH tunnel to local port 4096; terminal clients connect with opencode --server http://HOST:4096.
+  Connect model providers in the web UI. Projects live in /workspace in the workspace volume; clone repositories
+  there. The agent runs shell commands as root inside the container, so treat access to the server like shell
+  access. Sessions and provider credentials stay in the data volume, settings in the config volume. Documentation:
+  https://opencode.ai/docs/cli/web/
+logo: https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/app/public/favicon-v3.svg
+website: https://opencode.ai/
+env:
+  - name: OPENCODE_SERVER_PASSWORD
+    label: Server password
+    description: Required. Password for the web UI, API and clients. Generate with openssl rand -hex 32.
+  - name: OPENCODE_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI and API.
+    default: '4096'

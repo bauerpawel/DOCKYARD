@@ -1,0 +1,28 @@
+name: SigNoz
+slug: signoz
+category: Monitoring
+type: compose
+image: signoz/signoz:v0.153.0@sha256:61dd615805faeb916f71179d8f0d673b92abe1d2b721e2af565a2d69d203015e
+compose: stacks/signoz/docker-compose.yml
+description: >-
+  OpenTelemetry-native observability platform with traces, metrics, logs, exceptions, dashboards and alerts
+  in one interface, stored in ClickHouse. Includes the OTLP ingester, a ClickHouse server and Keeper, schema
+  migrations and a private PostgreSQL. The web UI listens on host loopback; OTLP ports 4317 and 4318 are published
+  on all interfaces.
+note: >-
+  Generate POSTGRES_PASSWORD with openssl rand -hex 32. The first start downloads the histogramQuantile ClickHouse
+  function, verifies its SHA-256 checksum and runs the schema migrations, which takes a few minutes. Open
+  local port 8080 right after that and create the first account; it becomes the administrator. Send telemetry
+  from OpenTelemetry SDKs or collectors to OTLP gRPC port 4317 or HTTP port 4318. The OTLP receivers do not
+  authenticate: allow these ports only from your own hosts. Allow at least 4 GB of RAM and fast storage. Keep
+  the ClickHouse, Keeper and PostgreSQL volumes. Documentation: https://signoz.io/docs/install/docker/
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/signoz.png
+website: https://signoz.io/
+env:
+  - name: POSTGRES_PASSWORD
+    label: Metadata database password
+    description: Required. Generate with openssl rand -hex 32; hex keeps the database URL valid.
+  - name: SIGNOZ_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '8080'

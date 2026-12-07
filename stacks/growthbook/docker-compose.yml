@@ -1,0 +1,31 @@
+services:
+  growthbook:
+    image: growthbook/growthbook:5.2.1@sha256:0da8afcb9ed92d8e09abca3ea9d9531e29b7e39b0bccba03d9a3d4cc47f1f60d
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_started
+    environment:
+      MONGODB_URI: mongodb://root:${MONGO_PASSWORD:?Set MONGO_PASSWORD}@mongo:27017/growthbook?authSource=admin
+      APP_ORIGIN: ${GROWTHBOOK_APP_ORIGIN:-http://localhost:3000}
+      API_HOST: ${GROWTHBOOK_API_HOST:-http://localhost:3100}
+      JWT_SECRET: ${GROWTHBOOK_JWT_SECRET:?Set GROWTHBOOK_JWT_SECRET}
+      ENCRYPTION_KEY: ${GROWTHBOOK_ENCRYPTION_KEY:?Set GROWTHBOOK_ENCRYPTION_KEY}
+    ports:
+      - 127.0.0.1:${GROWTHBOOK_PORT:-3000}:3000
+      - 127.0.0.1:${GROWTHBOOK_API_PORT:-3100}:3100
+    volumes:
+      - uploads:/usr/local/src/app/packages/back-end/uploads
+  mongo:
+    image: mongo:8.0@sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?Set MONGO_PASSWORD}
+    volumes:
+      - mongodb:/data/db
+      - mongodb-config:/data/configdb
+volumes:
+  uploads: {}
+  mongodb: {}
+  mongodb-config: {}

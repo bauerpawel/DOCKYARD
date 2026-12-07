@@ -1,0 +1,37 @@
+name: ejabberd
+slug: ejabberd
+category: Communication
+type: container
+image: ghcr.io/processone/ejabberd:26.09.1@sha256:1842577c33c8088ea15a2a7f940a7b8ffcfb09a4d1c0e713caf03df663f3b069
+description: >-
+  XMPP server for instant messaging, group chat, presence, push notifications and file sharing. Client and
+  federation ports are published on all interfaces, and HTTPS on port 5443 serves the web admin, WebSocket,
+  BOSH and file upload. In-band registration is limited to the container itself.
+note: >-
+  Set EJABBERD_MACRO_HOST to your XMPP domain and point its DNS records (A, or SRV for _xmpp-client and _xmpp-server)
+  at this host. The first start registers admin@DOMAIN with REGISTER_ADMIN_PASSWORD and grants it admin rights;
+  sign in to https://DOMAIN:5443/admin with that account. The image ships a self-signed certificate for localhost:
+  put a certificate for the domain in the conf volume and list it under certfiles, or publish host port 80
+  to container port 5280 and run ejabberdctl request_certificate all. Create more accounts with docker exec
+  CONTAINER ejabberdctl register USER DOMAIN PASSWORD. Port 5269 is only needed for federation. Keep the conf,
+  database and upload volumes. Documentation: https://docs.ejabberd.im/CONTAINER/
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/ejabberd.png
+website: https://www.ejabberd.im/
+restart_policy: unless-stopped
+ports:
+  - 5443:5443/tcp
+  - 5222:5222/tcp
+  - 5269:5269/tcp
+volumes:
+  - container: /opt/ejabberd/conf
+  - container: /opt/ejabberd/database
+  - container: /opt/ejabberd/upload
+  - container: /opt/ejabberd/logs
+env:
+  - name: EJABBERD_MACRO_HOST
+    label: XMPP domain
+    description: Required. Domain served by the server, for example example.com.
+  - name: REGISTER_ADMIN_PASSWORD
+    label: Admin password
+    description: Required. Password for admin@DOMAIN, set on the first start. Generate with openssl rand -hex
+      32.

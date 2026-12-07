@@ -1,0 +1,18 @@
+services:
+  ersatztv:
+    image: ghcr.io/ersatztv/legacy:v26.15.0@sha256:354d096f31f81df964e38125a3dcd918ea946916f2742623ed9b2b9501f13aae
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Etc/UTC}
+    ports:
+      - ${ERSATZTV_PORT:-8409}:8409
+    volumes:
+      - config:/config
+      - type: bind
+        source: ${ERSATZTV_MEDIA_DIR:?Set ERSATZTV_MEDIA_DIR}
+        target: /media
+        read_only: true
+        bind:
+          create_host_path: false
+volumes:
+  config: {}

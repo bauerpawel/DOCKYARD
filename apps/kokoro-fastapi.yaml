@@ -1,0 +1,23 @@
+name: Kokoro-FastAPI
+slug: kokoro-fastapi
+category: Media
+type: compose
+image: ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0@sha256:f54c5960c2b9387f6349080a9944f8bc7e8cdb98a4ef9238cb0b0f9ff9795f44
+compose: stacks/kokoro-fastapi/docker-compose.yml
+description: >-
+  Text-to-speech server for the Kokoro-82M model with an OpenAI-compatible speech endpoint, many voices and
+  voice mixing, streaming, timestamps and a small web player. This is the CPU image; the API has no authentication
+  and listens on host loopback.
+note: >-
+  Open local port 8880: /web is the player and /docs lists the API. Applications that speak the OpenAI audio
+  API use http://HOST:8880/v1 as the base URL with any API key, for example Open WebUI or Home Assistant.
+  The model and voices are included in the image, so no data volume is needed. Anyone who reaches the port
+  can use the server: keep it private or put an authenticating proxy in front. Allow about 2 GB of RAM. Documentation:
+  https://github.com/remsky/Kokoro-FastAPI#readme
+logo: https://raw.githubusercontent.com/remsky/Kokoro-FastAPI/master/web/favicon.svg
+website: https://github.com/remsky/Kokoro-FastAPI
+env:
+  - name: KOKORO_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the API and web player.
+    default: '8880'

@@ -1,0 +1,21 @@
+name: Enclosed
+slug: enclosed
+category: Security
+type: container
+image: corentinth/enclosed:1.16.1@sha256:e65f73b085823ceeab1a39c515614c1a24e9b5c69b8e1221d3d7071a4f8bc4a8
+description: >-
+  Minimal service for sending private notes and files that are encrypted in the browser before upload, with
+  optional passwords, expiry and self-destruction after reading. The server never sees the decryption key.
+note: >-
+  Open port 8787 to create notes; the link contains the key, so share it over a trusted channel. Anyone who
+  reaches the port can create notes: to limit that, set PUBLIC_IS_AUTHENTICATION_REQUIRED=true with AUTHENTICATION_JWT_SECRET
+  and AUTHENTICATION_USERS as described in the documentation. Use HTTPS for access outside the local network,
+  because browsers allow the encryption API only on secure origins or localhost. Encrypted notes stay in /app/.data.
+  Documentation: https://docs.enclosed.cc/self-hosting/docker
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/enclosed.png
+website: https://enclosed.cc/
+restart_policy: unless-stopped
+ports:
+  - 8787:8787/tcp
+volumes:
+  - container: /app/.data

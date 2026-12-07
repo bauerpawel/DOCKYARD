@@ -1,0 +1,41 @@
+name: Hermes Agent
+slug: hermes-agent
+category: Automation
+type: compose
+image: nousresearch/hermes-agent:v0.23.6@sha256:0baca7f8fc79c3cac0b06d3537e8d2e98b5ee1283f2d7d73a763d42cabfa579b
+compose: stacks/hermes-agent/docker-compose.yml
+description: >-
+  Self-improving AI agent from Nous Research that remembers across sessions, writes and reuses its own skills,
+  runs scheduled jobs and talks to you through Telegram, Discord, Slack, WhatsApp, Signal and other chat platforms.
+  Runs the messaging gateway with the web dashboard, protected by a username and password; the dashboard listens
+  on host loopback.
+note: >-
+  Generate HERMES_DASHBOARD_PASSWORD and HERMES_DASHBOARD_SECRET with openssl rand -hex 32. After the first
+  start, run the setup wizard once to choose a model provider, enter API keys and connect chat platforms:
+  docker compose exec -it hermes hermes setup. Keys and tokens are written to /opt/data/.env in the data volume,
+  and the gateway picks them up after docker compose restart hermes. Open local port 9119 for the dashboard
+  and sign in with the template credentials. The agent can run shell commands and tools inside the container,
+  so give chat access only to trusted accounts. The OpenAI-compatible API server is not enabled. Configuration,
+  memories, skills and sessions stay in the data volume. Documentation: https://hermes-agent.nousresearch.com/docs/user-guide/docker
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/hermes-agent.png
+website: https://hermes-agent.nousresearch.com/
+env:
+  - name: HERMES_DASHBOARD_USER
+    label: Dashboard user
+    description: Dashboard login name.
+    default: admin
+  - name: HERMES_DASHBOARD_PASSWORD
+    label: Dashboard password
+    description: Required. Generate with openssl rand -hex 32 and keep it with backups.
+  - name: HERMES_DASHBOARD_SECRET
+    label: Dashboard session secret
+    description: Required. Keeps dashboard sessions valid across restarts. Generate with openssl rand -hex
+      32.
+  - name: HERMES_DASHBOARD_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the dashboard.
+    default: '9119'
+  - name: TZ
+    label: Time zone
+    description: IANA time zone, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

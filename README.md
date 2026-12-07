@@ -77,6 +77,12 @@ TURN relaying, a bastion host, log management, password management, LLM tracing,
 radio and camera streaming, accounting and a Matrix homeserver, with one-shot setup
 jobs, published protocol ports and host-access approvals.
 
+The [ErsatzTV–OpenCode setup guide](stacks/catalog-tools23.md) covers IPTV channels,
+scrobbling, XMPP, wikis, AI builders, agents and chat frontends, vector and document
+databases, reverse tunnels, network backups, observability, surveys, a game server and
+the Portainer Agent, with first-account steps, generated encryption keys and host-access
+approvals.
+
 The feed is served through [jsDelivr](https://www.jsdelivr.com/)'s CDN rather than raw.githubusercontent.com directly, for faster, more reliable loading worldwide. The scheduled workflows (below) purge jsDelivr's cache after every rebuild, so Portainer always sees the latest `templates.json` within seconds of a change landing on `main`.
 
 ## The website

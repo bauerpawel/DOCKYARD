@@ -1,0 +1,19 @@
+services:
+  hermes:
+    image: nousresearch/hermes-agent:v0.23.6@sha256:0baca7f8fc79c3cac0b06d3537e8d2e98b5ee1283f2d7d73a763d42cabfa579b
+    restart: unless-stopped
+    command:
+      - gateway
+      - run
+    environment:
+      HERMES_DASHBOARD: '1'
+      HERMES_DASHBOARD_BASIC_AUTH_USERNAME: ${HERMES_DASHBOARD_USER:-admin}
+      HERMES_DASHBOARD_BASIC_AUTH_PASSWORD: ${HERMES_DASHBOARD_PASSWORD:?Set HERMES_DASHBOARD_PASSWORD}
+      HERMES_DASHBOARD_BASIC_AUTH_SECRET: ${HERMES_DASHBOARD_SECRET:?Set HERMES_DASHBOARD_SECRET}
+      TZ: ${TZ:-Etc/UTC}
+    ports:
+      - 127.0.0.1:${HERMES_DASHBOARD_PORT:-9119}:9119
+    volumes:
+      - data:/opt/data
+volumes:
+  data: {}
