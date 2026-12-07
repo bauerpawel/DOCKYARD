@@ -1,0 +1,45 @@
+name: Psono
+slug: psono
+category: Security
+type: compose
+image: psono/psono-combo:7.5.14-4.9.9-1.10.6@sha256:bbe90c9b7206888630641ad66a9545275433e6d7841d722ab16ac4013ce0ce6c
+compose: stacks/psono/docker-compose.yml
+description: >-
+  Password manager for teams with client-side encryption, shared folders, groups, emergency codes, an admin
+  portal and browser extensions. Uses the combined image with the server, web client and admin portal, plus
+  a private PostgreSQL database. A one-shot job generates the server keys, applies migrations and creates
+  the first administrator. Registration is disabled. The web UI listens on host loopback.
+note: >-
+  Set PSONO_URL to the HTTPS address users open and publish local port 10200 at that address through a reverse
+  proxy. Usernames have the form name@PSONO_USER_DOMAIN; the administrator is PSONO_ADMIN_NAME@PSONO_USER_DOMAIN.
+  Sign in to the web client with that username and password, and open /portal for the admin portal. Create
+  further users there or with manage.py createuser in the psono container. Registration and password recovery
+  stay off because no mail server is configured; add PSONO_EMAIL_* settings to enable them. The generated
+  settings.yaml in the config volume holds the server keys: back it up with the database, because losing it
+  makes the stored data unreadable. Documentation: https://doc.psono.com/admin/installation/install-psono-ce.html
+logo: https://psono.com/icons/icon-144x144.png
+website: https://psono.com/
+env:
+  - name: PSONO_URL
+    label: Public URL
+    description: Required. HTTPS address without a trailing slash, for example https://psono.example.com.
+  - name: PSONO_USER_DOMAIN
+    label: Username domain
+    description: Required. Domain appended to usernames, for example example.com.
+  - name: PSONO_ADMIN_NAME
+    label: Admin name
+    description: Name part of the first administrator's username.
+    default: admin
+  - name: PSONO_ADMIN_EMAIL
+    label: Admin email
+    description: Required. Email address stored for the first administrator.
+  - name: PSONO_ADMIN_PASSWORD
+    label: Admin password
+    description: Required. Password of the first administrator. Generate with openssl rand -hex 24.
+  - name: POSTGRES_PASSWORD
+    label: Database password
+    description: Required. Generate with openssl rand -hex 32; hex keeps the connection URL valid.
+  - name: PSONO_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '10200'

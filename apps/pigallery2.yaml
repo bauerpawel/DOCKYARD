@@ -1,0 +1,32 @@
+name: PiGallery2
+slug: pigallery2
+category: Media
+type: compose
+image: bpatrik/pigallery2:3.8.0@sha256:b11ecc74cd97f6b3f42a6f1591685305267fa42f41fae326254c73a88194470d
+compose: stacks/pigallery2/docker-compose.yml
+description: >-
+  Fast, lightweight photo and video gallery for an existing folder tree, with thumbnails, search, maps, faces
+  from metadata, sharing links and random photo pages, designed to run even on a Raspberry Pi. Reads a selected
+  host photo directory through a read-only bind mount; this host-directory access requires separate MCP approval.
+  Keeps its database, thumbnails and settings in volumes. The web UI listens on host loopback.
+note: >-
+  Set PIGALLERY2_PHOTOS_DIR to an existing absolute photo directory. Open local port 8080, sign in with the
+  default admin / admin account and change its password immediately in Settings, Users, or anyone who reaches
+  the port can manage the gallery. Indexing starts on the first visit to a folder; run a full index and thumbnail
+  job from Settings for large libraries. Publish the port through an HTTPS reverse proxy for remote access.
+  Preserve the config, database and tmp volumes; tmp holds generated thumbnails. Documentation: https://github.com/bpatrik/pigallery2/blob/master/docker/README.md
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/pigallery2.png
+website: https://bpatrik.github.io/pigallery2/
+env:
+  - name: PIGALLERY2_PHOTOS_DIR
+    label: Host photo directory
+    description: Required. Existing absolute host path mounted read-only at /app/data/images; grants read
+      access to these files.
+  - name: PIGALLERY2_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '8080'
+  - name: TZ
+    label: Time zone
+    description: IANA time zone, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

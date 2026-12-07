@@ -50,7 +50,9 @@ SLUGS = [
     "wg-easy", "crowdsec", "copyparty", "cloudreve", "kutt", "coder", "onedev", "flagsmith",
     "apache-kafka", "jupyterlab", "overleaf", "calibre-web-automated", "openhab", "misskey",
     "pretix", "inventree", "typesense", "jaeger", "factorio", "endurain",
-    "filebrowser-quantum",
+    "filebrowser-quantum", "gluetun", "coturn", "warpgate", "graylog", "kener", "psono", "langfuse",
+    "kroki", "vane", "label-studio", "rstudio", "azuracast", "go2rtc", "pigallery2", "pelican-panel",
+    "akaunting", "ezbookkeeping", "tuwunel", "hortusfox", "part-db",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -194,6 +196,27 @@ EXAMPLES = {
     "INVENTREE_ADMIN_EMAIL": "admin@example.com",
     "ENDURAIN_HOST": "https://fitness.example.com",
     "ENDURAIN_FERNET_KEY": "YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE=",
+    "VPN_SERVICE_PROVIDER": "mullvad",
+    "TURN_REALM": "turn.example.com",
+    "TURN_EXTERNAL_IP": "203.0.113.10",
+    "WARPGATE_EXTERNAL_HOST": "bastion.example.com",
+    "KENER_ORIGIN": "https://status.example.com",
+    "PSONO_URL": "https://psono.example.com",
+    "PSONO_USER_DOMAIN": "example.com",
+    "PSONO_ADMIN_EMAIL": "admin@example.com",
+    "LANGFUSE_URL": "https://langfuse.example.com",
+    "LANGFUSE_ADMIN_EMAIL": "admin@example.com",
+    "LABEL_STUDIO_USERNAME": "admin@example.com",
+    "PIGALLERY2_PHOTOS_DIR": "/srv/photos",
+    "PELICAN_APP_URL": "https://panel.example.com",
+    "AKAUNTING_URL": "https://accounting.example.com",
+    "AKAUNTING_COMPANY_NAME": "Example Ltd",
+    "AKAUNTING_COMPANY_EMAIL": "office@example.com",
+    "AKAUNTING_ADMIN_EMAIL": "admin@example.com",
+    "TUWUNEL_SERVER_NAME": "example.com",
+    "TUWUNEL_PUBLIC_URL": "https://matrix.example.com",
+    "TUWUNEL_FEDERATION_HOST": "matrix.example.com:443",
+    "HORTUSFOX_ADMIN_EMAIL": "admin@example.com",
 }
 
 
@@ -299,7 +322,7 @@ def test_new_apps_keep_descriptions_setup_notes_and_secrets_in_mcp(additions, mc
     assert plan["description"] == app["description"]
     assert plan["note"] == app["note"]
     assert plan["ready"] is True, plan["blockers"]
-    if slug not in {"komodo", "windmill", "anythingllm", "librenms", "dockhand", "phpipam", "music-assistant", "borgmatic", "shoko-server", "lyrion", "scrypted", "zigbee2mqtt", "zwave-js-ui", "diun", "ntopng", "wud", "photoview", "docker-mailserver", "wg-easy", "crowdsec", "coder"}:
+    if slug not in {"komodo", "windmill", "anythingllm", "librenms", "dockhand", "phpipam", "music-assistant", "borgmatic", "shoko-server", "lyrion", "scrypted", "zigbee2mqtt", "zwave-js-ui", "diun", "ntopng", "wud", "photoview", "docker-mailserver", "wg-easy", "crowdsec", "coder", "gluetun", "pigallery2"}:
         assert result["plan"]["ready"] is True, result["plan"]["blockers"]
     if source["type"] == "compose":
         assert bool(plan["published_ports"]) is (slug not in {"borgmatic", "recyclarr", "scrypted"}), slug
@@ -1172,7 +1195,7 @@ def test_required_compose_values_cannot_be_silently_omitted(tmp_path, additions)
         text = (ROOT / app["compose"]).read_text(encoding="utf-8")
         # Escaped $${...} belongs to embedded scripts executed inside containers.
         required = set(re.findall(r"(?<!\$)\$\{([A-Z_0-9]+):\?", text))
-        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum"}, slug
+        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane"}, slug
         declared = {spec["name"] for spec in app["env"]}
         assert required <= declared, (slug, required - declared)
         for missing in required:
@@ -1384,3 +1407,198 @@ def test_filebrowser_quantum_gives_the_files_volume_to_its_user_and_keeps_ui_pas
     # While set, FILEBROWSER_ADMIN_PASSWORD resets the admin password at every start.
     assert "FILEBROWSER_ADMIN_PASSWORD" not in (app.get("environment") or {})
     assert "Generated initial admin password" in additions["filebrowser-quantum"]["note"]
+
+
+@pytest.mark.parametrize("slug,warning", [("gluetun", "cap_add"), ("gluetun", "devices"),
+                                          ("pigallery2", "PIGALLERY2_PHOTOS_DIR")])
+def test_vpn_tunnel_and_photo_directory_access_requires_approval(mcp_results, slug, warning):
+    result = mcp_results[slug]
+    assert result["plan"]["ready"] is False
+    assert result["approved"]["ready"] is True
+    assert any(warning in item for item in result["plan"]["warnings"])
+    assert "MCP approval" in result["app"]["description"]
+
+
+def test_gluetun_batch_reuses_catalog_services_and_keeps_web_ports_local(additions):
+    postgres = additions["postgresql"]["image"]
+    valkey = additions["valkey"]["image"]
+    mariadb = yaml.safe_load((ROOT / "stacks/glpi/docker-compose.yml").read_text(encoding="utf-8"))["services"]["db"]["image"]
+    mongo = yaml.safe_load((ROOT / additions["rocket-chat"]["compose"]).read_text(encoding="utf-8"))["services"]["mongodb"]["image"]
+    silo = yaml.safe_load((ROOT / additions["ente-photos"]["compose"]).read_text(encoding="utf-8"))["services"]["storage"]["image"]
+    slugs = ["gluetun", "coturn", "warpgate", "graylog", "kener", "psono", "langfuse", "kroki", "vane", "azuracast",
+             "go2rtc", "pigallery2", "pelican-panel", "akaunting", "tuwunel", "hortusfox"]
+    stacks = {slug: yaml.safe_load((ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))["services"]
+              for slug in slugs}
+    expected = {("psono", "db"): postgres, ("langfuse", "db"): postgres, ("akaunting", "db"): mariadb,
+                ("hortusfox", "db"): mariadb, ("graylog", "mongodb"): mongo, ("kener", "valkey"): valkey,
+                ("langfuse", "valkey"): valkey, ("langfuse", "storage"): silo, ("langfuse", "storage-init"): silo}
+    for (slug, service), image in expected.items():
+        assert stacks[slug][service]["image"] == image, (slug, service)
+    public = {
+        ("coturn", "3478:3478/tcp"), ("coturn", "3478:3478/udp"), ("coturn", "49160-49200:49160-49200/udp"),
+        ("warpgate", "${WARPGATE_SSH_PORT:-2222}:2222"),
+        ("graylog", "${GRAYLOG_SYSLOG_PORT:-5140}:5140/tcp"), ("graylog", "${GRAYLOG_SYSLOG_PORT:-5140}:5140/udp"),
+        ("graylog", "${GRAYLOG_GELF_PORT:-12201}:12201/tcp"), ("graylog", "${GRAYLOG_GELF_PORT:-12201}:12201/udp"),
+        ("azuracast", "8000-8049:8000-8049/tcp"),
+        ("go2rtc", "${GO2RTC_RTSP_PORT:-8554}:8554/tcp"), ("go2rtc", "8555:8555/tcp"), ("go2rtc", "8555:8555/udp"),
+    }
+    published = set()
+    for slug, services in stacks.items():
+        for name, service in services.items():
+            assert not service.get("privileged"), slug
+            assert service["restart"] in {"unless-stopped", "no"}, (slug, name)
+            for port in service.get("ports", []):
+                published.add((slug, port))
+                assert port.startswith("127.0.0.1:") or (slug, port) in public, (slug, port)
+    assert public <= published
+    for slug, service in [("psono", "db"), ("langfuse", "db"), ("langfuse", "clickhouse"), ("langfuse", "storage"),
+                          ("akaunting", "db"), ("hortusfox", "db"), ("graylog", "mongodb"), ("graylog", "datanode")]:
+        assert not stacks[slug][service].get("ports"), (slug, service)
+    assert {name for name, service in stacks["gluetun"].items() if service.get("cap_add") or service.get("devices")} == {"gluetun"}
+    assert not any(service.get("cap_add") or service.get("devices")
+                   for slug, services in stacks.items() if slug != "gluetun" for service in services.values())
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_gluetun_batch_first_run_jobs_finish_before_applications(tmp_path, additions):
+    warpgate = resolved_stack(tmp_path, additions, "warpgate")["services"]
+    setup = warpgate["setup"]
+    assert setup["restart"] == "no" and setup["image"] == warpgate["warpgate"]["image"]
+    command = setup["command"]
+    assert command[0] == "unattended-setup"
+    assert command[command.index("--if-config-exists") + 1] == "skip"
+    assert command[command.index("--external-host") + 1] == EXAMPLES["WARPGATE_EXTERNAL_HOST"]
+    assert env_for(additions["warpgate"])["WARPGATE_ADMIN_PASSWORD"] not in command
+    assert warpgate["warpgate"]["depends_on"]["setup"]["condition"] == "service_completed_successfully"
+    ports = {port["target"]: port for port in warpgate["warpgate"]["ports"]}
+    assert (ports[8888]["host_ip"], ports[8888]["published"]) == ("127.0.0.1", "8443")
+    assert "host_ip" not in ports[2222] and ports[2222]["published"] == "2222"
+
+    psono = resolved_stack(tmp_path, additions, "psono")["services"]
+    values = env_for(additions["psono"])
+    script = psono["setup"]["command"][0].replace("$$", "$")
+    assert values["PSONO_ADMIN_PASSWORD"] not in script and values["POSTGRES_PASSWORD"] not in script
+    assert '"$SETUP_ADMIN_PASSWORD"' in script
+    assert script.index("generateserverkeys.py") < script.index("manage.py migrate") < script.index("manage.py createuser")
+    # The generated admin recovery data must not be written into the shared settings file.
+    assert "PRIVATE_KEY|PUBLIC_KEY):" in script and "settings.yaml.new" in script
+    assert psono["setup"]["environment"]["SETUP_ADMIN_USERNAME"] == "admin@" + EXAMPLES["PSONO_USER_DOMAIN"]
+    assert psono["psono"]["depends_on"]["setup"]["condition"] == "service_completed_successfully"
+    assert psono["setup"]["depends_on"]["db"]["condition"] == "service_healthy"
+    for name in ["PSONO_DATABASE_URL", "PSONO_HOST_URL", "PSONO_ALLOWED_DOMAINS", "PSONO_ALLOW_REGISTRATION"]:
+        assert psono["setup"]["environment"][name] == psono["psono"]["environment"][name], name
+    assert ":" + values["POSTGRES_PASSWORD"] + "@db:5432/psono" in psono["psono"]["environment"]["PSONO_DATABASE_URL"]
+    assert json.loads(psono["psono"]["environment"]["PSONO_ALLOWED_DOMAINS"]) == [EXAMPLES["PSONO_USER_DOMAIN"]]
+    for name in ["PSONO_WEBCLIENT_CONFIG_JSON", "PSONO_PORTAL_CONFIG_JSON"]:
+        client = json.loads(psono["psono"]["environment"][name])
+        assert client["backend_servers"][0]["url"] == EXAMPLES["PSONO_URL"] + "/server"
+        assert client["allow_registration"] is False and client["allow_custom_server"] is False
+    assert {volume["target"] for volume in psono["setup"]["volumes"]} == {"/root/.psono_server"}
+
+    akaunting = resolved_stack(tmp_path, additions, "akaunting")["services"]
+    values = env_for(additions["akaunting"])
+    script = akaunting["setup"]["command"][0].replace("$$", "$")
+    assert values["AKAUNTING_ADMIN_PASSWORD"] not in script and values["DB_PASSWORD"] not in script
+    assert script.index("APP_INSTALLED=true") < script.index("php artisan install")
+    assert '--admin-password="$ADMIN_PASSWORD"' in script
+    assert akaunting["setup"]["environment"]["DB_PASSWORD"] == akaunting["db"]["environment"]["MARIADB_PASSWORD"]
+    assert akaunting["akaunting"]["environment"]["DB_PASSWORD"] == akaunting["db"]["environment"]["MARIADB_PASSWORD"]
+    assert "ADMIN_PASSWORD" not in akaunting["akaunting"]["environment"]
+    assert akaunting["akaunting"]["depends_on"]["setup"]["condition"] == "service_completed_successfully"
+
+    langfuse = resolved_stack(tmp_path, additions, "langfuse")["services"]
+    values = env_for(additions["langfuse"])
+    for name in ["langfuse-web", "langfuse-worker"]:
+        environment = langfuse[name]["environment"]
+        assert langfuse[name]["depends_on"]["storage-init"]["condition"] == "service_completed_successfully"
+        assert ":" + langfuse["db"]["environment"]["POSTGRES_PASSWORD"] + "@db:5432/langfuse" in environment["DATABASE_URL"]
+        assert environment["CLICKHOUSE_PASSWORD"] == langfuse["clickhouse"]["environment"]["CLICKHOUSE_PASSWORD"]
+        assert environment["REDIS_AUTH"] == langfuse["valkey"]["environment"]["REDISCLI_AUTH"]
+        assert environment["LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY"] == langfuse["storage"]["environment"]["MINIO_ROOT_PASSWORD"]
+        assert environment["LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID"] == langfuse["storage"]["environment"]["MINIO_ROOT_USER"]
+        assert re.fullmatch(r"[0-9a-f]{64}", environment["ENCRYPTION_KEY"])
+        assert environment["TELEMETRY_ENABLED"] == "false"
+    web = langfuse["langfuse-web"]["environment"]
+    assert web["AUTH_DISABLE_SIGNUP"] == "true"
+    assert web["LANGFUSE_INIT_USER_EMAIL"] == EXAMPLES["LANGFUSE_ADMIN_EMAIL"]
+    assert "LANGFUSE_INIT_USER_PASSWORD" not in langfuse["langfuse-worker"]["environment"]
+    assert "mc mb --ignore-existing local/langfuse" in langfuse["storage-init"]["command"][0]
+    assert values["LANGFUSE_S3_SECRET_KEY"] not in langfuse["storage-init"]["command"][0]
+
+    kener = resolved_stack(tmp_path, additions, "kener")["services"]
+    assert kener["kener"]["environment"]["REDIS_URL"] == "redis://:" + kener["valkey"]["environment"]["REDISCLI_AUTH"] + "@valkey:6379"
+    assert kener["kener"]["environment"]["ORIGIN"] == EXAMPLES["KENER_ORIGIN"]
+
+    hortusfox = resolved_stack(tmp_path, additions, "hortusfox")["services"]
+    assert hortusfox["app"]["environment"]["DB_PASSWORD"] == hortusfox["db"]["environment"]["MARIADB_PASSWORD"]
+    assert hortusfox["app"]["environment"]["DB_USERNAME"] == hortusfox["db"]["environment"]["MARIADB_USER"]
+    assert hortusfox["app"]["depends_on"]["db"]["condition"] == "service_healthy"
+
+    graylog = resolved_stack(tmp_path, additions, "graylog")["services"]
+    assert graylog["datanode"]["environment"]["GRAYLOG_DATANODE_PASSWORD_SECRET"] == graylog["graylog"]["environment"]["GRAYLOG_PASSWORD_SECRET"]
+    assert graylog["datanode"]["environment"]["GRAYLOG_DATANODE_MONGODB_URI"] == graylog["graylog"]["environment"]["GRAYLOG_MONGODB_URI"]
+    assert graylog["datanode"]["ulimits"]["memlock"] == {"soft": -1, "hard": -1}
+    assert "vm.max_map_count=262144" in additions["graylog"]["note"]
+
+    tuwunel = resolved_stack(tmp_path, additions, "tuwunel")["services"]["tuwunel"]
+    assert tuwunel["environment"]["TUWUNEL_SERVER_NAME"] == EXAMPLES["TUWUNEL_SERVER_NAME"]
+    assert tuwunel["environment"]["TUWUNEL_REGISTRATION__TOKEN"] == env_for(additions["tuwunel"])["TUWUNEL_REGISTRATION_TOKEN"]
+    assert tuwunel["environment"]["TUWUNEL_DATABASE_PATH"] == tuwunel["volumes"][0]["target"]
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_gluetun_batch_inline_configurations_parse_with_template_values(tmp_path, additions):
+    coturn = resolved_stack(tmp_path, additions, "coturn")
+    lines = coturn["configs"]["coturn-config"]["content"].splitlines()
+    settings = dict(line.split("=", 1) for line in lines if "=" in line)
+    flags = {line for line in lines if "=" not in line}
+    assert settings["static-auth-secret"] == env_for(additions["coturn"])["TURN_SECRET"]
+    assert settings["realm"] == EXAMPLES["TURN_REALM"]
+    assert settings["external-ip"] == EXAMPLES["TURN_EXTERNAL_IP"]
+    relay = {(port["published"], port["target"]) for port in coturn["services"]["coturn"]["ports"]
+             if port["protocol"] == "udp" and port["target"] != 3478}
+    assert relay == {(str(number), number) for number in range(49160, 49201)}
+    assert (settings["min-port"], settings["max-port"]) == ("49160", "49200")
+    assert {"use-auth-secret", "no-cli", "no-tls", "no-dtls", "no-tcp-relay", "no-multicast-peers"} <= flags
+    denied = {line.split("=", 1)[1] for line in lines if line.startswith("denied-peer-ip=")}
+    assert {"10.0.0.0-10.255.255.255", "172.16.0.0-172.31.255.255", "192.168.0.0-192.168.255.255",
+            "127.0.0.0-127.255.255.255", "169.254.0.0-169.254.255.255", "::1"} <= denied
+    assert coturn["services"]["coturn"]["command"] == ["-c", "/etc/coturn/turnserver.conf"]
+
+    go2rtc = resolved_stack(tmp_path, additions, "go2rtc")
+    template = yaml.safe_load(go2rtc["configs"]["go2rtc-template"]["content"])
+    password = env_for(additions["go2rtc"])["GO2RTC_PASSWORD"]
+    assert template["api"] == template["rtsp"] == {"username": "admin", "password": password}
+    assert template["webrtc"]["candidates"] == ["stun:8555"]
+    # go2rtc saves UI edits to the first config file; the template file overrides it on every start.
+    command = go2rtc["services"]["go2rtc"]["command"]
+    assert command == ["go2rtc", "-config", "/config/go2rtc.yaml", "-config", "/etc/go2rtc/template.yaml"]
+    assert password not in " ".join(command)
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_pigallery2_reads_photos_from_an_existing_host_directory(tmp_path, additions):
+    app = resolved_stack(tmp_path, additions, "pigallery2")["services"]["pigallery2"]
+    mount = next(volume for volume in app["volumes"] if volume["target"] == "/app/data/images")
+    assert mount["type"] == "bind" and mount["read_only"] is True
+    assert mount["source"].replace("\\", "/").endswith(EXAMPLES["PIGALLERY2_PHOTOS_DIR"])
+    assert_bind_refuses_to_create_host_path(mount, (ROOT / additions["pigallery2"]["compose"]).read_text(encoding="utf-8"))
+    assert {volume["source"] for volume in app["volumes"] if volume["type"] == "volume"} == {"config", "db", "tmp"}
+    assert "admin / admin" in additions["pigallery2"]["note"]
+
+
+def test_gluetun_batch_container_templates_keep_first_accounts_private(additions):
+    label_studio = {spec["name"]: spec for spec in additions["label-studio"]["env"]}
+    assert label_studio["LABEL_STUDIO_DISABLE_SIGNUP_WITHOUT_LINK"]["default"] == "true"
+    assert "default" not in label_studio["LABEL_STUDIO_PASSWORD"]
+    rstudio = {spec["name"]: spec for spec in additions["rstudio"]["env"]}
+    assert "default" not in rstudio["PASSWORD"]
+    part_db = {spec["name"]: spec for spec in additions["part-db"]["env"]}
+    assert part_db["DATABASE_URL"]["default"].endswith("/var/db/app.db")
+    assert "/var/www/html/var/db" in {volume["container"] for volume in additions["part-db"]["volumes"]}
+    assert part_db["ALLOW_ATTACHMENT_DOWNLOADS"]["default"] == "0"
+    ezbookkeeping = {spec["name"]: spec for spec in additions["ezbookkeeping"]["env"]}
+    assert "default" not in ezbookkeeping["EBK_SECURITY_SECRET_KEY"]
+    assert "EBK_USER_ENABLE_REGISTER to false" in additions["ezbookkeeping"]["note"]
+    for slug in ["label-studio", "rstudio", "ezbookkeeping", "part-db"]:
+        assert additions[slug]["type"] == "container" and additions[slug]["restart_policy"] == "unless-stopped"

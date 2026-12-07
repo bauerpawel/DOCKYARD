@@ -1,0 +1,15 @@
+services:
+  kroki:
+    image: yuzutech/kroki:0.37.1@sha256:e8860a4abf233b706e8979e54266599713f254a7e695ff927c85f0c7043e34ab
+    restart: unless-stopped
+    depends_on:
+      mermaid:
+        condition: service_started
+    environment:
+      KROKI_MERMAID_HOST: mermaid
+      KROKI_SAFE_MODE: secure
+    ports:
+      - 127.0.0.1:${KROKI_PORT:-8000}:8000
+  mermaid:
+    image: yuzutech/kroki-mermaid:0.37.1@sha256:9298dda96596faee954ae734361061c04ef675247ae3eb9cf37b6c48ab3271d4
+    restart: unless-stopped

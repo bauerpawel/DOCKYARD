@@ -1,0 +1,49 @@
+name: Akaunting
+slug: akaunting
+category: Business & Finance
+type: compose
+image: akaunting/akaunting:3.3.2@sha256:cb5e1bd2993657ed9c99bfeea76a105c43f7718372d1709c8becdb879bc35e98
+compose: stacks/akaunting/docker-compose.yml
+description: >-
+  Accounting software for small businesses and freelancers: invoices, bills, payments, bank accounts and reconciliation,
+  customers and vendors, taxes, multi-currency and financial reports, extensible with apps. Includes a private
+  MariaDB database. A one-shot job installs the application and creates the first company and administrator.
+  The web UI listens on host loopback.
+note: >-
+  Set AKAUNTING_URL to the address users open, including the scheme and any non-default port, and the company
+  and administrator values. Open local port 8080 or publish it through an HTTPS reverse proxy and sign in
+  with AKAUNTING_ADMIN_EMAIL. The setup job skips an installation that already exists, so later changes to
+  the company or administrator variables are ignored; change them in the application instead. Configure mail
+  in Settings to send invoices. Preserve the data and database volumes. Documentation: https://github.com/akaunting/docker#readme
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/akaunting.png
+website: https://akaunting.com/
+env:
+  - name: AKAUNTING_URL
+    label: Public URL
+    description: Required. URL users open, for example https://accounting.example.com.
+  - name: AKAUNTING_COMPANY_NAME
+    label: Company name
+    description: Required. Name of the first company.
+  - name: AKAUNTING_COMPANY_EMAIL
+    label: Company email
+    description: Required. Email address of the first company.
+  - name: AKAUNTING_ADMIN_EMAIL
+    label: Admin email
+    description: Required. Login email of the first administrator.
+  - name: AKAUNTING_ADMIN_PASSWORD
+    label: Admin password
+    description: Required. Password of the first administrator. Generate with openssl rand -hex 24.
+  - name: AKAUNTING_LOCALE
+    label: Language
+    description: Interface language and formats, for example en-US, pl-PL or de-DE.
+    default: en-US
+  - name: DB_PASSWORD
+    label: Database password
+    description: Required. Generate with openssl rand -hex 32.
+  - name: DB_ROOT_PASSWORD
+    label: Database root password
+    description: Required. MariaDB root password. Generate with openssl rand -hex 32.
+  - name: AKAUNTING_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '8080'

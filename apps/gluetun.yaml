@@ -1,0 +1,69 @@
+name: Gluetun
+slug: gluetun
+category: Networking
+type: compose
+image: qmcgaw/gluetun:v3.41.3@sha256:fa19cc76b2af13d57a8d3dc3066f2ada061b1c761b8aecf989b3877c0486e027
+compose: stacks/gluetun/docker-compose.yml
+description: >-
+  VPN client container for more than 60 providers over WireGuard or OpenVPN, with a kill-switch firewall,
+  DNS over TLS and a built-in HTTP proxy. Other containers can route all their traffic through it. Requires
+  the NET_ADMIN capability and the host /dev/net/tun device to create the tunnel and manage firewall rules,
+  which grants network control inside the container and requires separate MCP approval. The HTTP proxy listens
+  on host loopback and requires a password.
+note: >-
+  Set VPN_SERVICE_PROVIDER to a provider name from the Gluetun wiki, then fill in either the WireGuard key
+  and address or the OpenVPN username and password; leave the other pair empty. The setup page for each provider
+  lists the variables it needs. Check the connection with docker logs and the public IP shown there. Point
+  applications at the HTTP proxy on local port 8888 with the proxy credentials, or attach another container
+  with network_mode: container:NAME (NAME is the Gluetun container) and publish that container's ports on
+  the Gluetun service instead. Set FIREWALL_OUTBOUND_SUBNETS, for example 192.168.1.0/24, when attached containers
+  must reach the LAN. The control server is not published. Documentation: https://github.com/qdm12/gluetun-wiki
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/gluetun.png
+website: https://github.com/passteque/gluetun
+env:
+  - name: VPN_SERVICE_PROVIDER
+    label: VPN provider
+    description: Required. Provider name as listed in the Gluetun wiki, for example mullvad, protonvpn or
+      custom.
+  - name: VPN_TYPE
+    label: VPN protocol
+    description: wireguard or openvpn. The provider must support the chosen protocol.
+    default: wireguard
+  - name: WIREGUARD_PRIVATE_KEY
+    label: WireGuard private key
+    description: WireGuard only. Private key from the provider's WireGuard configuration; leave empty for
+      OpenVPN.
+  - name: WIREGUARD_ADDRESSES
+    label: WireGuard address
+    description: WireGuard only, when the provider requires it. Interface address such as 10.64.222.21/32.
+    default: ''
+  - name: OPENVPN_USER
+    label: OpenVPN username
+    description: OpenVPN only. Service username from the provider, often different from the account login.
+    default: ''
+  - name: OPENVPN_PASSWORD
+    label: OpenVPN password
+    description: OpenVPN only. Service password from the provider; leave empty for WireGuard.
+  - name: SERVER_COUNTRIES
+    label: Server countries
+    description: Optional comma-separated countries, for example Netherlands,Sweden. Empty lets Gluetun choose.
+    default: ''
+  - name: FIREWALL_OUTBOUND_SUBNETS
+    label: LAN subnets
+    description: Optional comma-separated subnets reachable outside the tunnel, for example 192.168.1.0/24.
+    default: ''
+  - name: HTTPPROXY_USER
+    label: Proxy username
+    description: Username for the built-in HTTP proxy.
+    default: proxy
+  - name: HTTPPROXY_PASSWORD
+    label: Proxy password
+    description: Required. Password for the built-in HTTP proxy. Generate with openssl rand -hex 24.
+  - name: GLUETUN_PROXY_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the HTTP proxy.
+    default: '8888'
+  - name: TZ
+    label: Time zone
+    description: IANA time zone, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

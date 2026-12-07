@@ -1,0 +1,37 @@
+name: Kener
+slug: kener
+category: Monitoring
+type: compose
+image: rajnandan1/kener:4.2.2@sha256:69352c486147816d5236c42ca55b08747365441f63bbf1a8c13d2941a72a088d
+compose: stacks/kener/docker-compose.yml
+description: >-
+  Status page with HTTP, ping, TCP, DNS and SSL monitors, incident management, maintenance windows, badges
+  and embeddable widgets. Stores its data in SQLite and uses a private Valkey for queues and caching. The
+  web UI listens on host loopback.
+note: >-
+  Set KENER_ORIGIN to the exact public URL of the status page, including scheme and any non-default port;
+  other origins fail CSRF checks. Generate KENER_SECRET_KEY and VALKEY_PASSWORD with openssl rand -hex 32.
+  Open local port 3000 or publish it through an HTTPS reverse proxy, then open /account/signin and create
+  the first administrator account before anyone else can. Add monitors, groups and incident templates in the
+  management area. Email notifications need SMTP_* or RESEND_* variables added to the kener service. Preserve
+  the data volume, which holds the SQLite database. Documentation: https://kener.ing/docs
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/kener.png
+website: https://kener.ing/
+env:
+  - name: KENER_ORIGIN
+    label: Public URL
+    description: Required. Exact URL users open, for example https://status.example.com.
+  - name: KENER_SECRET_KEY
+    label: Secret key
+    description: Required. Signs sessions and tokens. Generate with openssl rand -hex 32.
+  - name: VALKEY_PASSWORD
+    label: Valkey password
+    description: Required. Generate with openssl rand -hex 32; hex keeps the Redis URL valid.
+  - name: KENER_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '3000'
+  - name: TZ
+    label: Time zone
+    description: IANA time zone, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

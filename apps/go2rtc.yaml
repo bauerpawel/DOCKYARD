@@ -1,0 +1,44 @@
+name: go2rtc
+slug: go2rtc
+category: Media
+type: compose
+image: alexxit/go2rtc:1.10.0@sha256:1908d097d1747e52abc5d17b337869d8bc7c3929938b7d26606550b23287752f
+compose: stacks/go2rtc/docker-compose.yml
+description: >-
+  Camera streaming gateway that takes RTSP, ONVIF, HomeKit, WebRTC, RTMP, HTTP and many vendor streams and
+  serves them as low-latency WebRTC, RTSP, HLS, MP4 or MJPEG, with FFmpeg transcoding. Often used with Frigate
+  and Home Assistant. Basic authentication protects the web UI, API and RTSP server. The web UI listens on
+  host loopback; RTSP and WebRTC ports are published on all interfaces.
+note: >-
+  Set GO2RTC_PASSWORD and GO2RTC_WEBRTC_CANDIDATE, the host's LAN address with port 8555 (for example 192.168.1.10:8555),
+  so browsers can reach WebRTC through Docker's NAT; stun:8555 discovers the public address instead. Open
+  local port 1984, sign in and add streams in the config editor, which saves /config/go2rtc.yaml. Credentials
+  and the WebRTC candidate come from the template and override that file. Clients such as Frigate read rtsp://USER:PASSWORD@HOST:8554/STREAM.
+  Hardware transcoding needs device access that is not configured here. Documentation: https://github.com/AlexxIT/go2rtc#readme
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/go2rtc.png
+website: https://github.com/AlexxIT/go2rtc
+env:
+  - name: GO2RTC_USERNAME
+    label: Username
+    description: Username for the web UI, API and RTSP clients.
+    default: admin
+  - name: GO2RTC_PASSWORD
+    label: Password
+    description: Required. Password for the web UI, API and RTSP clients. Generate with openssl rand -hex
+      24.
+  - name: GO2RTC_WEBRTC_CANDIDATE
+    label: WebRTC address
+    description: Host LAN address and port 8555 that browsers reach, for example 192.168.1.10:8555, or stun:8555.
+    default: stun:8555
+  - name: GO2RTC_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI and API.
+    default: '1984'
+  - name: GO2RTC_RTSP_PORT
+    label: RTSP port
+    description: Host TCP port of the RTSP server, published on all interfaces.
+    default: '8554'
+  - name: TZ
+    label: Time zone
+    description: IANA time zone, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

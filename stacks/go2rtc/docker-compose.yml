@@ -1,0 +1,36 @@
+services:
+  go2rtc:
+    image: alexxit/go2rtc:1.10.0@sha256:1908d097d1747e52abc5d17b337869d8bc7c3929938b7d26606550b23287752f
+    restart: unless-stopped
+    command:
+      - go2rtc
+      - -config
+      - /config/go2rtc.yaml
+      - -config
+      - /etc/go2rtc/template.yaml
+    configs:
+      - source: go2rtc-template
+        target: /etc/go2rtc/template.yaml
+    environment:
+      TZ: ${TZ:-Etc/UTC}
+    ports:
+      - 127.0.0.1:${GO2RTC_PORT:-1984}:1984
+      - ${GO2RTC_RTSP_PORT:-8554}:8554/tcp
+      - 8555:8555/tcp
+      - 8555:8555/udp
+    volumes:
+      - config:/config
+configs:
+  go2rtc-template:
+    content: |
+      api:
+        username: "${GO2RTC_USERNAME:-admin}"
+        password: "${GO2RTC_PASSWORD:?Set GO2RTC_PASSWORD}"
+      rtsp:
+        username: "${GO2RTC_USERNAME:-admin}"
+        password: "${GO2RTC_PASSWORD:?Set GO2RTC_PASSWORD}"
+      webrtc:
+        candidates:
+          - "${GO2RTC_WEBRTC_CANDIDATE:-stun:8555}"
+volumes:
+  config: {}

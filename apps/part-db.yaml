@@ -1,0 +1,71 @@
+name: Part-DB
+slug: part-db
+category: 3D Printing & Modeling
+type: container
+image: jbtronics/part-db1:v2.21.3@sha256:b0c48d5ff6722d2a76a3c228403ca9eacc2dec3e0b52580a09e193c6176d9794
+description: >-
+  Inventory for electronic components and other parts: categories, footprints, manufacturers, storage locations,
+  stock levels, datasheets and attachments, project BOMs, label printing and supplier data imports from Octopart,
+  Digi-Key, Mouser or LCSC. Runs with SQLite in a volume and applies database migrations automatically, backing
+  up the database first.
+note: >-
+  Set APP_SECRET and BASE_CURRENCY before the first start; the base currency cannot change later. Open port
+  8080 and sign in as admin with the initial password printed in the container log during the first migration
+  (docker logs on the Part-DB container). If the log was lost, set a new one with docker exec --user=www-data
+  CONTAINER php bin/console partdb:users:set-password admin. Behind a reverse proxy add TRUSTED_PROXIES and
+  TRUSTED_HOSTS variables as described in the docs. Attachment downloads from URLs are disabled. Preserve
+  the uploads, media and database volumes. Documentation: https://docs.part-db.de/installation/installation_docker.html
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/part-db.png
+website: https://docs.part-db.de/
+restart_policy: unless-stopped
+ports:
+  - 8080:80/tcp
+volumes:
+  - container: /var/www/html/uploads
+  - container: /var/www/html/public/media
+  - container: /var/www/html/var/db
+env:
+  - name: APP_SECRET
+    label: App secret
+    description: Required. Signs cookies and CSRF tokens. Generate with openssl rand -hex 32.
+  - name: BASE_CURRENCY
+    label: Base currency
+    description: ISO currency code used for prices, for example EUR, USD or PLN. Cannot change later.
+    default: EUR
+  - name: DEFAULT_LANG
+    label: Language
+    description: Default interface language, for example en, de or pl.
+    default: en
+  - name: DEFAULT_TIMEZONE
+    label: Time zone
+    description: PHP time zone, for example Europe/Warsaw or UTC.
+    default: UTC
+  - name: INSTANCE_NAME
+    label: Instance name
+    description: Name shown in the browser title and header.
+    default: Part-DB
+  - name: DATABASE_URL
+    label: Database URL
+    description: SQLite database in the persisted volume.
+    default: sqlite:///%kernel.project_dir%/var/db/app.db
+    preset: true
+  - name: DATABASE_SQLITE_ENFORCE_FOREIGN_KEYS
+    label: Enforce foreign keys
+    description: Recommended for new SQLite databases.
+    default: '1'
+    preset: true
+  - name: DB_AUTOMIGRATE
+    label: Automatic migrations
+    description: Applies migrations on start after backing up the database.
+    default: 'true'
+    preset: true
+  - name: APP_ENV
+    label: Environment
+    description: Docker environment with logs on stderr.
+    default: docker
+    preset: true
+  - name: ALLOW_ATTACHMENT_DOWNLOADS
+    label: Attachment downloads
+    description: Disables server-side downloads of attachments from URLs.
+    default: '0'
+    preset: true
