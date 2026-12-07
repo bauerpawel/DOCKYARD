@@ -1,0 +1,60 @@
+name: Langfuse
+slug: langfuse
+category: Development
+type: compose
+image: langfuse/langfuse:4.94.0@sha256:6a08d0f90e11e05149197117602735d9aaa98c30eeeb445bc1844538f499aa67
+compose: stacks/langfuse/docker-compose.yml
+description: >-
+  Open-source observability and evaluation platform for LLM applications and agents: traces, prompt management,
+  datasets, evaluations, cost and latency analytics, with SDKs and OpenTelemetry ingestion. Includes the web
+  and worker services with private PostgreSQL, ClickHouse, Valkey and S3-compatible storage. The first organization,
+  project and administrator are created from the template; sign-up is disabled. The web UI and API listen
+  on host loopback. Needs at least 4 GB of RAM.
+note: >-
+  Set LANGFUSE_URL to the address browsers and SDKs use and publish local port 3000 there through an HTTPS
+  reverse proxy. Generate every secret with openssl rand -hex 32; LANGFUSE_ENCRYPTION_KEY must be exactly
+  64 hex characters. Sign in with LANGFUSE_ADMIN_EMAIL and LANGFUSE_ADMIN_PASSWORD, open the Default project,
+  create an API key in its settings and point the SDK at LANGFUSE_URL. Multimodal media uploads and batch
+  exports are off because the bucket is not published. Telemetry is off. The first start runs database migrations
+  and takes a few minutes. Preserve all five data volumes. Documentation: https://langfuse.com/self-hosting/deployment/docker-compose
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/langfuse.png
+website: https://langfuse.com/
+env:
+  - name: LANGFUSE_URL
+    label: Public URL
+    description: Required. URL users and SDKs open, for example https://langfuse.example.com.
+  - name: LANGFUSE_ADMIN_EMAIL
+    label: Admin email
+    description: Required. Login email of the administrator created on the first start.
+  - name: LANGFUSE_ADMIN_PASSWORD
+    label: Admin password
+    description: Required. Password of that administrator. Generate with openssl rand -hex 24.
+  - name: LANGFUSE_ORG_NAME
+    label: Organization name
+    description: Name of the organization created on the first start.
+    default: Default
+  - name: NEXTAUTH_SECRET
+    label: Session secret
+    description: Required. Signs sessions. Generate with openssl rand -hex 32.
+  - name: LANGFUSE_SALT
+    label: API key salt
+    description: Required. Salts hashed API keys. Generate with openssl rand -hex 32.
+  - name: LANGFUSE_ENCRYPTION_KEY
+    label: Encryption key
+    description: Required. Exactly 64 hex characters, from openssl rand -hex 32.
+  - name: POSTGRES_PASSWORD
+    label: Database password
+    description: Required. Generate with openssl rand -hex 32; hex keeps the connection URL valid.
+  - name: CLICKHOUSE_PASSWORD
+    label: ClickHouse password
+    description: Required. Generate with openssl rand -hex 32.
+  - name: VALKEY_PASSWORD
+    label: Valkey password
+    description: Required. Generate with openssl rand -hex 32.
+  - name: LANGFUSE_S3_SECRET_KEY
+    label: Storage secret key
+    description: Required. Secret key of the private S3 storage. Generate with openssl rand -hex 32.
+  - name: LANGFUSE_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI and API.
+    default: '3000'

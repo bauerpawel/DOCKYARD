@@ -1,0 +1,42 @@
+name: Tuwunel
+slug: tuwunel
+category: Communication
+type: compose
+image: jevolk/tuwunel:v2.1.0@sha256:d63ce59869f341c09ee89e3a4e355147b18488f9293cc78bc9ab14ff2036f2b5
+compose: stacks/tuwunel/docker-compose.yml
+description: >-
+  Lightweight Matrix homeserver written in Rust, the successor to conduwuit, with an embedded RocksDB database,
+  federation, sliding sync and low memory use. Works with Element and other Matrix clients. Registration requires
+  a token, and the first account becomes the server administrator. The client and federation API listens on
+  host loopback behind a reverse proxy.
+note: >-
+  TUWUNEL_SERVER_NAME becomes part of every user ID and cannot change without wiping the database. Route HTTPS
+  for the Matrix host to local port 8008, including /_matrix/ and /.well-known/matrix/. The server answers
+  the well-known requests from TUWUNEL_PUBLIC_URL and TUWUNEL_FEDERATION_HOST, so when the server name is
+  a bare domain, proxy that domain's /.well-known/matrix/ path here too. Register the first account right
+  away with the registration token; it becomes the administrator and joins the admin room. Set TUWUNEL_ALLOW_REGISTRATION
+  to false once accounts exist. Check federation with the Matrix federation tester. Stopping may take long
+  during upgrade migrations. Documentation: https://matrix-construct.github.io/tuwunel/deploying/docker.html
+logo: https://avatars.githubusercontent.com/u/33677559?v=4
+website: https://matrix-construct.github.io/tuwunel/
+env:
+  - name: TUWUNEL_SERVER_NAME
+    label: Server name
+    description: Required. Permanent domain in user IDs, for example example.com or matrix.example.com.
+  - name: TUWUNEL_PUBLIC_URL
+    label: Client URL
+    description: Required. HTTPS URL of the homeserver for clients, for example https://matrix.example.com.
+  - name: TUWUNEL_FEDERATION_HOST
+    label: Federation host
+    description: Required. Host and port other servers connect to, for example matrix.example.com:443.
+  - name: TUWUNEL_REGISTRATION_TOKEN
+    label: Registration token
+    description: Required. Token new users must enter. Generate with openssl rand -hex 24.
+  - name: TUWUNEL_ALLOW_REGISTRATION
+    label: Allow registration
+    description: true allows token-based sign-up; set false after creating the accounts.
+    default: 'true'
+  - name: TUWUNEL_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the client and federation API.
+    default: '8008'

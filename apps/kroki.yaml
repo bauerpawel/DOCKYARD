@@ -1,0 +1,25 @@
+name: Kroki
+slug: kroki
+category: Development
+type: compose
+image: yuzutech/kroki:0.37.1@sha256:e8860a4abf233b706e8979e54266599713f254a7e695ff927c85f0c7043e34ab
+compose: stacks/kroki/docker-compose.yml
+description: >-
+  Diagrams-as-code server that renders PlantUML, Graphviz, D2, Mermaid, C4, BlockDiag, Ditaa, Structurizr,
+  Vega, WaveDrom and more to SVG or PNG through one HTTP API. Includes the Mermaid companion service. Kroki
+  has no authentication, so the API listens on host loopback. Runs in secure mode, which blocks file and network
+  includes.
+note: >-
+  Open local port 8000 or route a reverse proxy to it, and send diagrams as GET /TYPE/FORMAT/ENCODED or POST
+  /TYPE/FORMAT with the source in the body. Point editors and wikis that support Kroki, such as the Kroki
+  integrations for Asciidoctor, MkDocs, Obsidian or Gitea markup renderers, at that address. BPMN, Excalidraw
+  and diagrams.net need their own companion containers, which are not included; add yuzutech/kroki-bpmn, kroki-excalidraw
+  or kroki-diagramsnet and the matching KROKI_*_HOST variable if needed. Keep the port private or behind authentication,
+  because rendering is CPU intensive. Documentation: https://docs.kroki.io/kroki/
+logo: https://kroki.io/assets/apple-touch-icon-144x144.png
+website: https://kroki.io/
+env:
+  - name: KROKI_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the HTTP API.
+    default: '8000'

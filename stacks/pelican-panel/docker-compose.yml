@@ -1,0 +1,22 @@
+services:
+  panel:
+    image: ghcr.io/pelican/panel:v1.0.0-rc.5@sha256:02e804c93c65bb7f6ca52c1ce52cd243965b730ca9989a214d0c7be2fd45b348
+    restart: unless-stopped
+    environment:
+      APP_URL: ${PELICAN_APP_URL:?Set PELICAN_APP_URL}
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      BEHIND_PROXY: 'true'
+      TRUSTED_PROXIES: ${PELICAN_TRUSTED_PROXIES:-172.16.0.0/12}
+      XDG_DATA_HOME: /pelican-data
+      MAIL_DRIVER: log
+    ports:
+      - 127.0.0.1:${PELICAN_PORT:-8080}:80
+    volumes:
+      - data:/pelican-data
+      - logs:/var/www/html/storage/logs
+      - plugins:/var/www/html/plugins
+volumes:
+  data: {}
+  logs: {}
+  plugins: {}

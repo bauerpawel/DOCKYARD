@@ -1,0 +1,33 @@
+name: Pelican Panel
+slug: pelican-panel
+category: Gaming
+type: compose
+image: ghcr.io/pelican/panel:v1.0.0-rc.5@sha256:02e804c93c65bb7f6ca52c1ce52cd243965b730ca9989a214d0c7be2fd45b348
+compose: stacks/pelican-panel/docker-compose.yml
+description: >-
+  Web panel for game servers, the successor to Pterodactyl, with egg templates for Minecraft, Rust, ARK, Valheim
+  and many other games, per-server consoles, file manager, schedules, backups, databases and sub-users. Game
+  servers run on separate Wings nodes, which are installed on the game hosts and are not part of this stack.
+  This is a 1.0 release candidate. The web UI listens on host loopback behind a reverse proxy.
+note: >-
+  Set PELICAN_APP_URL to the HTTPS address of the panel and publish local port 8080 there through a reverse
+  proxy. Open /installer right away and complete it before anyone else can: it checks requirements, lets you
+  keep the SQLite database, cache and queue defaults, and creates the administrator. Then create a node in
+  the admin area and install Wings on each game host with the generated configuration; Wings needs Docker
+  on that host. Set PELICAN_TRUSTED_PROXIES to the address range of your reverse proxy. Mail is logged instead
+  of sent until configured in the panel. Preserve the data volume, which holds the database and the generated
+  APP_KEY. Documentation: https://pelican.dev/docs/panel/install/
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/pelican-panel.png
+website: https://pelican.dev/
+env:
+  - name: PELICAN_APP_URL
+    label: Panel URL
+    description: Required. HTTPS address of the panel, for example https://panel.example.com.
+  - name: PELICAN_TRUSTED_PROXIES
+    label: Trusted proxies
+    description: Comma-separated addresses or ranges of the reverse proxy.
+    default: 172.16.0.0/12
+  - name: PELICAN_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '8080'

@@ -1,0 +1,41 @@
+services:
+  azuracast:
+    image: ghcr.io/azuracast/azuracast:0.24.1@sha256:ed517bef827c9f074370d48f61d1cbba5bb05f40dd04b46b031ec107443583a2
+    restart: unless-stopped
+    environment:
+      APPLICATION_ENV: production
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+      AUTO_ASSIGN_PORT_MIN: '8000'
+      AUTO_ASSIGN_PORT_MAX: '8049'
+      NGINX_TIMEOUT: '1800'
+      TZ: ${TZ:-Etc/UTC}
+    ports:
+      - 127.0.0.1:${AZURACAST_PORT:-8080}:80
+      - 8000-8049:8000-8049/tcp
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - stations:/var/azuracast/stations
+      - backups:/var/azuracast/backups
+      - database:/var/lib/mysql
+      - uploads:/var/azuracast/storage/uploads
+      - shoutcast2:/var/azuracast/storage/shoutcast2
+      - stereo-tool:/var/azuracast/storage/stereo_tool
+      - rsas:/var/azuracast/storage/rsas
+      - geoip:/var/azuracast/storage/geoip
+      - sftpgo:/var/azuracast/storage/sftpgo
+      - acme:/var/azuracast/storage/acme
+volumes:
+  stations: {}
+  backups: {}
+  database: {}
+  uploads: {}
+  shoutcast2: {}
+  stereo-tool: {}
+  rsas: {}
+  geoip: {}
+  sftpgo: {}
+  acme: {}

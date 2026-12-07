@@ -1,0 +1,38 @@
+name: Label Studio
+slug: label-studio
+category: Science & Learning
+type: container
+image: heartexlabs/label-studio:1.23.2@sha256:afcc516a22775a39d0d66f4c2ddc95d01be3e3d3862b21fcf4f9de34b4ad4e12
+description: >-
+  Data labeling tool for text, images, audio, video and time series, used to build training and evaluation
+  sets for machine-learning models, with configurable labeling interfaces, review, export formats and ML backend
+  integration. Runs with SQLite in the data volume. The first account is created from the template and sign-up
+  without an invitation link is disabled.
+note: >-
+  Set LABEL_STUDIO_USERNAME to an email address and LABEL_STUDIO_PASSWORD, open port 8080 and sign in. Invite
+  other users from the Organization page. Behind a reverse proxy or under a sub-path, set LABEL_STUDIO_HOST
+  to the full external URL so links and static files resolve. Files uploaded to projects are stored in /label-studio/data,
+  which the image writes as UID 1001; mount host folders as local storage only after reviewing the local files
+  settings. For larger teams, move to the PostgreSQL deployment from the docs. Documentation: https://labelstud.io/guide/start
+logo: https://labelstud.io/apple-touch-icon.png
+website: https://labelstud.io/
+restart_policy: unless-stopped
+ports:
+  - 8080:8080/tcp
+volumes:
+  - container: /label-studio/data
+env:
+  - name: LABEL_STUDIO_USERNAME
+    label: Admin email
+    description: Required. Email address of the first account, used as its login.
+  - name: LABEL_STUDIO_PASSWORD
+    label: Admin password
+    description: Required. Password of the first account. Generate with openssl rand -hex 24.
+  - name: LABEL_STUDIO_DISABLE_SIGNUP_WITHOUT_LINK
+    label: Require invitations
+    description: true allows new accounts only through invitation links.
+    default: 'true'
+  - name: LABEL_STUDIO_HOST
+    label: External URL
+    description: Optional full external URL, for example https://label.example.com; empty keeps links relative.
+    default: ''

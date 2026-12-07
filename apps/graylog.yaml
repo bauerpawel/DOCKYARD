@@ -1,0 +1,49 @@
+name: Graylog
+slug: graylog
+category: Monitoring
+type: compose
+image: graylog/graylog:7.2.3@sha256:6aa8a8f968b1599118c8d0a11cff39ed0863b93b228ff27811466a46d56ad77a
+compose: stacks/graylog/docker-compose.yml
+description: >-
+  Centralized log management: collects syslog, GELF, Beats and other inputs, then searches, parses, alerts
+  on and visualizes logs. Includes Graylog Data Node, which manages its own OpenSearch, and a private MongoDB.
+  The web UI listens on host loopback; syslog and GELF ports are published on all interfaces for remote senders.
+  Needs at least 4 GB of RAM.
+note: >-
+  Before starting, set vm.max_map_count=262144 on the Docker host (sysctl -w vm.max_map_count=262144 and persist
+  it in /etc/sysctl.conf). Set GRAYLOG_PASSWORD_SECRET to a long random value and GRAYLOG_ROOT_PASSWORD_SHA2
+  to the SHA-256 of the admin password, from echo -n 'password' | sha256sum. On the first start open local
+  port 9000: the preflight setup asks for the one-time login printed in the server log (docker logs on the
+  graylog container). Provision the Data Node certificates with the defaults and resume startup, then sign
+  in as admin with your password. Create syslog (5140) and GELF (12201) inputs in System, Inputs; the published
+  ports listen only after the inputs exist. Documentation: https://go2docs.graylog.org/current/downloading_and_installing_graylog/docker_installation.htm
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/graylog.png
+website: https://graylog.org/
+env:
+  - name: GRAYLOG_PASSWORD_SECRET
+    label: Password pepper
+    description: Required. At least 64 random characters shared by Graylog and Data Node. Generate with openssl
+      rand -hex 48.
+  - name: GRAYLOG_ROOT_PASSWORD_SHA2
+    label: Admin password hash
+    description: Required. Hex SHA-256 of the admin password, from echo -n 'password' | sha256sum.
+  - name: GRAYLOG_HTTP_EXTERNAL_URI
+    label: External URL
+    description: URL browsers use, with a trailing slash, for example https://logs.example.com/.
+    default: http://localhost:9000/
+  - name: GRAYLOG_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '9000'
+  - name: GRAYLOG_SYSLOG_PORT
+    label: Syslog port
+    description: Host TCP and UDP port for a syslog input on container port 5140.
+    default: '5140'
+  - name: GRAYLOG_GELF_PORT
+    label: GELF port
+    description: Host TCP and UDP port for a GELF input on container port 12201.
+    default: '12201'
+  - name: TZ
+    label: Time zone
+    description: IANA time zone, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

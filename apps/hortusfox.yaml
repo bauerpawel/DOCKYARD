@@ -1,0 +1,39 @@
+name: HortusFox
+slug: hortusfox
+category: Productivity
+type: compose
+image: ghcr.io/danielbrendel/hortusfox-web:v6.4@sha256:bea58ac1f2884d672277ad2444de372b0a5032ef827bdc51d2b368285dbdb4dd
+compose: stacks/hortusfox/docker-compose.yml
+description: >-
+  Collaborative plant management for homes, gardens and offices: plant records with photos, locations, watering
+  and care tasks, reminders, inventory, calendar, history and a shared chat. Includes a private MariaDB database.
+  The administrator is created from the template on the first start. The web UI listens on host loopback.
+note: >-
+  Set the administrator email and password, then open local port 8080 or publish it through an HTTPS reverse
+  proxy and sign in. Adjust workspace name, locations and users in /admin; invite household members there.
+  Plant photos, attachments, backups and themes are stored in separate volumes. Mail reminders need SMTP settings
+  in the admin area. Later changes to the administrator variables do not change an existing account. Preserve
+  all volumes and the database. Documentation: https://github.com/danielbrendel/hortusfox-web#docker
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/hortusfox.png
+website: https://www.hortusfox.com/
+env:
+  - name: HORTUSFOX_ADMIN_EMAIL
+    label: Admin email
+    description: Required. Login email of the administrator created on the first start.
+  - name: HORTUSFOX_ADMIN_PASSWORD
+    label: Admin password
+    description: Required. Password of that administrator. Generate with openssl rand -hex 24.
+  - name: DB_PASSWORD
+    label: Database password
+    description: Required. Generate with openssl rand -hex 32.
+  - name: DB_ROOT_PASSWORD
+    label: Database root password
+    description: Required. MariaDB root password. Generate with openssl rand -hex 32.
+  - name: HORTUSFOX_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '8080'
+  - name: TZ
+    label: Time zone
+    description: PHP time zone, for example Europe/Warsaw or UTC.
+    default: UTC

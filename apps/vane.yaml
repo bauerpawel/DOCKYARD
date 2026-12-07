@@ -1,0 +1,24 @@
+name: Vane
+slug: vane
+category: Productivity
+type: compose
+image: itzcrazykns1337/vane:v1.12.2@sha256:61f2bbf3386ff3df08911fb3de0e1893b04702a4d49ef13fbadbda937b47ab7c
+compose: stacks/vane/docker-compose.yml
+description: >-
+  AI answering engine, formerly Perplexica, that searches the web through its bundled SearXNG and answers
+  with cited sources. Works with local models through Ollama or LM Studio and with cloud providers such as
+  OpenAI, Anthropic, Gemini and Groq; supports file uploads, focus modes and search history. Vane has no login
+  and keeps provider API keys in its settings, so the web UI listens on host loopback.
+note: >-
+  Open local port 3000 through an SSH tunnel or a reverse proxy with its own authentication. The setup screen
+  on the first visit asks for model providers and API keys. For Ollama on the Docker host use http://host.docker.internal:11434
+  on Docker Desktop, or the host's LAN address on Linux with Ollama listening on 0.0.0.0. Anyone who reaches
+  the port can use the configured providers and read the history. Preserve the data volume, which holds settings,
+  chats and uploads. Documentation: https://github.com/ItzCrazyKns/Vane#readme
+logo: https://raw.githubusercontent.com/ItzCrazyKns/Vane/master/public/icon.png
+website: https://github.com/ItzCrazyKns/Vane
+env:
+  - name: VANE_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '3000'

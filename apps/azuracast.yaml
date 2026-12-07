@@ -1,0 +1,32 @@
+name: AzuraCast
+slug: azuracast
+category: Media
+type: compose
+image: ghcr.io/azuracast/azuracast:0.24.1@sha256:ed517bef827c9f074370d48f61d1cbba5bb05f40dd04b46b031ec107443583a2
+compose: stacks/azuracast/docker-compose.yml
+description: >-
+  Web radio management suite in one container: Icecast and Liquidsoap stations, AutoDJ playlists, scheduling,
+  live DJ connections, listener statistics, podcasts and a public player, with its own MariaDB and Redis inside.
+  The web UI listens on host loopback; station ports TCP 8000-8049 are published on all interfaces for listeners
+  and live DJs. The built-in updater is not included.
+note: >-
+  Open local port 8080 or publish it through an HTTPS reverse proxy, then complete the setup wizard, which
+  creates the administrator, the first station and the site base URL. Stations get ports automatically from
+  8000-8049 (up to five stations); listeners can also use the /listen/ paths through the web port. Set MYSQL_PASSWORD
+  once: it protects the internal database and must not change afterwards. Upload media in the station's media
+  manager; SFTP is not published. Update by changing the image tag and recreating the stack; use the backup
+  page first. Documentation: https://www.azuracast.com/docs/
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/azuracast.png
+website: https://www.azuracast.com/
+env:
+  - name: MYSQL_PASSWORD
+    label: Database password
+    description: Required. Password of the internal MariaDB. Generate with openssl rand -hex 32; keep it unchanged.
+  - name: AZURACAST_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '8080'
+  - name: TZ
+    label: Time zone
+    description: IANA time zone, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

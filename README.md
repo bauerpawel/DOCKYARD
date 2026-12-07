@@ -72,6 +72,11 @@ The [wg-easy–Endurain setup guide](stacks/catalog-platforms20.md) covers VPN,
 intrusion detection, development platforms, event streaming, ticketing and
 inventory applications, with first-administrator steps and AMD64 requirements.
 
+The [Gluetun–Part-DB setup guide](stacks/catalog-services20.md) covers VPN routing,
+TURN relaying, a bastion host, log management, password management, LLM tracing,
+radio and camera streaming, accounting and a Matrix homeserver, with one-shot setup
+jobs, published protocol ports and host-access approvals.
+
 The feed is served through [jsDelivr](https://www.jsdelivr.com/)'s CDN rather than raw.githubusercontent.com directly, for faster, more reliable loading worldwide. The scheduled workflows (below) purge jsDelivr's cache after every rebuild, so Portainer always sees the latest `templates.json` within seconds of a change landing on `main`.
 
 ## The website

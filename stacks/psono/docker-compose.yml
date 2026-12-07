@@ -1,0 +1,121 @@
+services:
+  setup:
+    image: psono/psono-combo:7.5.14-4.9.9-1.10.6@sha256:bbe90c9b7206888630641ad66a9545275433e6d7841d722ab16ac4013ce0ce6c
+    restart: 'no'
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint:
+      - /bin/sh
+      - -ec
+    command:
+      - |
+        if [ ! -s /root/.psono_server/settings.yaml ]; then
+          python3 /root/psono/generateserverkeys.py \
+            | grep -E '^(SECRET_KEY|ACTIVATION_LINK_SECRET|DB_SECRET|EMAIL_SECRET_SALT|PRIVATE_KEY|PUBLIC_KEY):' \
+            > /root/.psono_server/settings.yaml.new
+          test "$$(wc -l < /root/.psono_server/settings.yaml.new)" -eq 6
+          mv /root/.psono_server/settings.yaml.new /root/.psono_server/settings.yaml
+        fi
+        cd /root/psono
+        python3 manage.py migrate --no-input
+        python3 manage.py createuser "$$SETUP_ADMIN_USERNAME" "$$SETUP_ADMIN_PASSWORD" "$$SETUP_ADMIN_EMAIL"
+        python3 manage.py promoteuser "$$SETUP_ADMIN_USERNAME" superuser
+    environment:
+      PSONO_DATABASE_URL: postgres://psono:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/psono
+      PSONO_HOST_URL: ${PSONO_URL:?Set PSONO_URL}/server
+      PSONO_WEB_CLIENT_URL: ${PSONO_URL:?Set PSONO_URL}
+      PSONO_ALLOWED_HOSTS: '["*"]'
+      PSONO_ALLOWED_DOMAINS: '["${PSONO_USER_DOMAIN:?Set PSONO_USER_DOMAIN}"]'
+      PSONO_ALLOW_REGISTRATION: 'false'
+      PSONO_ALLOW_LOST_PASSWORD: 'false'
+      PSONO_MANAGEMENT_ENABLED: 'true'
+      PSONO_NUM_PROXIES: '2'
+      PSONO_DEBUG: 'false'
+      SETUP_ADMIN_USERNAME: ${PSONO_ADMIN_NAME:-admin}@${PSONO_USER_DOMAIN:?Set PSONO_USER_DOMAIN}
+      SETUP_ADMIN_PASSWORD: ${PSONO_ADMIN_PASSWORD:?Set PSONO_ADMIN_PASSWORD}
+      SETUP_ADMIN_EMAIL: ${PSONO_ADMIN_EMAIL:?Set PSONO_ADMIN_EMAIL}
+    volumes:
+      - config:/root/.psono_server
+  psono:
+    image: psono/psono-combo:7.5.14-4.9.9-1.10.6@sha256:bbe90c9b7206888630641ad66a9545275433e6d7841d722ab16ac4013ce0ce6c
+    restart: unless-stopped
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+    environment:
+      PSONO_DATABASE_URL: postgres://psono:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/psono
+      PSONO_HOST_URL: ${PSONO_URL:?Set PSONO_URL}/server
+      PSONO_WEB_CLIENT_URL: ${PSONO_URL:?Set PSONO_URL}
+      PSONO_ALLOWED_HOSTS: '["*"]'
+      PSONO_ALLOWED_DOMAINS: '["${PSONO_USER_DOMAIN:?Set PSONO_USER_DOMAIN}"]'
+      PSONO_ALLOW_REGISTRATION: 'false'
+      PSONO_ALLOW_LOST_PASSWORD: 'false'
+      PSONO_MANAGEMENT_ENABLED: 'true'
+      PSONO_NUM_PROXIES: '2'
+      PSONO_DEBUG: 'false'
+      PSONO_WEBCLIENT_CONFIG_JSON: |-
+        {
+          "backend_servers": [
+            {
+              "title": "Psono",
+              "url": "${PSONO_URL:?Set PSONO_URL}/server"
+            }
+          ],
+          "base_url": "${PSONO_URL:?Set PSONO_URL}/",
+          "allow_custom_server": false,
+          "allow_registration": false,
+          "allow_lost_password": false,
+          "disable_download_bar": false,
+          "remember_me_default": false,
+          "trust_device_default": false,
+          "authentication_methods": [
+            "AUTHKEY"
+          ],
+          "saml_provider": []
+        }
+      PSONO_PORTAL_CONFIG_JSON: |-
+        {
+          "backend_servers": [
+            {
+              "title": "Psono",
+              "url": "${PSONO_URL:?Set PSONO_URL}/server"
+            }
+          ],
+          "base_url": "${PSONO_URL:?Set PSONO_URL}/",
+          "allow_custom_server": false,
+          "allow_registration": false,
+          "allow_lost_password": false,
+          "disable_download_bar": false,
+          "remember_me_default": false,
+          "trust_device_default": false,
+          "authentication_methods": [
+            "AUTHKEY"
+          ],
+          "saml_provider": []
+        }
+    ports:
+      - 127.0.0.1:${PSONO_PORT:-10200}:80
+    volumes:
+      - config:/root/.psono_server
+  db:
+    image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: psono
+      POSTGRES_DB: psono
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U psono -d psono
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  config: {}
+  database: {}

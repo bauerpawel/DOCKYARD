@@ -1,0 +1,31 @@
+name: Coturn
+slug: coturn
+category: Networking
+type: compose
+image: coturn/coturn:4.19.2-r0@sha256:ccdbc51e6f072130b0fc9eebda21f8d026d0a25581746c52557e887818011a3f
+compose: stacks/coturn/docker-compose.yml
+description: >-
+  TURN and STUN server that relays audio and video when clients cannot connect directly, for example for Matrix
+  and Element calls, Jitsi or Nextcloud Talk. Uses time-limited credentials derived from a shared secret,
+  refuses to relay to private and loopback networks, and publishes UDP/TCP 3478 and the relay range UDP 49160-49200
+  on all interfaces. TLS listeners are disabled.
+note: >-
+  Set TURN_EXTERNAL_IP to the public IPv4 address of the Docker host and TURN_REALM to its DNS name, then
+  forward TCP/UDP 3478 and UDP 49160-49200 to the host. Give TURN_SECRET to the applications that issue credentials,
+  for example turn_shared_secret with turn_uris turn:turn.example.com:3478?transport=udp in Synapse, or the
+  TURN settings of Nextcloud Talk. Static user accounts are not created. The relay range is fixed in the stack;
+  widen both the ports and min-port/max-port together if many simultaneous calls are expected. Test with the
+  WebRTC Trickle ICE page. Documentation: https://github.com/coturn/coturn/blob/master/docker/coturn/README.md
+logo: https://avatars.githubusercontent.com/u/6572098?v=4
+website: https://github.com/coturn/coturn
+env:
+  - name: TURN_REALM
+    label: Realm
+    description: Required. DNS name of the TURN server, for example turn.example.com.
+  - name: TURN_EXTERNAL_IP
+    label: Public IP address
+    description: Required. Public IPv4 address that clients reach, for example 203.0.113.10.
+  - name: TURN_SECRET
+    label: Shared secret
+    description: Required. Secret shared with the applications that issue TURN credentials. Generate with
+      openssl rand -hex 32.

@@ -1,0 +1,30 @@
+name: RStudio Server
+slug: rstudio
+category: Science & Learning
+type: container
+image: rocker/rstudio:4.6.2@sha256:ab667f419a10edc60f95da38149644d6f9eea266216b51dcce1d4df9e36dfcd6
+description: >-
+  RStudio IDE for R in the browser, from the Rocker project's versioned image with R, the tidyverse installers
+  and system libraries for building packages. Sign-in uses the rstudio account and the password from the template.
+  Projects and user-installed packages persist in the home directory volume. Anyone with the password can
+  run code as that user inside the container.
+note: >-
+  Set PASSWORD, open port 8787 and sign in as rstudio. Install packages from the R console; they go to the
+  user library in /home/rstudio and survive container updates of the same R version. Publish the port through
+  an HTTPS reverse proxy that forwards WebSockets before exposing it beyond a trusted network. Use rocker/tidyverse
+  or rocker/verse images instead for preinstalled tidyverse or LaTeX. Documentation: https://rocker-project.org/images/versioned/rstudio.html
+logo: https://raw.githubusercontent.com/rstudio/rstudio/main/src/gwt/www/images/rstudio.png
+website: https://posit.co/products/open-source/rstudio-server
+restart_policy: unless-stopped
+ports:
+  - 8787:8787/tcp
+volumes:
+  - container: /home/rstudio
+env:
+  - name: PASSWORD
+    label: Password
+    description: Required. Password of the rstudio user. Generate with openssl rand -hex 24.
+  - name: TZ
+    label: Time zone
+    description: IANA time zone, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

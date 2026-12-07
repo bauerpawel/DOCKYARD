@@ -559,6 +559,7 @@ def test_port_metadata_resolves_overrides_and_ignores_unpublished_urls(compose_f
       - target: 3478
         published: "${STUN_PORT:-3478}"
         protocol: udp
+      - "49160-49200:49160-49200/udp"
     environment:
       INTERNAL_URL: http://database:8090
   database:
@@ -570,7 +571,8 @@ echo json_encode(dockyard_prepare_deploy(['slug'=>'review','confirm'=>true,
     'env'=>['WEB_PORT'=>'18080','STUN_PORT'=>'13478']]));
 """, index=clone / "mcp/index.php", env=env)
     assert plan["ready"] is True
-    assert plan["published_ports"] == ["127.0.0.1:18080:3000/tcp", "13478:3478/udp"]
+    # A relay range must stay visible: the user forwards it on the router.
+    assert plan["published_ports"] == ["127.0.0.1:18080:3000/tcp", "13478:3478/udp", "49160-49200:49160-49200/udp"]
     assert plan["suggested_url"] == "http://localhost:18080"
 
 

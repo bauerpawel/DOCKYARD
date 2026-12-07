@@ -1,0 +1,53 @@
+services:
+  app:
+    image: ghcr.io/danielbrendel/hortusfox-web:v6.4@sha256:bea58ac1f2884d672277ad2444de372b0a5032ef827bdc51d2b368285dbdb4dd
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ADMIN_EMAIL: ${HORTUSFOX_ADMIN_EMAIL:?Set HORTUSFOX_ADMIN_EMAIL}
+      APP_ADMIN_PASSWORD: ${HORTUSFOX_ADMIN_PASSWORD:?Set HORTUSFOX_ADMIN_PASSWORD}
+      APP_TIMEZONE: ${TZ:-UTC}
+      DB_HOST: db
+      DB_PORT: '3306'
+      DB_DATABASE: hortusfox
+      DB_USERNAME: hortusfox
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      DB_CHARSET: utf8mb4
+    ports:
+      - 127.0.0.1:${HORTUSFOX_PORT:-8080}:80
+    volumes:
+      - images:/var/www/html/public/img
+      - attachments:/var/www/html/public/attachments
+      - logs:/var/www/html/app/logs
+      - backup:/var/www/html/public/backup
+      - themes:/var/www/html/public/themes
+      - migrations:/var/www/html/app/migrations
+  db:
+    image: mariadb:11.8@sha256:c4124d1afa875e47f2892edf26b482fa54f796e2f342d3717a04ca091a22a9bd
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: hortusfox
+      MARIADB_USER: hortusfox
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD}
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD
+        - healthcheck.sh
+        - --connect
+        - --innodb_initialized
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  images: {}
+  attachments: {}
+  logs: {}
+  backup: {}
+  themes: {}
+  migrations: {}
+  database: {}

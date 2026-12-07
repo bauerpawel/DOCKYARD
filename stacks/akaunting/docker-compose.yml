@@ -1,0 +1,79 @@
+services:
+  setup:
+    image: akaunting/akaunting:3.3.2@sha256:cb5e1bd2993657ed9c99bfeea76a105c43f7718372d1709c8becdb879bc35e98
+    restart: 'no'
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint:
+      - /bin/bash
+      - -ec
+    command:
+      - |
+        cd /var/www/html
+        if grep -qs '^APP_INSTALLED=true' .env; then echo 'Akaunting is already installed.'; exit 0; fi
+        mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache storage/app/uploads
+        php artisan install --db-host="$$DB_HOST" --db-port="$$DB_PORT" --db-name="$$DB_NAME" \
+          --db-username="$$DB_USERNAME" --db-password="$$DB_PASSWORD" --db-prefix="$$DB_PREFIX" \
+          --company-name="$$COMPANY_NAME" --company-email="$$COMPANY_EMAIL" \
+          --admin-email="$$ADMIN_EMAIL" --admin-password="$$ADMIN_PASSWORD" --locale="$$LOCALE" --no-interaction
+        grep -q '^APP_INSTALLED=true' .env
+        chown -R www-data:root /var/www/html
+    environment:
+      DB_HOST: db
+      DB_PORT: '3306'
+      DB_NAME: akaunting
+      DB_USERNAME: akaunting
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      DB_PREFIX: ak_
+      APP_URL: ${AKAUNTING_URL:?Set AKAUNTING_URL}
+      LOCALE: ${AKAUNTING_LOCALE:-en-US}
+      COMPANY_NAME: ${AKAUNTING_COMPANY_NAME:?Set AKAUNTING_COMPANY_NAME}
+      COMPANY_EMAIL: ${AKAUNTING_COMPANY_EMAIL:?Set AKAUNTING_COMPANY_EMAIL}
+      ADMIN_EMAIL: ${AKAUNTING_ADMIN_EMAIL:?Set AKAUNTING_ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${AKAUNTING_ADMIN_PASSWORD:?Set AKAUNTING_ADMIN_PASSWORD}
+    volumes:
+      - data:/var/www/html
+  akaunting:
+    image: akaunting/akaunting:3.3.2@sha256:cb5e1bd2993657ed9c99bfeea76a105c43f7718372d1709c8becdb879bc35e98
+    restart: unless-stopped
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: '3306'
+      DB_NAME: akaunting
+      DB_USERNAME: akaunting
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      DB_PREFIX: ak_
+      APP_URL: ${AKAUNTING_URL:?Set AKAUNTING_URL}
+      LOCALE: ${AKAUNTING_LOCALE:-en-US}
+    ports:
+      - 127.0.0.1:${AKAUNTING_PORT:-8080}:80
+    volumes:
+      - data:/var/www/html
+  db:
+    image: mariadb:11.8@sha256:c4124d1afa875e47f2892edf26b482fa54f796e2f342d3717a04ca091a22a9bd
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: akaunting
+      MARIADB_USER: akaunting
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD}
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD
+        - healthcheck.sh
+        - --connect
+        - --innodb_initialized
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  data: {}
+  database: {}

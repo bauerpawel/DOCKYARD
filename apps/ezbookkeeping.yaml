@@ -1,0 +1,39 @@
+name: ezBookkeeping
+slug: ezbookkeeping
+category: Business & Finance
+type: container
+image: mayswind/ezbookkeeping:2.2.0@sha256:3ffc7b62ac20ccafa6c09c4cd69ba197e257c0dc0adaa0655a0532264c41f982
+description: >-
+  Lightweight personal finance app for tracking income, expenses, transfers and accounts in multiple currencies,
+  with categories, tags, budgets-style statistics, imports from bank and other apps, two-factor sign-in and
+  a mobile-friendly web app. Runs as UID 1000 with SQLite in the data volume.
+note: >-
+  Set EBK_SECURITY_SECRET_KEY before the first start and keep it: changing it invalidates sessions and tokens.
+  Set EBK_SERVER_DOMAIN and EBK_SERVER_ROOT_URL to the address users open. Open port 8080 and register the
+  accounts you need, then set EBK_USER_ENABLE_REGISTER to false and recreate the container so nobody else
+  can sign up. Exchange rates are downloaded from a public provider. Preserve the data and storage volumes.
+  Documentation: https://ezbookkeeping.mayswind.net/installation/
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/ezbookkeeping.png
+website: https://ezbookkeeping.mayswind.net/
+restart_policy: unless-stopped
+ports:
+  - 8080:8080/tcp
+volumes:
+  - container: /ezbookkeeping/data
+  - container: /ezbookkeeping/storage
+env:
+  - name: EBK_SECURITY_SECRET_KEY
+    label: Secret key
+    description: Required. Signs sessions and tokens. Generate with openssl rand -hex 32 and keep it.
+  - name: EBK_SERVER_DOMAIN
+    label: Domain
+    description: Host name users open, for example money.example.com.
+    default: localhost
+  - name: EBK_SERVER_ROOT_URL
+    label: Root URL
+    description: Full URL with a trailing slash, for example https://money.example.com/.
+    default: http://localhost:8080/
+  - name: EBK_USER_ENABLE_REGISTER
+    label: Allow registration
+    description: true lets visitors create accounts; set false after creating yours.
+    default: 'true'

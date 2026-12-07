@@ -1131,7 +1131,7 @@ function dockyard_prepare_deploy(array $args): array
     }
     $randomPorts = [];
     foreach ($ports as $port) {
-        if (preg_match('#^\d+(?:/(?:tcp|udp))?$#', (string) $port) === 1) {
+        if (preg_match('#^\d+(?:-\d+)?(?:/(?:tcp|udp))?$#', (string) $port) === 1) {
             $randomPorts[] = (string) $port;
         }
     }
@@ -2182,7 +2182,8 @@ function dockyard_ports_from_text(string $text, array $envValues = []): array
                 continue;
             }
             $mapping = $resolve($mapping);
-            if (!preg_match('#^(?:(?:\[[0-9a-f:]+\]|[0-9.]+):)?(?:\d{1,5}:)?\d{1,5}(?:/(?:tcp|udp))?$#i', $mapping)) {
+            // A range such as 49160-49200:49160-49200/udp stays one entry, as written in the stack.
+            if (!preg_match('#^(?:(?:\[[0-9a-f:]+\]|[0-9.]+):)?(?:\d{1,5}(?:-\d{1,5})?:)?\d{1,5}(?:-\d{1,5})?(?:/(?:tcp|udp))?$#i', $mapping)) {
                 continue;
             }
             $ports[] = str_contains($mapping, '/') ? $mapping : $mapping . '/tcp';

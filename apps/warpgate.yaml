@@ -1,0 +1,36 @@
+name: Warpgate
+slug: warpgate
+category: Remote Access
+type: compose
+image: ghcr.io/warp-tech/warpgate:0.31.1@sha256:ad13a83d0d2c15113f31c9ea465bab2652985c2c59cbf9fc60042acd591066cf
+compose: stacks/warpgate/docker-compose.yml
+description: >-
+  Transparent bastion host for SSH, HTTPS, MySQL and PostgreSQL targets, with per-user access rules, one-time
+  passwords, single sign-on and recording of SSH sessions. Users connect with their normal clients; no agent
+  runs on the targets. A one-shot job creates the configuration and the admin account. The HTTPS admin and
+  target portal listens on host loopback; the SSH gateway port is published on all interfaces.
+note: >-
+  Set WARPGATE_EXTERNAL_HOST to the DNS name users connect to (without scheme or port) and choose the admin
+  password. Open https://localhost:8443 or publish the local HTTPS port through a reverse proxy that accepts
+  the self-signed backend certificate, sign in as admin, then add targets and users. Connect over SSH with
+  ssh -p 2222 'user:target@host'. Session recording is on; recordings stay in the data volume. The setup job
+  skips an existing configuration, so later changes to the admin password variable are ignored. Documentation:
+  https://warpgate.null.page/
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/warpgate.png
+website: https://warpgate.null.page/
+env:
+  - name: WARPGATE_EXTERNAL_HOST
+    label: External host
+    description: Required. DNS name used in generated links, without scheme or port, for example bastion.example.com.
+  - name: WARPGATE_ADMIN_PASSWORD
+    label: Admin password
+    description: Required. Password of the admin account created on the first start. Generate with openssl
+      rand -hex 24.
+  - name: WARPGATE_HTTPS_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the HTTPS admin and target portal.
+    default: '8443'
+  - name: WARPGATE_SSH_PORT
+    label: SSH port
+    description: Host TCP port of the SSH gateway, published on all interfaces.
+    default: '2222'

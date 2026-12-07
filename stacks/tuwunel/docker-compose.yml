@@ -1,0 +1,20 @@
+services:
+  tuwunel:
+    image: jevolk/tuwunel:v2.1.0@sha256:d63ce59869f341c09ee89e3a4e355147b18488f9293cc78bc9ab14ff2036f2b5
+    restart: unless-stopped
+    stop_grace_period: 30m
+    environment:
+      TUWUNEL_SERVER_NAME: ${TUWUNEL_SERVER_NAME:?Set TUWUNEL_SERVER_NAME}
+      TUWUNEL_DATABASE_PATH: /var/lib/tuwunel
+      TUWUNEL_HTTP__LISTEN__ADDRESS: 0.0.0.0
+      TUWUNEL_HTTP__LISTEN__PORT: '8008'
+      TUWUNEL_REGISTRATION__ENABLE: ${TUWUNEL_ALLOW_REGISTRATION:-true}
+      TUWUNEL_REGISTRATION__TOKEN: ${TUWUNEL_REGISTRATION_TOKEN:?Set TUWUNEL_REGISTRATION_TOKEN}
+      TUWUNEL_WELL_KNOWN__CLIENT: ${TUWUNEL_PUBLIC_URL:?Set TUWUNEL_PUBLIC_URL}
+      TUWUNEL_WELL_KNOWN__SERVER: ${TUWUNEL_FEDERATION_HOST:?Set TUWUNEL_FEDERATION_HOST}
+    ports:
+      - 127.0.0.1:${TUWUNEL_PORT:-8008}:8008
+    volumes:
+      - data:/var/lib/tuwunel
+volumes:
+  data: {}
