@@ -1,0 +1,31 @@
+services:
+  subgen:
+    image: mccloud/subgen:2026.12.5-cpu@sha256:0cc52d3169a528689cebc8dec8e6102f1aa189e9df50ffc7b54a56ba43998269
+    restart: unless-stopped
+    tty: true
+    environment:
+      WHISPER_MODEL: ${SUBGEN_WHISPER_MODEL:-large-v3-turbo-q5_0}
+      TRANSCRIBE_FOLDERS: ${SUBGEN_TRANSCRIBE_FOLDERS:-}
+      PROCESS_ADDED_MEDIA: 'True'
+      PROCESS_MEDIA_ON_PLAY: 'False'
+      CONCURRENT_TRANSCRIPTIONS: '1'
+      WEBHOOK_PORT: '9000'
+      JELLYFIN_SERVER: ${JELLYFIN_SERVER:-}
+      JELLYFIN_TOKEN: ${JELLYFIN_TOKEN:-}
+      PLEX_SERVER: ${PLEX_SERVER:-}
+      PLEX_TOKEN: ${PLEX_TOKEN:-}
+      USE_PATH_MAPPING: ${USE_PATH_MAPPING:-False}
+      PATH_MAPPING_FROM: ${PATH_MAPPING_FROM:-}
+      PATH_MAPPING_TO: ${PATH_MAPPING_TO:-/media}
+      UPDATE: 'False'
+    ports:
+      - ${SUBGEN_PORT:-9000}:9000
+    volumes:
+      - cache:/cache
+      - type: bind
+        source: ${SUBGEN_MEDIA_DIR:?Set SUBGEN_MEDIA_DIR}
+        target: /media
+        bind:
+          create_host_path: false
+volumes:
+  cache: {}

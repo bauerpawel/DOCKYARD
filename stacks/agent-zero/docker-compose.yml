@@ -1,0 +1,19 @@
+services:
+  agent-zero:
+    image: agent0ai/agent-zero:v2.16@sha256:0490714bf25bf481ea50d59ead21acec04344cee410a86b4e159908cb92ed8a2
+    restart: unless-stopped
+    environment:
+      AUTH_LOGIN: ${AGENT_ZERO_USER:-admin}
+      AUTH_PASSWORD: ${AGENT_ZERO_PASSWORD:?Set AGENT_ZERO_PASSWORD}
+    ports:
+      - 127.0.0.1:${AGENT_ZERO_PORT:-5080}:80
+    volumes:
+      - usr:/a0/usr
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    extra_hosts:
+      - host.docker.internal:host-gateway
+volumes:
+  usr: {}

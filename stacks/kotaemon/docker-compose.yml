@@ -1,0 +1,19 @@
+services:
+  kotaemon:
+    image: ghcr.io/cinnamon/kotaemon:0.11.0-lite@sha256:e2af2e512cfc6e2c5fd4b666297b6375808533e5ff63459cf4dab16e056ffa31
+    restart: unless-stopped
+    environment:
+      GRADIO_SERVER_NAME: 0.0.0.0
+      GRADIO_SERVER_PORT: '7860'
+      KH_FEATURE_USER_MANAGEMENT: 'true'
+      KH_FEATURE_USER_MANAGEMENT_ADMIN: ${KOTAEMON_ADMIN:-admin}
+      KH_FEATURE_USER_MANAGEMENT_PASSWORD: ${KOTAEMON_ADMIN_PASSWORD:?Set KOTAEMON_ADMIN_PASSWORD}
+      KH_OLLAMA_URL: ${KOTAEMON_OLLAMA_URL:-http://host.docker.internal:11434/v1/}
+    ports:
+      - 127.0.0.1:${KOTAEMON_PORT:-7860}:7860
+    volumes:
+      - app-data:/app/ktem_app_data
+    extra_hosts:
+      - host.docker.internal:host-gateway
+volumes:
+  app-data: {}

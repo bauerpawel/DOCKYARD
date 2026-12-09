@@ -1,0 +1,34 @@
+name: llama.cpp server
+slug: llama-cpp
+category: Development
+type: compose
+image: ghcr.io/ggml-org/llama.cpp:server-b13043@sha256:fd349ea1bebb5b2eb1e31987260d955261d6c9f2d72bf7768d7922e76f0dcb1a
+compose: stacks/llama-cpp/docker-compose.yml
+description: >-
+  llama.cpp inference server for GGUF models on CPU, with an OpenAI-compatible and Anthropic-compatible API
+  and the built-in Llama Chat web UI. Downloads the selected Hugging Face model on the first start. Requests
+  need an API key, and the server listens on host loopback.
+note: >-
+  Generate LLAMA_CPP_API_KEY with openssl rand -hex 32. The first start downloads LLAMA_CPP_MODEL (repository,
+  optionally :QUANT) into the models volume; follow the log until the server reports it is listening. Open
+  local port 8080 for the chat UI and enter the key in its settings; API clients use http://HOST:8080/v1 with
+  the key as a bearer token. This CPU image does not use a GPU. Larger models need more RAM and a larger context
+  size needs more memory. Documentation: https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/llama-cpp.png
+website: https://github.com/ggml-org/llama.cpp
+env:
+  - name: LLAMA_CPP_MODEL
+    label: Hugging Face model
+    description: GGUF repository on Hugging Face, optionally with :QUANT.
+    default: ggml-org/gemma-3-1b-it-GGUF
+  - name: LLAMA_CPP_CTX_SIZE
+    label: Context size
+    description: Prompt context in tokens; 0 uses the model default.
+    default: '8192'
+  - name: LLAMA_CPP_API_KEY
+    label: API key
+    description: Required. Bearer token for the API and chat UI. Generate with openssl rand -hex 32.
+  - name: LLAMA_CPP_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the API and chat UI.
+    default: '8080'

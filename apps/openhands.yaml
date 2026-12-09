@@ -1,0 +1,27 @@
+name: OpenHands
+slug: openhands
+category: Development
+type: compose
+image: ghcr.io/openhands/agent-canvas:1.51.0@sha256:e1867ef627d57a54c109d2b24d50578aea06c1c0f32c70672b8d1d4081e19943
+compose: stacks/openhands/docker-compose.yml
+description: >-
+  Open-source AI coding agent platform. Agent Canvas runs the web UI, the agent server and the automation
+  service in one container; agents edit code in the projects volume and run commands there. Access requires
+  a backend API key, and the UI listens on host loopback.
+note: >-
+  Generate OPENHANDS_API_KEY with openssl rand -hex 32. Open local port 8000 at /canvas through an SSH tunnel
+  or an HTTPS proxy and enter the key when the UI asks for it; the session key is not injected into the page.
+  Follow First Time Setup to choose an agent and configure an LLM provider. Projects live in /projects in
+  the projects volume (owned by UID 10001); clone repositories there from the agent terminal. Agents run commands
+  inside the container, so treat UI access like shell access. Settings, stored secrets and conversations stay
+  in the state volume. Documentation: https://docs.openhands.dev/openhands/usage/agent-canvas/first-time-setup
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/openhands.png
+website: https://openhands.dev/
+env:
+  - name: OPENHANDS_API_KEY
+    label: Backend API key
+    description: Required. Entered in the UI to reach the agent server. Generate with openssl rand -hex 32.
+  - name: OPENHANDS_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '8000'

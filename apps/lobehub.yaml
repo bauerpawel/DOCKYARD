@@ -1,0 +1,64 @@
+name: LobeHub
+slug: lobehub
+category: Productivity
+type: compose
+image: lobehub/lobehub:2.3.7@sha256:0a14516d999b201c16ca56301f12fbaf663c86863b8e72be17ef53f00b2e0a0d
+compose: stacks/lobehub/docker-compose.yml
+description: >-
+  AI chat and agent workspace with an agent marketplace, plugins and MCP tools, knowledge bases, file uploads
+  and multiple model providers. Runs with ParadeDB PostgreSQL, Valkey and RustFS object storage. Registration
+  is limited to listed email addresses, and the app and storage listen on host loopback.
+note: >-
+  Generate KEY_VAULTS_SECRET and AUTH_SECRET with openssl rand -base64 32. Generate JWKS_KEY with docker run
+  --rm node:24-alpine node -e 'const c=require("crypto");const {privateKey}=c.generateKeyPairSync("rsa", {modulusLength:2048});console.log(JSON.stringify({keys:[{...privateKey.export({format:"jwk"}),alg:"RS256",
+  use:"sig",kid:c.randomUUID()}]}))' and paste the single-line output. Set LOBE_ALLOWED_EMAILS to the addresses
+  that may register, then sign up at local port 3210. LOBE_APP_URL and LOBE_S3_URL must be the addresses the
+  browser uses: tunnel ports 3210 and 9000 together or put both behind HTTPS. Uploaded files in the lobe bucket
+  are readable without a key by anyone who reaches the storage port, as upstream configures it. Add model
+  providers and API keys in Settings; the key vault secret encrypts them. Agent gateway mode, SearXNG search
+  and Elasticsearch are not included. Documentation: https://lobehub.com/docs/self-hosting/platform/docker-compose
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/lobehub.png
+website: https://lobehub.com/
+env:
+  - name: LOBE_ALLOWED_EMAILS
+    label: Allowed emails
+    description: Required. Comma-separated email addresses that may register.
+  - name: LOBE_APP_URL
+    label: App URL
+    description: Address of the app as the browser reaches it.
+    default: http://localhost:3210
+  - name: LOBE_S3_URL
+    label: Storage URL
+    description: Address of the storage port as the browser reaches it.
+    default: http://localhost:9000
+  - name: KEY_VAULTS_SECRET
+    label: Key vault secret
+    description: Required. Encrypts stored provider keys. Generate with openssl rand -base64 32 and keep it
+      with backups.
+  - name: AUTH_SECRET
+    label: Session secret
+    description: Required. Generate with openssl rand -base64 32.
+  - name: JWKS_KEY
+    label: JWKS signing key
+    description: Required. Single-line RS256 JWKS JSON; see the setup note.
+  - name: LOBE_DB_PASSWORD
+    label: Database password
+    description: Required. Generate with openssl rand -hex 32 and keep it with backups.
+  - name: VALKEY_PASSWORD
+    label: Valkey password
+    description: Required. Generate with openssl rand -hex 32 and keep it with backups.
+  - name: LOBE_S3_USER
+    label: Storage access key
+    description: RustFS access key name.
+    default: lobehub
+  - name: LOBE_S3_PASSWORD
+    label: Storage secret key
+    description: Required. At least 8 characters. Generate with openssl rand -hex 32.
+  - name: LOBE_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '3210'
+  - name: LOBE_S3_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for object storage downloads and uploads.
+    default: '9000'

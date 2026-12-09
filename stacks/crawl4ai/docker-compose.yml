@@ -1,0 +1,35 @@
+services:
+  crawl4ai:
+    image: unclecode/crawl4ai:0.9.6@sha256:4603d7c4d69769673dfa1214fa9abbcac2a874d4d9af07d784782af528b65c68
+    restart: unless-stopped
+    user: appuser
+    environment:
+      CRAWL4AI_API_TOKEN: ${CRAWL4AI_API_TOKEN:?Set CRAWL4AI_API_TOKEN}
+      CRAWL4AI_ALLOW_DEEP_CRAWL: 'false'
+    ports:
+      - 127.0.0.1:${CRAWL4AI_PORT:-11235}:11235
+    shm_size: 1gb
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/lib/redis:uid=999,gid=999,mode=0700
+      - /var/lib/crawl4ai/outputs:uid=999,gid=999,mode=0700
+      - /home/appuser/.crawl4ai:uid=999,gid=999,mode=0700
+      - /home/appuser/.cache/url_seeder:uid=999,gid=999,mode=0700
+      - /home/appuser/.gunicorn:uid=999,gid=999,mode=0700
+    mem_limit: 4g
+    pids_limit: 512
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -f
+        - http://localhost:11235/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

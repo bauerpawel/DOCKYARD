@@ -1,0 +1,66 @@
+name: Subgen
+slug: subgen
+category: Media
+type: compose
+image: mccloud/subgen:2026.12.5-cpu@sha256:0cc52d3169a528689cebc8dec8e6102f1aa189e9df50ffc7b54a56ba43998269
+compose: stacks/subgen/docker-compose.yml
+description: >-
+  Generates subtitles with whisper.cpp for Jellyfin, Plex, Emby and Tautulli webhooks, Bazarr's Whisper provider
+  and folder scans, writing SRT files next to the media. Mounts an existing host media directory read-write,
+  so deployment through the MCP plan needs MCP approval. The webhook port is published on all interfaces for
+  media servers.
+note: >-
+  SUBGEN_MEDIA_DIR must exist; it is mounted at /media and subtitles are written next to the videos. If the
+  media server sees the files under another path, set USE_PATH_MAPPING to True with PATH_MAPPING_FROM as that
+  path and PATH_MAPPING_TO as /media. Point Jellyfin, Plex or Emby webhooks at http://HOST:9000/jellyfin,
+  /plex or /emby, or add Subgen as Bazarr's Whisper provider at http://HOST:9000. To scan existing files,
+  set SUBGEN_TRANSCRIBE_FOLDERS to /media. The webhook port has no authentication: allow TCP 9000 only from
+  the media servers. The model is downloaded into the cache volume on first use; CPU transcription is slow
+  for long videos. Documentation: https://github.com/McCloudS/subgen#readme
+logo: https://raw.githubusercontent.com/McCloudS/subgen/main/icon.png
+website: https://github.com/McCloudS/subgen
+env:
+  - name: SUBGEN_MEDIA_DIR
+    label: Media directory
+    description: Required. Existing absolute host directory with videos. It is not created automatically.
+  - name: SUBGEN_WHISPER_MODEL
+    label: Whisper model
+    description: whisper.cpp model, for example medium or large-v3-turbo-q5_0.
+    default: large-v3-turbo-q5_0
+  - name: SUBGEN_TRANSCRIBE_FOLDERS
+    label: Folders to scan
+    description: Optional. Pipe-separated folders to transcribe, for example /media. Empty disables scans.
+    default: ''
+  - name: JELLYFIN_SERVER
+    label: Jellyfin URL
+    description: Optional. For example http://jellyfin:8096.
+  - name: JELLYFIN_TOKEN
+    label: Jellyfin API key
+    description: Optional. Needed for Jellyfin webhooks.
+  - name: PLEX_SERVER
+    label: Plex URL
+    description: Optional. For example http://plex:32400.
+  - name: PLEX_TOKEN
+    label: Plex token
+    description: Optional. Needed for Plex webhooks.
+  - name: USE_PATH_MAPPING
+    label: Use path mapping
+    description: Translate media server paths to /media.
+    select:
+      - text: 'No'
+        value: 'False'
+        default: true
+      - text: 'Yes'
+        value: 'True'
+  - name: PATH_MAPPING_FROM
+    label: Path mapping from
+    description: Optional. Media path as the media server reports it.
+    default: ''
+  - name: PATH_MAPPING_TO
+    label: Path mapping to
+    description: Path inside this container.
+    default: /media
+  - name: SUBGEN_PORT
+    label: Webhook port
+    description: Free host TCP port for webhooks and Bazarr, published on all interfaces.
+    default: '9000'

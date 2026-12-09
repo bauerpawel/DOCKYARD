@@ -1,0 +1,33 @@
+name: vLLM
+slug: vllm
+category: Development
+type: compose
+image: vllm/vllm-openai:v0.34.0@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1
+compose: stacks/vllm/docker-compose.yml
+description: >-
+  High-throughput LLM inference server with an OpenAI-compatible API, paged attention and continuous batching
+  for NVIDIA GPUs. Serves the selected Hugging Face model. The stack reserves all NVIDIA GPUs, so deployment
+  through the MCP plan needs MCP approval. Requests need an API key, and the server listens on host loopback.
+note: >-
+  Requires an NVIDIA GPU with the NVIDIA Container Toolkit on the Docker host; the model must fit in GPU memory.
+  Generate VLLM_API_KEY with openssl rand -hex 32. The first start downloads VLLM_MODEL into the Hugging Face
+  cache volume; set HF_TOKEN for gated models. Follow the log until the API reports it is ready, then use
+  http://HOST:8000/v1 with the key as a bearer token. Compiled kernels are cached in the vllm-cache volume
+  to speed up later starts. Documentation: https://docs.vllm.ai/en/latest/deployment/docker.html
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/vllm.png
+website: https://vllm.ai/
+env:
+  - name: VLLM_MODEL
+    label: Hugging Face model
+    description: Model repository to serve.
+    default: Qwen/Qwen3-0.6B
+  - name: VLLM_API_KEY
+    label: API key
+    description: Required. Bearer token for the API. Generate with openssl rand -hex 32.
+  - name: HF_TOKEN
+    label: Hugging Face token
+    description: Optional. Needed for gated models.
+  - name: VLLM_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the API.
+    default: '8000'

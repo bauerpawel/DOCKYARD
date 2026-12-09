@@ -1,0 +1,14 @@
+services:
+  whisper-asr:
+    image: onerahmet/openai-whisper-asr-webservice:v1.11.0@sha256:ee1be3f75828d009517d1f27be2a6a52d0ca5e8e9f6a0d75ed65fd492fa25810
+    restart: unless-stopped
+    environment:
+      ASR_ENGINE: ${WHISPER_ASR_ENGINE:-faster_whisper}
+      ASR_MODEL: ${WHISPER_ASR_MODEL:-base}
+      API_KEY: ${WHISPER_ASR_API_KEY:?Set WHISPER_ASR_API_KEY}
+    ports:
+      - 127.0.0.1:${WHISPER_ASR_PORT:-9000}:9000
+    volumes:
+      - cache:/root/.cache
+volumes:
+  cache: {}

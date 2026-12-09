@@ -1,0 +1,28 @@
+name: mcpo
+slug: mcpo
+category: Development
+type: compose
+image: ghcr.io/open-webui/mcpo:v0.0.22@sha256:5852ff21811c633bacc5ec56f38a5ccd02ffd9b885cc714d6924fa8f9c48346e
+compose: stacks/mcpo/docker-compose.yml
+description: >-
+  MCP-to-OpenAPI proxy from the Open WebUI project: exposes the tools of MCP servers (stdio, SSE or streamable
+  HTTP) as standard OpenAPI endpoints with interactive docs, so Open WebUI and other HTTP clients can call
+  them. Uses the Open WebUI organization logo. Requests and docs need an API key, and the proxy listens on
+  host loopback.
+note: >-
+  Generate MCPO_API_KEY with openssl rand -hex 32. On the first start a one-shot job writes config.json with
+  the pinned time server to the config volume and keeps an existing file. Edit servers with docker compose
+  cp mcpo:/home/mcpo/.mcpo/config.json . and copy the file back, then restart the mcpo service. Pin package
+  versions for uvx and npx servers, which download code when they start. Each server is served at http://HOST:8000/NAME
+  with docs at /NAME/docs; add it in Open WebUI under Settings, Tools with the key as a bearer token. MCP
+  servers run inside this container. Documentation: https://github.com/open-webui/mcpo#readme
+logo: https://github.com/open-webui.png
+website: https://github.com/open-webui/mcpo
+env:
+  - name: MCPO_API_KEY
+    label: API key
+    description: Required. Bearer token for the tools and docs. Generate with openssl rand -hex 32.
+  - name: MCPO_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the OpenAPI endpoints.
+    default: '8000'

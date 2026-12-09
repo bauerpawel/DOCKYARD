@@ -1,0 +1,33 @@
+name: Lingarr
+slug: lingarr
+category: Media
+type: compose
+image: lingarr/lingarr:1.5.0@sha256:c448e581e0970525f6b29aad7db9e9389efe99d30e08b91498fddac68e831261
+compose: stacks/lingarr/docker-compose.yml
+description: >-
+  Translates subtitle files into your languages with local LLMs (Ollama or any OpenAI-compatible server),
+  OpenAI, Anthropic, Gemini, DeepL, LibreTranslate and other services, and can follow new episodes and movies
+  from Sonarr and Radarr. Mounts existing host movie and TV directories read-write, so deployment through
+  the MCP plan needs MCP approval. The web UI listens on host loopback.
+note: >-
+  LINGARR_MOVIES_DIR and LINGARR_TV_DIR must exist; they are mounted at /movies and /tv, and translated subtitles
+  are written next to the originals. Sonarr and Radarr must report the same paths, so use these directories
+  as their /movies and /tv. Open local port 9876 right after the first start and complete onboarding, which
+  creates the login. Then choose a translation service and languages, and connect Sonarr and Radarr with their
+  URLs and API keys in Settings. Local Ollama on the Docker host is reachable at http://host.docker.internal:11434.
+  The SQLite databases stay in the config volume. Documentation: https://github.com/lingarr-translate/lingarr#readme
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/lingarr.png
+website: https://github.com/lingarr-translate/lingarr
+env:
+  - name: LINGARR_MOVIES_DIR
+    label: Movies directory
+    description: Required. Existing absolute host directory with movies and their subtitles. It is not created
+      automatically.
+  - name: LINGARR_TV_DIR
+    label: TV directory
+    description: Required. Existing absolute host directory with TV shows and their subtitles. It is not created
+      automatically.
+  - name: LINGARR_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '9876'

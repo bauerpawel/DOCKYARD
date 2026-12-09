@@ -1,0 +1,65 @@
+name: RAGFlow
+slug: ragflow
+category: Books & Documents
+type: compose
+image: infiniflow/ragflow:v1.1.0@sha256:98de5858713e8194747a555876b4eaceb66af961f21926fe510948bcb325e1fc
+compose: stacks/ragflow/docker-compose.yml
+description: >-
+  Retrieval-augmented generation engine with deep document understanding: parses PDFs, tables and scans into
+  chunks you can inspect, builds knowledge bases and answers with citations, plus agent workflows. Runs with
+  MySQL, Elasticsearch, S3-compatible storage, Valkey and NATS. The web UI listens on host loopback.
+note: >-
+  Set vm.max_map_count on the host first (command in the guide) and allow at least 16 GB of RAM; Elasticsearch
+  alone is limited to 8 GB. The first start initializes the database and creates the admin console superuser
+  admin@ragflow.io with RAGFLOW_ADMIN_PASSWORD. Open local port 8080, register your account, then set RAGFLOW_REGISTER_ENABLED
+  to 0 and recreate the stack. Add model providers under Model providers. Requests to private addresses such
+  as local Ollama are blocked unless RAGFLOW_ALLOW_ANY_HOST is 1. Keep the MySQL, Elasticsearch, object storage
+  and NATS volumes together in backups. Documentation: https://ragflow.io/docs/
+logo: https://raw.githubusercontent.com/infiniflow/ragflow/main/web/public/logo.svg
+website: https://ragflow.io/
+env:
+  - name: RAGFLOW_ADMIN_PASSWORD
+    label: Admin console password
+    description: Required. Initial password for admin@ragflow.io.
+  - name: RAGFLOW_DB_PASSWORD
+    label: MySQL root password
+    description: Required. Generate with openssl rand -hex 32 and keep it with backups.
+  - name: RAGFLOW_ELASTIC_PASSWORD
+    label: Elasticsearch password
+    description: Required. Generate with openssl rand -hex 32 and keep it with backups.
+  - name: RAGFLOW_MINIO_USER
+    label: Storage user
+    description: Object storage root user.
+    default: ragflow
+  - name: RAGFLOW_MINIO_PASSWORD
+    label: Storage password
+    description: Required. At least 8 characters. Generate with openssl rand -hex 32.
+  - name: VALKEY_PASSWORD
+    label: Valkey password
+    description: Required. Generate with openssl rand -hex 32 and keep it with backups.
+  - name: RAGFLOW_REGISTER_ENABLED
+    label: Registration
+    description: Allow new accounts to register.
+    select:
+      - text: Open
+        value: '1'
+        default: true
+      - text: Closed
+        value: '0'
+  - name: RAGFLOW_ALLOW_ANY_HOST
+    label: Allow private hosts
+    description: Allow model and tool requests to private addresses.
+    select:
+      - text: 'No'
+        value: '0'
+        default: true
+      - text: 'Yes'
+        value: '1'
+  - name: RAGFLOW_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '8080'
+  - name: TZ
+    label: Time zone
+    description: IANA time zone, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

@@ -60,6 +60,9 @@
     <loc>https://dockyard.kim1.ovh/apps/affine/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/agent-zero/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/airsonic-container/</loc>
   </url>
   <url>
@@ -198,6 +201,9 @@
     <loc>https://dockyard.kim1.ovh/apps/bichon/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/big-agi/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/bitcoin-knots/</loc>
   </url>
   <url>
@@ -217,6 +223,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/boinc/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/bolt-diy/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/booklore/</loc>
@@ -409,6 +418,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/cratedb/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/crawl4ai/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/cross-seed/</loc>
@@ -607,6 +619,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/easyappointments/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/ebook2audiobook/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/eclipse-mosquitto-mqtt/</loc>
@@ -1209,6 +1224,9 @@
     <loc>https://dockyard.kim1.ovh/apps/kopia/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/kotaemon/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/krita/</loc>
   </url>
   <url>
@@ -1287,6 +1305,9 @@
     <loc>https://dockyard.kim1.ovh/apps/limnoria/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/lingarr/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/linkace/</loc>
   </url>
   <url>
@@ -1317,10 +1338,19 @@
     <loc>https://dockyard.kim1.ovh/apps/liveswitch-stack/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/llama-swap/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/llama-cpp/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/lldap/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/lm-studio/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/lobehub/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/localai/</loc>
@@ -1416,6 +1446,9 @@
     <loc>https://dockyard.kim1.ovh/apps/mcmyadmin-2/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/mcpo/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/mealie/</loc>
   </url>
   <url>
@@ -1480,6 +1513,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/modrinth/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/moneyprinterturbo/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/mongo/</loc>
@@ -1717,6 +1753,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/openhab/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/openhands/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/openlist/</loc>
@@ -2037,6 +2076,9 @@
     <loc>https://dockyard.kim1.ovh/apps/radicale/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/ragflow/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/rallly/</loc>
   </url>
   <url>
@@ -2154,6 +2196,9 @@
     <loc>https://dockyard.kim1.ovh/apps/scality-s3/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/scriberr/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/scrutiny/</loc>
   </url>
   <url>
@@ -2229,6 +2274,9 @@
     <loc>https://dockyard.kim1.ovh/apps/siyuan/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/skyvern/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/slink/</loc>
   </url>
   <url>
@@ -2271,6 +2319,9 @@
     <loc>https://dockyard.kim1.ovh/apps/sparkyfitness/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/speaches/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/speedtest-tracker-stack/</loc>
   </url>
   <url>
@@ -2308,6 +2359,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/stump/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/subgen/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/sure/</loc>
@@ -2532,6 +2586,9 @@
     <loc>https://dockyard.kim1.ovh/apps/vlc/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/vllm/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/vlmcsd-kms/</loc>
   </url>
   <url>
@@ -2605,6 +2662,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/whisparr/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/whisper-asr-webservice/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/whodb/</loc>
