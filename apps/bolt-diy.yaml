@@ -1,0 +1,22 @@
+name: bolt.diy
+slug: bolt-diy
+category: Development
+type: compose
+image: ghcr.io/stackblitz-labs/bolt.diy:v1.0.3@sha256:89f1061e2ffad4f51125c6f931f18a4b2aaec2a1010799ea6b9608f399d7c99e
+compose: stacks/bolt-diy/docker-compose.yml
+description: >-
+  AI web app builder: describe an app and the agent writes, runs and previews it in an in-browser WebContainer,
+  with any LLM including OpenAI, Anthropic, OpenRouter and local Ollama. Has no login, and the UI listens
+  on host loopback.
+note: >-
+  Open local port 5173 on the Docker host or through an SSH tunnel; WebContainers need localhost or HTTPS.
+  Choose providers and enter API keys in Settings; keys and projects are kept in the browser, not in this
+  container. Local Ollama on the Docker host is reachable at http://host.docker.internal:11434. Export projects
+  or push them to GitHub from the UI. Anyone who reaches the port can use the app. Documentation: https://stackblitz-labs.github.io/bolt.diy/
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/bolt-diy.png
+website: https://stackblitz-labs.github.io/bolt.diy/
+env:
+  - name: BOLT_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '5173'

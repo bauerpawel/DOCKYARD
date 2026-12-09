@@ -1,0 +1,30 @@
+name: Agent Zero
+slug: agent-zero
+category: Automation
+type: compose
+image: agent0ai/agent-zero:v2.16@sha256:0490714bf25bf481ea50d59ead21acec04344cee410a86b4e159908cb92ed8a2
+compose: stacks/agent-zero/docker-compose.yml
+description: >-
+  General-purpose AI agent framework with a web UI. The agent writes and runs its own code and tools inside
+  its Linux container, keeps memory between chats, uses skills and MCP servers, and can browse the web. Login
+  is required, and the UI listens on host loopback.
+note: >-
+  Set AGENT_ZERO_PASSWORD, open local port 5080 and sign in. Choose model providers and enter API keys under
+  Settings; settings saved in the UI are written to /a0/usr/.env and take precedence over template values.
+  The agent runs commands as root inside its container, so treat UI access like shell access. Settings, chats,
+  memory, projects and plugins stay in the usr volume; use Settings, Check for Updates, Backup & Restore before
+  upgrades. Ollama on the Docker host is reachable at http://host.docker.internal:11434. Documentation: https://github.com/agent0ai/agent-zero/blob/main/docs/setup/installation.md
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/agent-zero.png
+website: https://agent-zero.ai/
+env:
+  - name: AGENT_ZERO_USER
+    label: Login
+    description: Web UI login name.
+    default: admin
+  - name: AGENT_ZERO_PASSWORD
+    label: Password
+    description: Required. Web UI password. Avoid quotes, backslashes and dollar signs.
+  - name: AGENT_ZERO_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '5080'

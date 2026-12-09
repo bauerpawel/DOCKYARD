@@ -1,0 +1,15 @@
+services:
+  llama-cpp:
+    image: ghcr.io/ggml-org/llama.cpp:server-b13043@sha256:fd349ea1bebb5b2eb1e31987260d955261d6c9f2d72bf7768d7922e76f0dcb1a
+    restart: unless-stopped
+    environment:
+      LLAMA_ARG_HF_REPO: ${LLAMA_CPP_MODEL:-ggml-org/gemma-3-1b-it-GGUF}
+      LLAMA_ARG_CTX_SIZE: ${LLAMA_CPP_CTX_SIZE:-8192}
+      LLAMA_API_KEY: ${LLAMA_CPP_API_KEY:?Set LLAMA_CPP_API_KEY}
+      LLAMA_CACHE: /models
+    ports:
+      - 127.0.0.1:${LLAMA_CPP_PORT:-8080}:8080
+    volumes:
+      - models:/models
+volumes:
+  models: {}

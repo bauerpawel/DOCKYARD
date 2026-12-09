@@ -1,0 +1,27 @@
+services:
+  lingarr:
+    image: lingarr/lingarr:1.5.0@sha256:c448e581e0970525f6b29aad7db9e9389efe99d30e08b91498fddac68e831261
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_URLS: http://+:9876
+      DB_CONNECTION: sqlite
+      DB_HANGFIRE_SQLITE_PATH: /app/config/Hangfire.db
+      MAX_CONCURRENT_JOBS: '1'
+    ports:
+      - 127.0.0.1:${LINGARR_PORT:-9876}:9876
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - config:/app/config
+      - type: bind
+        source: ${LINGARR_MOVIES_DIR:?Set LINGARR_MOVIES_DIR}
+        target: /movies
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${LINGARR_TV_DIR:?Set LINGARR_TV_DIR}
+        target: /tv
+        bind:
+          create_host_path: false
+volumes:
+  config: {}

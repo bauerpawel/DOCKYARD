@@ -1,0 +1,63 @@
+name: Skyvern
+slug: skyvern
+category: Automation
+type: compose
+image: skyvern/skyvern:v1.0.58@sha256:3f01ecea4113f5b7f035f0ecc48bfe30e67e75a316d898455725671d564f94de
+compose: stacks/skyvern/docker-compose.yml
+description: >-
+  AI agent that automates browser workflows: it reads pages with an LLM and vision, fills forms, logs in and
+  downloads files without site-specific scripts. Runs the API with a headful Chromium, the workflow UI and
+  PostgreSQL. All listeners stay on host loopback because the UI embeds the organization API key.
+note: >-
+  Set SKYVERN_LLM_MODEL to a model from the LLM configuration docs, enable its provider and enter that provider's
+  API key. On the first start the API creates the organization and its API key in the config volume, and the
+  UI reads it from there. The browser talks to the UI on port 8080, the API on 8000 and the artifact server
+  on 9090 at localhost, so tunnel all three ports together; the ports are fixed because the UI is built with
+  these URLs. Anyone who reaches the UI can use the API key, so keep the ports private. Stored credentials
+  stay in the local vault in the credential-vault volume. Documentation: https://www.skyvern.com/docs/self-hosted/docker
+logo: https://raw.githubusercontent.com/Skyvern-AI/skyvern/main/skyvern-frontend/public/favicon.png
+website: https://www.skyvern.com/
+env:
+  - name: SKYVERN_LLM_MODEL
+    label: LLM model
+    description: Required. Model identifier, for example ANTHROPIC_CLAUDE4.7_OPUS, OPENAI_GPT5_5 or GEMINI_3.0_FLASH.
+      Its provider must be enabled below.
+  - name: SKYVERN_ENABLE_OPENAI
+    label: Enable OpenAI
+    description: Use OpenAI models.
+    select:
+      - text: 'Yes'
+        value: 'true'
+      - text: 'No'
+        value: 'false'
+        default: true
+  - name: OPENAI_API_KEY
+    label: OpenAI API key
+    description: Optional. Needed when OpenAI is enabled.
+  - name: SKYVERN_ENABLE_ANTHROPIC
+    label: Enable Anthropic
+    description: Use Anthropic models.
+    select:
+      - text: 'Yes'
+        value: 'true'
+      - text: 'No'
+        value: 'false'
+        default: true
+  - name: ANTHROPIC_API_KEY
+    label: Anthropic API key
+    description: Optional. Needed when Anthropic is enabled.
+  - name: SKYVERN_ENABLE_GEMINI
+    label: Enable Gemini
+    description: Use Google Gemini models.
+    select:
+      - text: 'Yes'
+        value: 'true'
+      - text: 'No'
+        value: 'false'
+        default: true
+  - name: GEMINI_API_KEY
+    label: Gemini API key
+    description: Optional. Needed when Gemini is enabled.
+  - name: SKYVERN_DB_PASSWORD
+    label: Database password
+    description: Required. Generate with openssl rand -hex 32 and keep it with backups.

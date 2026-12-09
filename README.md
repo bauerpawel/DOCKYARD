@@ -83,6 +83,11 @@ databases, reverse tunnels, network backups, observability, surveys, a game serv
 the Portainer Agent, with first-account steps, generated encryption keys and host-access
 approvals.
 
+The [OpenHands–mcpo setup guide](stacks/catalog-ai20.md) covers AI coding and browser
+agents, chat workspaces, local LLM servers, speech-to-text and text-to-speech, audiobook,
+video and subtitle generation, document RAG, web crawling and an MCP-to-OpenAPI proxy,
+with API keys, seeded configurations, a GPU reservation and host-access approvals.
+
 The feed is served through [jsDelivr](https://www.jsdelivr.com/)'s CDN rather than raw.githubusercontent.com directly, for faster, more reliable loading worldwide. The scheduled workflows (below) purge jsDelivr's cache after every rebuild, so Portainer always sees the latest `templates.json` within seconds of a change landing on `main`.
 
 ## The website

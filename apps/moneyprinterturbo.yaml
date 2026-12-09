@@ -1,0 +1,23 @@
+name: MoneyPrinterTurbo
+slug: moneyprinterturbo
+category: Media
+type: compose
+image: ghcr.io/harry0703/moneyprinterturbo:v1.3.11@sha256:e7758dcb635ecceb4d9a126392b854e34839fc833cd78a3f98290c41a2f288bc
+compose: stacks/moneyprinterturbo/docker-compose.yml
+description: >-
+  Generates short HD videos from a topic or keyword: an LLM writes the script, stock clips come from Pexels
+  or Pixabay, and the app adds a voice-over, subtitles and background music. Runs the Streamlit web UI; it
+  has no login and listens on host loopback.
+note: >-
+  Open local port 8501 and enter an LLM provider (OpenAI, DeepSeek, Gemini, Ollama and others) and a Pexels
+  or Pixabay API key in Basic Settings. Settings are saved to config.toml in the data volume and generated
+  videos to its storage folder. Local Ollama on the Docker host is reachable at http://host.docker.internal:11434.
+  Rendering runs on CPU and can take several minutes per video. Check the licenses of stock clips and music
+  before publishing. Documentation: https://github.com/harry0703/MoneyPrinterTurbo#readme
+logo: https://raw.githubusercontent.com/harry0703/MoneyPrinterTurbo/main/desktop/src-tauri/icons/icon.png
+website: https://github.com/harry0703/MoneyPrinterTurbo
+env:
+  - name: MPT_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '8501'

@@ -1,0 +1,46 @@
+services:
+  mcpo:
+    image: ghcr.io/open-webui/mcpo:v0.0.22@sha256:5852ff21811c633bacc5ec56f38a5ccd02ffd9b885cc714d6924fa8f9c48346e
+    restart: unless-stopped
+    depends_on:
+      config-init:
+        condition: service_completed_successfully
+    command:
+      - --port
+      - '8000'
+      - --config
+      - /home/mcpo/.mcpo/config.json
+      - --hot-reload
+      - --strict-auth
+    environment:
+      MCPO_API_KEY: ${MCPO_API_KEY:?Set MCPO_API_KEY}
+    ports:
+      - 127.0.0.1:${MCPO_PORT:-8000}:8000
+    volumes:
+      - config:/home/mcpo/.mcpo
+  config-init:
+    image: ghcr.io/open-webui/mcpo:v0.0.22@sha256:5852ff21811c633bacc5ec56f38a5ccd02ffd9b885cc714d6924fa8f9c48346e
+    restart: 'no'
+    entrypoint:
+      - sh
+      - -c
+    command:
+      - '[ -s /home/mcpo/.mcpo/config.json ] || cp /defaults/config.json /home/mcpo/.mcpo/config.json'
+    configs:
+      - source: default-config
+        target: /defaults/config.json
+    volumes:
+      - config:/home/mcpo/.mcpo
+configs:
+  default-config:
+    content: |
+      {
+        "mcpServers": {
+          "time": {
+            "command": "uvx",
+            "args": ["mcp-server-time==2026.12.5", "--local-timezone=Etc/UTC"]
+          }
+        }
+      }
+volumes:
+  config: {}

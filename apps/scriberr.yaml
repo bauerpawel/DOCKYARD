@@ -1,0 +1,33 @@
+name: Scriberr
+slug: scriberr
+category: Productivity
+type: compose
+image: ghcr.io/rishikanthc/scriberr:v1.2.0@sha256:9e36448fb5a6003b28cd3d9ac783e8cbef5ed916936c20ec353a55fa380484f4
+compose: stacks/scriberr/docker-compose.yml
+description: >-
+  Self-hosted audio transcription with WhisperX: speaker diarization, word-level timestamps, notes, summaries
+  and chat about recordings through Ollama or OpenAI-compatible models. The first account is created in the
+  web UI, which listens on host loopback.
+note: >-
+  Open local port 8080 right after the first start and register the first account; registration closes after
+  it. The first start installs the WhisperX Python environment into the whisperx-env volume, which takes several
+  minutes. Secure cookies are on, so use localhost through an SSH tunnel or HTTPS; set SCRIBERR_SECURE_COOKIES
+  to false only for plain HTTP on a trusted network. Configure LLM providers for summaries and chat in Settings
+  and a Hugging Face token for diarization models. Uploads, transcripts, the database and the generated JWT
+  secret stay in the data volume. Documentation: https://github.com/rishikanthc/Scriberr#readme
+logo: https://raw.githubusercontent.com/rishikanthc/Scriberr/main/assets/scriberr-logo.svg
+website: https://scriberr.app/
+env:
+  - name: SCRIBERR_SECURE_COOKIES
+    label: Secure cookies
+    description: Send cookies only over HTTPS or localhost.
+    select:
+      - text: 'Yes'
+        value: 'true'
+        default: true
+      - text: 'No'
+        value: 'false'
+  - name: SCRIBERR_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '8080'

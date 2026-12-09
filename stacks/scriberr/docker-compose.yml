@@ -1,0 +1,17 @@
+services:
+  scriberr:
+    image: ghcr.io/rishikanthc/scriberr:v1.2.0@sha256:9e36448fb5a6003b28cd3d9ac783e8cbef5ed916936c20ec353a55fa380484f4
+    restart: unless-stopped
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      APP_ENV: production
+      SECURE_COOKIES: ${SCRIBERR_SECURE_COOKIES:-true}
+    ports:
+      - 127.0.0.1:${SCRIBERR_PORT:-8080}:8080
+    volumes:
+      - data:/app/data
+      - whisperx-env:/app/whisperx-env
+volumes:
+  data: {}
+  whisperx-env: {}

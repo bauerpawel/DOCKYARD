@@ -1,0 +1,53 @@
+name: Whisper ASR Webservice
+slug: whisper-asr-webservice
+category: Development
+type: compose
+image: onerahmet/openai-whisper-asr-webservice:v1.11.0@sha256:ee1be3f75828d009517d1f27be2a6a52d0ca5e8e9f6a0d75ed65fd492fa25810
+compose: stacks/whisper-asr-webservice/docker-compose.yml
+description: >-
+  Speech-to-text API built on OpenAI Whisper, faster-whisper and WhisperX: transcription, translation to English,
+  language detection, subtitles and timestamps, with Swagger docs. Uses a generic audio icon because no dedicated
+  project icon was found. Requests need an API key, and the API listens on host loopback.
+note: >-
+  Generate WHISPER_ASR_API_KEY with openssl rand -hex 32 and send it in the X-API-Key header. The first request
+  downloads the selected model into the cache volume. Open local port 9000 at /docs to try the endpoints.
+  Larger models are more accurate but need more RAM and time on CPU; this image does not use a GPU. Bazarr
+  can use the service as a Whisper provider at http://HOST:9000. Documentation: https://ahmetoner.github.io/whisper-asr-webservice/
+logo: https://cdn.jsdelivr.net/npm/lucide-static@0.548.0/icons/audio-lines.svg
+website: https://ahmetoner.github.io/whisper-asr-webservice/
+env:
+  - name: WHISPER_ASR_ENGINE
+    label: Engine
+    description: Transcription engine.
+    select:
+      - text: faster-whisper
+        value: faster_whisper
+        default: true
+      - text: OpenAI Whisper
+        value: openai_whisper
+      - text: WhisperX
+        value: whisperx
+  - name: WHISPER_ASR_MODEL
+    label: Model
+    description: Whisper model to load.
+    select:
+      - text: tiny
+        value: tiny
+      - text: base
+        value: base
+        default: true
+      - text: small
+        value: small
+      - text: medium
+        value: medium
+      - text: large-v3
+        value: large-v3
+      - text: turbo
+        value: turbo
+  - name: WHISPER_ASR_API_KEY
+    label: API key
+    description: Required. Sent in the X-API-Key header. Generate with openssl rand -hex 32.
+  - name: WHISPER_ASR_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the API.
+    default: '9000'

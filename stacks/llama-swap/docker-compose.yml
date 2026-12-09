@@ -1,0 +1,58 @@
+services:
+  llama-swap:
+    image: ghcr.io/mostlygeek/llama-swap:v280-cpu-b13043@sha256:e897da2438d446080a1c919508acf836d730f91e01716a63336f31f94aa869d4
+    restart: unless-stopped
+    depends_on:
+      config-init:
+        condition: service_completed_successfully
+    entrypoint:
+      - /app/llama-swap
+      - -config
+      - /config/config.yaml
+      - -watch-config
+      - -listen
+      - :8080
+    environment:
+      LLAMA_SWAP_API_KEY: ${LLAMA_SWAP_API_KEY:?Set LLAMA_SWAP_API_KEY}
+      LLAMA_CACHE: /models
+    ports:
+      - 127.0.0.1:${LLAMA_SWAP_PORT:-9292}:8080
+    volumes:
+      - config:/config
+      - models:/models
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - http://127.0.0.1:8080/health
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  config-init:
+    image: ghcr.io/mostlygeek/llama-swap:v280-cpu-b13043@sha256:e897da2438d446080a1c919508acf836d730f91e01716a63336f31f94aa869d4
+    restart: 'no'
+    entrypoint:
+      - sh
+      - -c
+    command:
+      - '[ -s /config/config.yaml ] || cp /defaults/config.yaml /config/config.yaml'
+    configs:
+      - source: default-config
+        target: /defaults/config.yaml
+    volumes:
+      - config:/config
+configs:
+  default-config:
+    content: |
+      healthCheckTimeout: 900
+      apiKeys:
+        - "$${env.LLAMA_SWAP_API_KEY}"
+      models:
+        qwen2.5-0.5b:
+          cmd: /app/llama-server --port $${PORT} -hf bartowski/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M
+        smollm2-135m:
+          cmd: /app/llama-server --port $${PORT} -hf bartowski/SmolLM2-135M-Instruct-GGUF:Q4_K_M
+volumes:
+  config: {}
+  models: {}

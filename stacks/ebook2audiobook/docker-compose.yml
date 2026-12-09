@@ -1,0 +1,22 @@
+services:
+  ebook2audiobook:
+    image: athomasson2/ebook2audiobook:v26.12.1-cpu@sha256:9e7818033369115de72ead019181e92e72ca07d59121254a6f2c1e4a4339cf15
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    ports:
+      - 127.0.0.1:${E2A_PORT:-7860}:7860
+    volumes:
+      - ebooks:/app/ebooks
+      - audiobooks:/app/audiobooks
+      - models:/app/models
+      - voices:/app/voices
+      - tmp:/app/tmp
+      - venvs:/app/lib/classes/tts_engines/venvs
+volumes:
+  ebooks: {}
+  audiobooks: {}
+  models: {}
+  voices: {}
+  tmp: {}
+  venvs: {}

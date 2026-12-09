@@ -1,0 +1,14 @@
+services:
+  openhands:
+    image: ghcr.io/openhands/agent-canvas:1.51.0@sha256:e1867ef627d57a54c109d2b24d50578aea06c1c0f32c70672b8d1d4081e19943
+    restart: unless-stopped
+    environment:
+      LOCAL_BACKEND_API_KEY: ${OPENHANDS_API_KEY:?Set OPENHANDS_API_KEY}
+    ports:
+      - 127.0.0.1:${OPENHANDS_PORT:-8000}:8000
+    volumes:
+      - state:/home/openhands/.openhands
+      - projects:/projects
+volumes:
+  state: {}
+  projects: {}

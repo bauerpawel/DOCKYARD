@@ -57,6 +57,9 @@ SLUGS = [
     "ersatztv", "multi-scrobbler", "ejabberd", "otterwiki", "langflow", "sillytavern", "kokoro-fastapi",
     "open-notebook", "growthbook", "nexus-repository", "chroma", "ferretdb", "frps", "nginx-ui", "oxidized",
     "signoz", "enclosed", "erugo", "limesurvey", "palworld", "keystone", "hermes-agent", "opencode",
+    "openhands", "agent-zero", "skyvern", "bolt-diy", "lobehub", "big-agi", "llama-cpp", "llama-swap", "vllm",
+    "whisper-asr-webservice", "scriberr", "ebook2audiobook", "moneyprinterturbo", "subgen", "lingarr", "speaches",
+    "ragflow", "kotaemon", "crawl4ai", "mcpo",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -228,6 +231,11 @@ EXAMPLES = {
     "OXIDIZED_DEVICE": "192.0.2.10",
     "OXIDIZED_USERNAME": "backup",
     "KEYSTONE_CONTROLLER_HOST": "192.0.2.20",
+    "SKYVERN_LLM_MODEL": "OPENAI_GPT5_5",
+    "LOBE_ALLOWED_EMAILS": "admin@example.com",
+    "SUBGEN_MEDIA_DIR": "/srv/media",
+    "LINGARR_MOVIES_DIR": "/srv/movies",
+    "LINGARR_TV_DIR": "/srv/tv",
 }
 
 
@@ -333,7 +341,7 @@ def test_new_apps_keep_descriptions_setup_notes_and_secrets_in_mcp(additions, mc
     assert plan["description"] == app["description"]
     assert plan["note"] == app["note"]
     assert plan["ready"] is True, plan["blockers"]
-    if slug not in {"komodo", "windmill", "anythingllm", "librenms", "dockhand", "phpipam", "music-assistant", "borgmatic", "shoko-server", "lyrion", "scrypted", "zigbee2mqtt", "zwave-js-ui", "diun", "ntopng", "wud", "photoview", "docker-mailserver", "wg-easy", "crowdsec", "coder", "gluetun", "pigallery2", "portainer-agent", "ersatztv", "keystone"}:
+    if slug not in {"komodo", "windmill", "anythingllm", "librenms", "dockhand", "phpipam", "music-assistant", "borgmatic", "shoko-server", "lyrion", "scrypted", "zigbee2mqtt", "zwave-js-ui", "diun", "ntopng", "wud", "photoview", "docker-mailserver", "wg-easy", "crowdsec", "coder", "gluetun", "pigallery2", "portainer-agent", "ersatztv", "keystone", "vllm", "subgen", "lingarr"}:
         assert result["plan"]["ready"] is True, result["plan"]["blockers"]
     if source["type"] == "compose":
         assert bool(plan["published_ports"]) is (slug not in {"borgmatic", "recyclarr", "scrypted", "keystone"}), slug
@@ -673,7 +681,7 @@ def test_mcp_deployments_resolve_with_the_real_compose_parser(tmp_path, addition
         assert "@sha256:" in service["image"]
     for name, config in parsed.get("configs", {}).items():
         assert "file" not in config
-        if slug not in {"formbricks", "zammad", "dify"}:
+        if slug not in {"formbricks", "zammad", "dify", "llama-swap"}:
             assert "${" not in config["content"]
         if slug == "headscale" or (slug == "netbird" and name == "server-config"):
             assert isinstance(yaml.safe_load(config["content"]), dict)
@@ -1206,7 +1214,7 @@ def test_required_compose_values_cannot_be_silently_omitted(tmp_path, additions)
         text = (ROOT / app["compose"]).read_text(encoding="utf-8")
         # Escaped $${...} belongs to embedded scripts executed inside containers.
         required = set(re.findall(r"(?<!\$)\$\{([A-Z_0-9]+):\?", text))
-        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane", "multi-scrobbler", "kokoro-fastapi", "chroma"}, slug
+        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane", "multi-scrobbler", "kokoro-fastapi", "chroma", "bolt-diy", "big-agi", "scriberr", "ebook2audiobook", "moneyprinterturbo"}, slug
         declared = {spec["name"] for spec in app["env"]}
         assert required <= declared, (slug, required - declared)
         for missing in required:
@@ -1806,3 +1814,137 @@ def test_agent_servers_require_passwords_and_listen_on_loopback(tmp_path, additi
         assert (port["host_ip"], port["target"]) == ("127.0.0.1", target)
     for slug in ["hermes-agent", "opencode"]:
         assert all("default" not in spec for spec in additions[slug]["env"] if "PASSWORD" in spec["name"])
+
+
+AI_SLUGS = ["openhands", "agent-zero", "skyvern", "bolt-diy", "lobehub", "big-agi", "llama-cpp", "llama-swap", "vllm",
+            "whisper-asr-webservice", "scriberr", "ebook2audiobook", "moneyprinterturbo", "subgen", "lingarr", "speaches",
+            "ragflow", "kotaemon", "crawl4ai", "mcpo"]
+
+
+@pytest.mark.parametrize("slug,warning", [("vllm", "deploy reserves host devices"), ("subgen", "SUBGEN_MEDIA_DIR"),
+                                          ("lingarr", "LINGARR_MOVIES_DIR"), ("lingarr", "LINGARR_TV_DIR")])
+def test_ai_batch_gpu_and_media_directories_require_approval(mcp_results, slug, warning):
+    result = mcp_results[slug]
+    assert result["plan"]["ready"] is False
+    assert result["approved"]["ready"] is True
+    assert any(warning in item for item in result["plan"]["warnings"])
+    assert "MCP approval" in result["app"]["description"]
+
+
+def test_ai_batch_reuses_catalog_services_and_keeps_ports_local(additions):
+    def image(path, *keys):
+        data = yaml.safe_load((ROOT / path).read_text(encoding="utf-8"))
+        for key in keys:
+            data = data[key]
+        return data
+    postgres = image("apps/postgresql.yaml", "image")
+    valkey = image("apps/valkey.yaml", "image")
+    stacks = {slug: yaml.safe_load((ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))["services"]
+              for slug in AI_SLUGS}
+    expected = {("skyvern", "db"): postgres, ("lobehub", "valkey"): valkey, ("ragflow", "valkey"): valkey,
+                ("lobehub", "storage"): image("apps/rustfs.yaml", "image"),
+                ("ragflow", "nats"): image("apps/nats.yaml", "image"),
+                ("ragflow", "minio"): image("stacks/ente-photos/docker-compose.yml", "services", "storage", "image")}
+    for (slug, service), value in expected.items():
+        assert stacks[slug][service]["image"] == value, (slug, service)
+    for slug, services in stacks.items():
+        for name, service in services.items():
+            assert "@sha256:" in service["image"], (slug, name)
+            assert "build" not in service and "privileged" not in service, (slug, name)
+            assert "/var/run/docker.sock" not in str(service.get("volumes", [])), (slug, name)
+            for port in service.get("ports", []):
+                assert port.startswith("127.0.0.1:") or (slug, port) == ("subgen", "${SUBGEN_PORT:-9000}:9000"), (slug, port)
+    for slug, service in [("skyvern", "db"), ("lobehub", "db"), ("lobehub", "valkey"), ("ragflow", "mysql"),
+                          ("ragflow", "es01"), ("ragflow", "minio"), ("ragflow", "valkey"), ("ragflow", "nats")]:
+        assert not stacks[slug][service].get("ports"), (slug, service)
+    crawler = stacks["crawl4ai"]["crawl4ai"]
+    assert crawler["read_only"] is True and crawler["cap_drop"] == ["ALL"] and crawler["user"] == "appuser"
+    assert crawler["security_opt"] == ["no-new-privileges:true"]
+    assert stacks["vllm"]["vllm"]["deploy"]["resources"]["reservations"]["devices"][0]["capabilities"] == ["gpu"]
+    assert "ipc" not in stacks["vllm"]["vllm"] and stacks["vllm"]["vllm"]["shm_size"] == "8gb"
+    assert "AGENT_CANVAS_ALLOW_LAN_SESSION_KEY" not in stacks["openhands"]["openhands"]["environment"]
+    assert "config:/app/.skyvern:ro" in stacks["skyvern"]["skyvern-ui"]["volumes"]
+    assert stacks["skyvern"]["skyvern-ui"]["environment"]["VITE_API_BASE_URL"] == "http://localhost:8000/api/v1"
+    for slug in ["bolt-diy", "big-agi", "ebook2audiobook", "moneyprinterturbo"]:
+        assert "no login" in additions[slug]["description"], slug
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+@pytest.mark.parametrize("slug,service,name,template", [
+    ("openhands", "openhands", "LOCAL_BACKEND_API_KEY", "OPENHANDS_API_KEY"),
+    ("agent-zero", "agent-zero", "AUTH_PASSWORD", "AGENT_ZERO_PASSWORD"),
+    ("llama-cpp", "llama-cpp", "LLAMA_API_KEY", "LLAMA_CPP_API_KEY"),
+    ("llama-swap", "llama-swap", "LLAMA_SWAP_API_KEY", "LLAMA_SWAP_API_KEY"),
+    ("vllm", "vllm", "VLLM_API_KEY", "VLLM_API_KEY"),
+    ("whisper-asr-webservice", "whisper-asr", "API_KEY", "WHISPER_ASR_API_KEY"),
+    ("speaches", "speaches", "API_KEY", "SPEACHES_API_KEY"),
+    ("kotaemon", "kotaemon", "KH_FEATURE_USER_MANAGEMENT_PASSWORD", "KOTAEMON_ADMIN_PASSWORD"),
+    ("crawl4ai", "crawl4ai", "CRAWL4AI_API_TOKEN", "CRAWL4AI_API_TOKEN"),
+    ("mcpo", "mcpo", "MCPO_API_KEY", "MCPO_API_KEY"),
+])
+def test_ai_servers_require_keys_from_the_template(tmp_path, additions, slug, service, name, template):
+    app = resolved_stack(tmp_path, additions, slug)["services"][service]
+    assert app["environment"][name] == env_for(additions[slug])[template]
+    spec = next(spec for spec in additions[slug]["env"] if spec["name"] == template)
+    assert "default" not in spec
+    assert all(port["host_ip"] == "127.0.0.1" for port in app["ports"])
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_ai_batch_seeds_editable_configs_once_and_keeps_keys_out_of_them(tmp_path, additions):
+    swap = resolved_stack(tmp_path, additions, "llama-swap")
+    services = swap["services"]
+    assert services["llama-swap"]["entrypoint"][:3] == ["/app/llama-swap", "-config", "/config/config.yaml"]
+    assert "-watch-config" in services["llama-swap"]["entrypoint"]
+    assert services["llama-swap"]["healthcheck"]["test"][-1] == "http://127.0.0.1:8080/health"
+    config = yaml.safe_load(swap["configs"]["default-config"]["content"].replace("$$", "$"))
+    assert config["apiKeys"] == ["${env.LLAMA_SWAP_API_KEY}"]
+    assert all("--port ${PORT}" in model["cmd"] for model in config["models"].values())
+    mcpo = resolved_stack(tmp_path, additions, "mcpo")
+    servers = json.loads(mcpo["configs"]["default-config"]["content"])["mcpServers"]
+    assert all(any(re.fullmatch(r"[\w.-]+==[\w.]+", arg) for arg in server["args"]) for server in servers.values())
+    assert "--strict-auth" in mcpo["services"]["mcpo"]["command"]
+    for stack, main, target in [(swap, "llama-swap", "/config/config.yaml"), (mcpo, "mcpo", "/home/mcpo/.mcpo/config.json")]:
+        init = stack["services"]["config-init"]
+        assert init["restart"] == "no"
+        assert init["command"][0].startswith(f"[ -s {target} ] || cp ")
+        assert stack["services"][main]["depends_on"]["config-init"]["condition"] == "service_completed_successfully"
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_ai_batch_applications_use_the_credentials_of_their_bundled_services(tmp_path, additions):
+    ragflow = resolved_stack(tmp_path, additions, "ragflow")["services"]
+    app = ragflow["ragflow"]["environment"]
+    assert app["MYSQL_PASSWORD"] == ragflow["mysql"]["environment"]["MYSQL_ROOT_PASSWORD"]
+    assert app["ELASTIC_PASSWORD"] == ragflow["es01"]["environment"]["ELASTIC_PASSWORD"]
+    assert (app["MINIO_USER"], app["MINIO_PASSWORD"]) == (ragflow["minio"]["environment"]["MINIO_ROOT_USER"],
+                                                          ragflow["minio"]["environment"]["MINIO_ROOT_PASSWORD"])
+    assert app["REDIS_PASSWORD"] == ragflow["valkey"]["environment"]["REDISCLI_AUTH"]
+    assert (app["KVROCKS_HOST"], app["NATS_HOST"], app["HF_ENDPOINT"]) == ("valkey", "nats", "https://huggingface.co")
+    assert ragflow["ragflow"]["depends_on"]["nats"]["condition"] == "service_healthy"
+    assert "-js" in ragflow["nats"]["command"]
+    lobe = resolved_stack(tmp_path, additions, "lobehub")["services"]
+    web = lobe["lobehub"]["environment"]
+    assert f":{lobe['db']['environment']['POSTGRES_PASSWORD']}@db:5432/" in web["DATABASE_URL"]
+    assert f":{lobe['valkey']['environment']['REDISCLI_AUTH']}@valkey:6379" in web["REDIS_URL"]
+    for service in ["storage", "storage-init"]:
+        storage = lobe[service]["environment"]
+        assert (web["S3_ACCESS_KEY_ID"], web["S3_SECRET_ACCESS_KEY"]) == (storage["RUSTFS_ACCESS_KEY"], storage["RUSTFS_SECRET_KEY"])
+    assert web["S3_SECRET_ACCESS_KEY"] not in str(lobe["storage"]["command"]) + lobe["storage-init"]["command"][0]
+    assert lobe["lobehub"]["depends_on"]["storage-init"]["condition"] == "service_completed_successfully"
+    assert web["AUTH_ALLOWED_EMAILS"] == EXAMPLES["LOBE_ALLOWED_EMAILS"]
+    skyvern = resolved_stack(tmp_path, additions, "skyvern")["services"]
+    assert f":{skyvern['db']['environment']['POSTGRES_PASSWORD']}@db:5432/" in skyvern["skyvern"]["environment"]["DATABASE_STRING"]
+    assert skyvern["skyvern"]["environment"]["LLM_KEY"] == EXAMPLES["SKYVERN_LLM_MODEL"]
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+@pytest.mark.parametrize("slug,service,variable,target", [("subgen", "subgen", "SUBGEN_MEDIA_DIR", "/media"),
+                                                          ("lingarr", "lingarr", "LINGARR_MOVIES_DIR", "/movies"),
+                                                          ("lingarr", "lingarr", "LINGARR_TV_DIR", "/tv")])
+def test_subtitle_tools_write_next_to_existing_media(tmp_path, additions, slug, service, variable, target):
+    app = resolved_stack(tmp_path, additions, slug)["services"][service]
+    mount = next(volume for volume in app["volumes"] if volume["target"] == target)
+    assert mount["type"] == "bind" and not mount.get("read_only")
+    assert mount["source"].replace("\\", "/").endswith(EXAMPLES[variable])
+    assert_bind_refuses_to_create_host_path(mount, (ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))

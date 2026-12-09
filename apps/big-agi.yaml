@@ -1,0 +1,22 @@
+name: big-AGI
+slug: big-agi
+category: Productivity
+type: compose
+image: ghcr.io/enricoros/big-agi:v2.1.3@sha256:9932746ce1c5545a4ec494b7c9c28ca8f1d6067c4d1b3715547ab98fb9e54285
+compose: stacks/big-agi/docker-compose.yml
+description: >-
+  AI workspace for power users: chat with many models side by side, merge their answers with Beam, run personas,
+  voice and drawing, with keys for OpenAI, Anthropic, Gemini, OpenRouter, Ollama and other providers. Has
+  no login, and the UI listens on host loopback.
+note: >-
+  Open local port 3000 and add model services under Models; API keys, chats and settings are stored in the
+  browser, not on the server. Local Ollama on the Docker host is reachable at http://host.docker.internal:11434.
+  The image has no login and no data volume, so anyone who reaches the port can use it; keep it private or
+  put authentication in front of it. Documentation: https://github.com/enricoros/big-AGI/blob/main/docs/deploy-docker.md
+logo: https://raw.githubusercontent.com/enricoros/big-AGI/main/public/icons/icon-192x192.png
+website: https://big-agi.com/
+env:
+  - name: BIG_AGI_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '3000'

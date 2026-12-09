@@ -1,0 +1,34 @@
+name: kotaemon
+slug: kotaemon
+category: Books & Documents
+type: compose
+image: ghcr.io/cinnamon/kotaemon:0.11.0-lite@sha256:e2af2e512cfc6e2c5fd4b666297b6375808533e5ff63459cf4dab16e056ffa31
+compose: stacks/kotaemon/docker-compose.yml
+description: >-
+  Document chat (RAG) web UI with hybrid full-text and vector retrieval, re-ranking, citations shown in the
+  PDF viewer, GraphRAG options and multi-user collections, for OpenAI, Azure, Ollama and other model providers.
+  Login is required, and the UI listens on host loopback.
+note: >-
+  Set KOTAEMON_ADMIN_PASSWORD, open local port 7860 and sign in as KOTAEMON_ADMIN. Choose the model provider
+  in the first-setup screen, or later under Resources, and add API keys there; Ollama on the Docker host is
+  reached through KOTAEMON_OLLAMA_URL. Create further users under Resources, Users. This lite image parses
+  PDF, HTML, MHTML and XLSX files. Uploaded files, indexes, models and the database stay in the app-data volume.
+  Documentation: https://cinnamon.github.io/kotaemon/
+logo: https://raw.githubusercontent.com/Cinnamon/kotaemon/main/libs/ktem/ktem/assets/img/favicon.svg
+website: https://cinnamon.github.io/kotaemon/
+env:
+  - name: KOTAEMON_ADMIN
+    label: Admin user
+    description: Administrator created on the first start.
+    default: admin
+  - name: KOTAEMON_ADMIN_PASSWORD
+    label: Admin password
+    description: Required. Generate with openssl rand -hex 32 and keep it with backups.
+  - name: KOTAEMON_OLLAMA_URL
+    label: Ollama URL
+    description: OpenAI-compatible Ollama endpoint.
+    default: http://host.docker.internal:11434/v1/
+  - name: KOTAEMON_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '7860'

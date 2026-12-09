@@ -1,0 +1,23 @@
+name: ebook2audiobook
+slug: ebook2audiobook
+category: Books & Documents
+type: compose
+image: athomasson2/ebook2audiobook:v26.12.1-cpu@sha256:9e7818033369115de72ead019181e92e72ca07d59121254a6f2c1e4a4339cf15
+compose: stacks/ebook2audiobook/docker-compose.yml
+description: >-
+  Converts e-books (EPUB, PDF, MOBI and more) into audiobooks with chapters and metadata, using more than
+  50 TTS engines such as XTTSv2, Piper, Bark and Fairseq in over 1,600 languages, with optional voice cloning
+  from a sample. Runs the Gradio web UI on CPU; it has no login and listens on host loopback.
+note: >-
+  Open local port 7860, upload an e-book, choose the language, TTS engine and an optional voice sample, then
+  convert. The first conversion with an engine downloads its model and Python environment into the models
+  and venvs volumes, which can take a long time. Finished audiobooks are in the audiobooks volume and can
+  be downloaded from the UI. CPU conversion of a full book takes hours; GPU images exist upstream. Clone only
+  voices you have permission to use. Documentation: https://github.com/DrewThomasson/ebook2audiobook#readme
+logo: https://raw.githubusercontent.com/DrewThomasson/ebook2audiobook/main/tools/icons/appLogo.png
+website: https://github.com/DrewThomasson/ebook2audiobook
+env:
+  - name: E2A_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '7860'

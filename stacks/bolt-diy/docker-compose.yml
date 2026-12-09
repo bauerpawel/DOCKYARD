@@ -1,0 +1,8 @@
+services:
+  bolt-diy:
+    image: ghcr.io/stackblitz-labs/bolt.diy:v1.0.3@sha256:89f1061e2ffad4f51125c6f931f18a4b2aaec2a1010799ea6b9608f399d7c99e
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:${BOLT_PORT:-5173}:5173
+    extra_hosts:
+      - host.docker.internal:host-gateway
