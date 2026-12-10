@@ -1,0 +1,30 @@
+name: txtai
+slug: txtai
+category: Development
+type: compose
+image: neuml/txtai-cpu:9.15.0@sha256:abd468928f5804d4c73bbc7fb82458b51b5597174521d27d0646c3fc4bd298c6
+compose: stacks/txtai/docker-compose.yml
+description: >-
+  Embeddings database and AI framework served as a REST API: index text with a sentence-transformers model, then
+  run semantic and hybrid search, SQL queries over results and retrieval for RAG. This is the CPU image with a writable
+  index saved in a volume. Requests need a bearer token, and the API listens on host loopback.
+note: >-
+  Generate TXTAI_API_TOKEN with openssl rand -hex 32 and send it as Authorization: Bearer TOKEN; the container hashes
+  it for txtai at start. The first start downloads TXTAI_EMBEDDINGS_MODEL into the cache volume. Add documents with
+  POST /add, build the index with GET /index (or /upsert), and query with GET /search?query=...; /docs lists every
+  endpoint. The index is saved under /data/index in the data volume; changing the model needs a new index. Documentation:
+  https://neuml.github.io/txtai/api/
+logo: https://raw.githubusercontent.com/neuml/txtai/master/logo.png
+website: https://neuml.github.io/txtai/
+env:
+  - name: TXTAI_API_TOKEN
+    label: API token
+    description: Required. Bearer token for the API. Generate with openssl rand -hex 32.
+  - name: TXTAI_EMBEDDINGS_MODEL
+    label: Embeddings model
+    description: Hugging Face sentence-transformers model for the index.
+    default: sentence-transformers/all-MiniLM-L6-v2
+  - name: TXTAI_PORT
+    label: Local API port
+    description: Free host TCP port bound to 127.0.0.1 for the API.
+    default: '8000'

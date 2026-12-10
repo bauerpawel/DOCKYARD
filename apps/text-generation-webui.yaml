@@ -1,0 +1,39 @@
+name: Text Generation Web UI
+slug: text-generation-webui
+category: Productivity
+type: compose
+image: atinoda/text-generation-webui:default-cpu-v4.8@sha256:2b0ed7669a95f0daef6f42eb3cca9e0a9377cf81274522bb4254d90909a867dd
+compose: stacks/text-generation-webui/docker-compose.yml
+description: >-
+  oobabooga's web UI for running local LLMs with chat, notebook and instruct modes, character cards, LoRA training
+  and an OpenAI-compatible API, loading GGUF and Transformers models from Hugging Face. Uses the community Docker
+  build by Atinoda for CPU inference; the image is built for AMD64 only. The web UI requires a login, the API a
+  key, and both listen on host loopback.
+note: >-
+  Generate TEXTGEN_PASSWORD and TEXTGEN_API_KEY with openssl rand -hex 32; the launcher passes them through a shell,
+  so keep both to letters and digits. Open local port 7860 and sign in as TEXTGEN_USER. Download models on the Model
+  tab (for example a GGUF repository and file name), then load one. OpenAI clients use http://HOST:5000/v1 with
+  TEXTGEN_API_KEY as the key. CPU inference is slow, so start with a small quantized model. Models, characters,
+  presets, chat logs and training data stay in the user-data volume; downloaded libraries in the cache volume. Documentation:
+  https://github.com/Atinoda/text-generation-webui-docker#readme
+logo: https://raw.githubusercontent.com/oobabooga/textgen/main/css/icon.png
+website: https://github.com/oobabooga/textgen
+env:
+  - name: TEXTGEN_USER
+    label: Username
+    description: Web UI login name; letters and digits only.
+    default: admin
+  - name: TEXTGEN_PASSWORD
+    label: Password
+    description: Required. Web UI password; letters and digits only. Generate with openssl rand -hex 32.
+  - name: TEXTGEN_API_KEY
+    label: API key
+    description: Required. Bearer token for the API; letters and digits only. Generate with openssl rand -hex 32.
+  - name: TEXTGEN_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '7860'
+  - name: TEXTGEN_API_PORT
+    label: Local API port
+    description: Free host TCP port bound to 127.0.0.1 for the API.
+    default: '5000'

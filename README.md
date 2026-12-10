@@ -88,6 +88,12 @@ agents, chat workspaces, local LLM servers, speech-to-text and text-to-speech, a
 video and subtitle generation, document RAG, web crawling and an MCP-to-OpenAPI proxy,
 with API keys, seeded configurations, a GPU reservation and host-access approvals.
 
+The [LightRAG–Sim setup guide](stacks/catalog-llm13.md) covers local LLM servers, a GPU
+cluster manager, fine-tuning, graph and vector retrieval, research and transcription
+workspaces, a presentation generator, a coding-agent UI and an AI workflow builder, with
+template-supplied logins and keys, GPU reservations, a LAN-published control server and
+AMD64-only images.
+
 The feed is served through [jsDelivr](https://www.jsdelivr.com/)'s CDN rather than raw.githubusercontent.com directly, for faster, more reliable loading worldwide. The scheduled workflows (below) purge jsDelivr's cache after every rebuild, so Portainer always sees the latest `templates.json` within seconds of a change landing on `main`.
 
 ## The website

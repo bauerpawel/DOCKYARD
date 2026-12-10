@@ -1,0 +1,151 @@
+services:
+  simstudio:
+    image: ghcr.io/simstudioai/simstudio:v0.9.79@sha256:519394a4b8f8b7c181e057db0e6e10bcb2c331b5bd3d1c3a355f0df379403381
+    restart: unless-stopped
+    depends_on:
+      uploads-init:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+      realtime:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: '1'
+      DATABASE_URL: postgresql://postgres:${SIM_DB_PASSWORD:?Set SIM_DB_PASSWORD}@db:5432/simstudio
+      NEXT_PUBLIC_APP_URL: ${SIM_URL:-http://localhost:3000}
+      BETTER_AUTH_SECRET: ${SIM_AUTH_SECRET:?Set SIM_AUTH_SECRET}
+      ENCRYPTION_KEY: ${SIM_ENCRYPTION_KEY:?Set SIM_ENCRYPTION_KEY}
+      INTERNAL_API_SECRET: ${SIM_INTERNAL_API_SECRET:?Set SIM_INTERNAL_API_SECRET}
+      API_ENCRYPTION_KEY: ${SIM_API_ENCRYPTION_KEY:?Set SIM_API_ENCRYPTION_KEY}
+      CRON_SECRET: ${SIM_CRON_SECRET:?Set SIM_CRON_SECRET}
+      REDIS_URL: redis://:${SIM_REDIS_PASSWORD:?Set SIM_REDIS_PASSWORD}@redis:6379
+      SOCKET_SERVER_URL: http://realtime:3002
+      REGISTRATION_MODE: ${SIM_REGISTRATION:-open}
+      OLLAMA_URL: ${SIM_OLLAMA_URL:-http://host.docker.internal:11434}
+      NEXT_PUBLIC_CHAT_DISABLED: 'true'
+    ports:
+      - 127.0.0.1:3000:3000
+    volumes:
+      - uploads:/app/apps/sim/uploads
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - http://127.0.0.1:3000/api/health
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+  realtime:
+    image: ghcr.io/simstudioai/realtime:v0.9.79@sha256:f274d86d3d8d17dab4e4cac104df66e52068c6882974dc646f5f78b312db02a5
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://postgres:${SIM_DB_PASSWORD:?Set SIM_DB_PASSWORD}@db:5432/simstudio
+      NEXT_PUBLIC_APP_URL: ${SIM_URL:-http://localhost:3000}
+      BETTER_AUTH_URL: ${SIM_URL:-http://localhost:3000}
+      BETTER_AUTH_SECRET: ${SIM_AUTH_SECRET:?Set SIM_AUTH_SECRET}
+      INTERNAL_API_SECRET: ${SIM_INTERNAL_API_SECRET:?Set SIM_INTERNAL_API_SECRET}
+      REDIS_URL: redis://:${SIM_REDIS_PASSWORD:?Set SIM_REDIS_PASSWORD}@redis:6379
+    ports:
+      - 127.0.0.1:3002:3002
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - http://127.0.0.1:3002/health
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+  uploads-init:
+    image: ghcr.io/simstudioai/simstudio:v0.9.79@sha256:519394a4b8f8b7c181e057db0e6e10bcb2c331b5bd3d1c3a355f0df379403381
+    restart: 'no'
+    user: 0:0
+    entrypoint:
+      - chown
+      - nextjs:nodejs
+      - /app/apps/sim/uploads
+    volumes:
+      - uploads:/app/apps/sim/uploads
+  migrations:
+    image: ghcr.io/simstudioai/migrations:v0.9.79@sha256:9f98585bb844a4d34639777ebb4953bab22d8245513a909eaf62623cf5228c89
+    restart: 'no'
+    working_dir: /app/packages/db
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:${SIM_DB_PASSWORD:?Set SIM_DB_PASSWORD}@db:5432/simstudio
+      ENCRYPTION_KEY: ${SIM_ENCRYPTION_KEY:?Set SIM_ENCRYPTION_KEY}
+    command:
+      - bun
+      - run
+      - db:migrate
+  cron:
+    image: ghcr.io/simstudioai/cron:v0.9.79@sha256:52d4d1a3b7d72761d1f64f9cc92ae9a1b0b01974736119478bcd9f24dd5c1962
+    restart: on-failure
+    depends_on:
+      simstudio:
+        condition: service_healthy
+    environment:
+      SIM_URL: http://simstudio:3000
+      CRON_SECRET: ${SIM_CRON_SECRET:?Set SIM_CRON_SECRET}
+      TZ: UTC
+  db:
+    image: pgvector/pgvector:pg18-bookworm@sha256:2358fcba361ed2233a5ed81b5fe4ca779ccb304120ce531a3bf51c0ed7e2bc11
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: simstudio
+      POSTGRES_PASSWORD: ${SIM_DB_PASSWORD:?Set SIM_DB_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U postgres -d simstudio
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  redis:
+    image: valkey/valkey:9.1.3@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
+    restart: unless-stopped
+    command:
+      - valkey-server
+      - --requirepass
+      - ${SIM_REDIS_PASSWORD:?Set SIM_REDIS_PASSWORD}
+      - --appendonly
+      - 'yes'
+    environment:
+      REDISCLI_AUTH: ${SIM_REDIS_PASSWORD:?Set SIM_REDIS_PASSWORD}
+    volumes:
+      - valkey:/data
+    healthcheck:
+      test:
+        - CMD
+        - valkey-cli
+        - ping
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  database: {}
+  valkey: {}
+  uploads: {}

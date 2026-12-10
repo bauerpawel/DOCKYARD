@@ -1,0 +1,21 @@
+services:
+  presenton:
+    image: ghcr.io/presenton/presenton:v0.9.12-beta@sha256:dd444e4384df0caeb7cb96a26bfa7543a12d2be19c83d661446b2087d09aed54
+    restart: unless-stopped
+    environment:
+      AUTH_USERNAME: ${PRESENTON_ADMIN_USER:-admin}
+      AUTH_PASSWORD: ${PRESENTON_ADMIN_PASSWORD:?Set PRESENTON_ADMIN_PASSWORD}
+      PRESENTON_PUBLIC_URL: ${PRESENTON_URL:-http://localhost:5001}
+      PRESENTON_HOST_HTTP_PORT: ${PRESENTON_PORT:-5001}
+      PRESENTON_COMMUNITY_ENABLED: ${PRESENTON_COMMUNITY:-true}
+      MIGRATE_DATABASE_ON_STARTUP: 'true'
+    ports:
+      - 127.0.0.1:${PRESENTON_PORT:-5001}:80
+    volumes:
+      - data:/app_data
+      - cache:/root/.cache
+    extra_hosts:
+      - host.docker.internal:host-gateway
+volumes:
+  data: {}
+  cache: {}

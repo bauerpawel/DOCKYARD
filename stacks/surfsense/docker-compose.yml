@@ -1,0 +1,14 @@
+services:
+  surfsense:
+    image: ghcr.io/modsetter/surfsense:2.4.0@sha256:8e8686e27f40d6b606044451938cb7f961a9c7f628ce45e30ec71c58d8c093ef
+    restart: unless-stopped
+    environment:
+      SURFSENSE_LOCAL_PUBLIC_PORT: ${SURFSENSE_PORT:-4929}
+      SURFSENSE_PASSWORD: ${SURFSENSE_PASSWORD:?Set SURFSENSE_PASSWORD}
+    ports:
+      - 127.0.0.1:${SURFSENSE_PORT:-4929}:80
+    volumes:
+      - data:/data
+    stop_grace_period: 30s
+volumes:
+  data: {}

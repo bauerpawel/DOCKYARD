@@ -1,0 +1,61 @@
+name: Sim
+slug: sim
+category: Automation
+type: compose
+image: ghcr.io/simstudioai/simstudio:v0.9.79@sha256:519394a4b8f8b7c181e057db0e6e10bcb2c331b5bd3d1c3a355f0df379403381
+compose: stacks/sim/docker-compose.yml
+description: >-
+  Visual builder for AI agent workflows: connect LLM blocks, tools, knowledge bases with vector search, APIs and
+  100+ integrations on a canvas, then run them on schedules, webhooks or as chat and API endpoints. Bundles PostgreSQL
+  with pgvector, Valkey, the realtime collaboration server and the background job scheduler. Accounts are created
+  in the web UI; the app and realtime ports listen on host loopback.
+note: >-
+  Generate SIM_AUTH_SECRET, SIM_ENCRYPTION_KEY, SIM_INTERNAL_API_SECRET, SIM_API_ENCRYPTION_KEY, SIM_CRON_SECRET,
+  SIM_DB_PASSWORD and SIM_REDIS_PASSWORD with openssl rand -hex 32 and keep them with backups: the encryption keys
+  protect stored credentials and cannot be changed later. The browser uses local port 3000 for the app and 3002
+  for realtime collaboration, so tunnel both and keep SIM_URL equal to the address in the browser. Open the app
+  and sign up; without an email provider Sim skips email verification and cannot send invitations or password resets.
+  Then set SIM_REGISTRATION to closed and redeploy. Add model provider keys in the workspace settings; local Ollama
+  is preset through SIM_OLLAMA_URL. The Sim chat assistant needs a key from sim.ai and is hidden. Workflows, logs
+  and accounts stay in the database volume, uploaded files in the uploads volume. Documentation: https://docs.sim.ai/platform/self-hosting/docker
+logo: https://raw.githubusercontent.com/simstudioai/sim/main/apps/sim/public/favicon/android-chrome-512x512.png
+website: https://www.sim.ai/
+env:
+  - name: SIM_URL
+    label: Public URL
+    description: Address of Sim in the browser; keep port 3000.
+    default: http://localhost:3000
+  - name: SIM_AUTH_SECRET
+    label: Auth secret
+    description: Required. Signs sessions. Generate with openssl rand -hex 32.
+  - name: SIM_ENCRYPTION_KEY
+    label: Encryption key
+    description: Required. 64 hex characters from openssl rand -hex 32; cannot change later.
+  - name: SIM_INTERNAL_API_SECRET
+    label: Internal API secret
+    description: Required. Shared by the app and realtime. Generate with openssl rand -hex 32.
+  - name: SIM_API_ENCRYPTION_KEY
+    label: API key encryption key
+    description: Required. Encrypts API keys. Generate with openssl rand -hex 32.
+  - name: SIM_CRON_SECRET
+    label: Scheduler secret
+    description: Required. Authenticates scheduled jobs. Generate with openssl rand -hex 32.
+  - name: SIM_DB_PASSWORD
+    label: Database password
+    description: Required. PostgreSQL password. Generate with openssl rand -hex 32.
+  - name: SIM_REDIS_PASSWORD
+    label: Valkey password
+    description: Required. Valkey password. Generate with openssl rand -hex 32.
+  - name: SIM_REGISTRATION
+    label: Registration
+    description: Allow new sign-ups; close it after creating your account.
+    select:
+      - text: Open
+        value: open
+        default: true
+      - text: Closed
+        value: closed
+  - name: SIM_OLLAMA_URL
+    label: Ollama URL
+    description: Ollama server reached from the app container.
+    default: http://host.docker.internal:11434

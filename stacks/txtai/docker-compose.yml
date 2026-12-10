@@ -1,0 +1,32 @@
+services:
+  txtai:
+    image: neuml/txtai-cpu:9.15.0@sha256:abd468928f5804d4c73bbc7fb82458b51b5597174521d27d0646c3fc4bd298c6
+    restart: unless-stopped
+    entrypoint:
+      - sh
+      - -c
+    command:
+      - export TOKEN="$$(printf %s "$$TXTAI_API_TOKEN" | sha256sum | cut -d " " -f 1)"; exec uvicorn --host 0.0.0.0
+        --port 8000 txtai.api:app
+    environment:
+      CONFIG: /config/config.yml
+      TXTAI_API_TOKEN: ${TXTAI_API_TOKEN:?Set TXTAI_API_TOKEN}
+    configs:
+      - source: txtai-config
+        target: /config/config.yml
+    ports:
+      - 127.0.0.1:${TXTAI_PORT:-8000}:8000
+    volumes:
+      - data:/data
+      - cache:/root/.cache
+configs:
+  txtai-config:
+    content: |
+      path: /data/index
+      writable: true
+      embeddings:
+        path: ${TXTAI_EMBEDDINGS_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+        content: true
+volumes:
+  data: {}
+  cache: {}

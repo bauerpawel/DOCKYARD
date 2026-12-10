@@ -1,0 +1,37 @@
+name: Local Deep Research
+slug: local-deep-research
+category: Productivity
+type: compose
+image: localdeepresearch/local-deep-research:2.0.6@sha256:f234d87998cb71e5e321f10fc62466689b723b8ac09e3a93ed2e548c6c2d2c4e
+compose: stacks/local-deep-research/docker-compose.yml
+description: >-
+  AI research assistant that breaks a question into searches, reads the results and writes cited reports, with a
+  bundled private SearXNG for web search plus arXiv, Wikipedia and your own document collections. Works with Ollama
+  and cloud LLM providers. Each account keeps its data in its own encrypted database. Accounts are created in the
+  web UI, which listens on host loopback.
+note: >-
+  Open local port 5000 and register your account; the password encrypts your database and cannot be recovered, so
+  keep it safe. Then set LDR_ALLOW_REGISTRATIONS to false and redeploy. Choose the LLM provider and model in Settings.
+  The Ollama URL points at the Docker host: run ollama pull qwen3:8b first and on Linux let Ollama listen on 0.0.0.0.
+  Web search uses the bundled SearXNG, which has no published port. Reports, collections and the encrypted databases
+  stay in the data volume; SearXNG settings in the searxng volume. Documentation: https://github.com/LearningCircuit/local-deep-research#readme
+logo: https://raw.githubusercontent.com/LearningCircuit/local-deep-research/main/src/local_deep_research/web/static/favicon.png
+website: https://github.com/LearningCircuit/local-deep-research
+env:
+  - name: LDR_ALLOW_REGISTRATIONS
+    label: Allow registration
+    description: Allow new accounts; turn off after creating yours.
+    select:
+      - text: 'Yes'
+        value: 'true'
+        default: true
+      - text: 'No'
+        value: 'false'
+  - name: LDR_OLLAMA_URL
+    label: Ollama URL
+    description: Ollama server reached from the container.
+    default: http://host.docker.internal:11434
+  - name: LDR_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '5000'

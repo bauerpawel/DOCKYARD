@@ -1,0 +1,17 @@
+services:
+  text-generation-webui:
+    image: atinoda/text-generation-webui:default-cpu-v4.8@sha256:2b0ed7669a95f0daef6f42eb3cca9e0a9377cf81274522bb4254d90909a867dd
+    restart: unless-stopped
+    init: true
+    environment:
+      EXTRA_LAUNCH_ARGS: --listen --gradio-auth ${TEXTGEN_USER:-admin}:${TEXTGEN_PASSWORD:?Set TEXTGEN_PASSWORD}
+        --api --api-key ${TEXTGEN_API_KEY:?Set TEXTGEN_API_KEY}
+    ports:
+      - 127.0.0.1:${TEXTGEN_PORT:-7860}:7860
+      - 127.0.0.1:${TEXTGEN_API_PORT:-5000}:5000
+    volumes:
+      - user-data:/app/user_data
+      - cache:/root/.cache
+volumes:
+  user-data: {}
+  cache: {}

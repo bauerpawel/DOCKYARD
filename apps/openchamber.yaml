@@ -1,0 +1,27 @@
+name: OpenChamber
+slug: openchamber
+category: Development
+type: compose
+image: ghcr.io/openchamber/openchamber:2.9.1@sha256:6fb04258916fb483d51e3365c4da23722b4e15a693cc2069926e6d1ca8404872
+compose: stacks/openchamber/docker-compose.yml
+description: >-
+  Web interface for the OpenCode AI coding agent: chat sessions with diffs, a file browser, a terminal, Git operations
+  and multiple projects, with OpenCode bundled in the container. The agent edits files and runs commands inside
+  the container. Password-protected; the web UI listens on host loopback.
+note: >-
+  Generate OPENCHAMBER_UI_PASSWORD with openssl rand -hex 32. Open local port 3000 through an SSH tunnel or an HTTPS
+  proxy and sign in. Connect model providers from the OpenCode settings in the UI; for Ollama on the Docker host
+  use http://host.docker.internal:11434/v1. Clone or create projects under /home/openchamber/workspaces. The first
+  start creates an SSH key in the ssh volume and prints the public key in the log; add it to your Git host for push
+  access. Treat access to the UI like shell access to the container. Settings, provider credentials and sessions
+  stay in the config and local volumes. Documentation: https://github.com/openchamber/openchamber#readme
+logo: https://raw.githubusercontent.com/openchamber/openchamber/main/packages/electron/resources/icons/app-icon.png
+website: https://openchamber.dev/
+env:
+  - name: OPENCHAMBER_UI_PASSWORD
+    label: UI password
+    description: Required. Web UI password. Generate with openssl rand -hex 32.
+  - name: OPENCHAMBER_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '3000'

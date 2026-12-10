@@ -1,0 +1,58 @@
+name: Speakr
+slug: speakr
+category: Productivity
+type: compose
+image: learnedmachine/speakr:0.12.0-lite@sha256:6e2e55c4965a58fcd1de429a3781eb8087709b02fe7c0b992fb658e39045dcde
+compose: stacks/speakr/docker-compose.yml
+description: >-
+  Self-hosted transcription of meetings and voice notes: records or uploads audio, transcribes it through an OpenAI-compatible
+  speech-to-text API, then writes titles and summaries, extracts events and answers questions about recordings with
+  an LLM. This is the lite image without local semantic search. The admin account comes from the template, registration
+  is closed, and the web UI listens on host loopback.
+note: >-
+  Generate SPEAKR_ADMIN_PASSWORD with openssl rand -hex 32 (at least 8 characters); the admin account is created
+  at the first start. Open local port 8899 and sign in as SPEAKR_ADMIN_USER. Summaries use the text model, by default
+  Ollama on the Docker host: run ollama pull qwen3:8b and on Linux let Ollama listen on 0.0.0.0. Transcription uses
+  an OpenAI-compatible endpoint: keep the OpenAI defaults with a key, or use a self-hosted server such as Speaches
+  with its /v1 URL, its API key and a model like Systran/faster-whisper-small; the container cannot reach a server
+  bound only to host loopback. Admin > System Settings holds the remaining options. Recordings stay in the uploads
+  volume; the database and the generated session key in the instance volume. Documentation: https://murtaza-nasir.github.io/speakr/
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/speakr.png
+website: https://github.com/murtaza-nasir/speakr
+env:
+  - name: SPEAKR_ADMIN_USER
+    label: Admin username
+    description: Username of the admin account created at the first start.
+    default: admin
+  - name: SPEAKR_ADMIN_EMAIL
+    label: Admin email
+    description: Required. Email address of the admin account.
+  - name: SPEAKR_ADMIN_PASSWORD
+    label: Admin password
+    description: Required. At least 8 characters. Generate with openssl rand -hex 32.
+  - name: SPEAKR_TEXT_MODEL_URL
+    label: Text model base URL
+    description: OpenAI-compatible base URL for summaries and chat.
+    default: http://host.docker.internal:11434/v1
+  - name: SPEAKR_TEXT_MODEL
+    label: Text model
+    description: Model name for summaries, titles and chat.
+    default: qwen3:8b
+  - name: SPEAKR_TEXT_MODEL_API_KEY
+    label: Text model API key
+    description: Optional. Key for the text model server; Ollama needs none.
+  - name: SPEAKR_TRANSCRIPTION_URL
+    label: Transcription base URL
+    description: OpenAI-compatible speech-to-text base URL.
+    default: https://api.openai.com/v1
+  - name: SPEAKR_TRANSCRIPTION_MODEL
+    label: Transcription model
+    description: Speech-to-text model name.
+    default: whisper-1
+  - name: SPEAKR_TRANSCRIPTION_API_KEY
+    label: Transcription API key
+    description: Key for the speech-to-text endpoint.
+  - name: SPEAKR_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '8899'

@@ -1,0 +1,28 @@
+services:
+  unsloth:
+    image: unsloth/unsloth:v0.1.931-beta@sha256:2b3b40b6da3d547aa5acaffc73ca1b8e0f21ba3833941488ad05cda4810148ee
+    restart: unless-stopped
+    environment:
+      UNSLOTH_STUDIO_PASSWORD: ${UNSLOTH_STUDIO_PASSWORD:?Set UNSLOTH_STUDIO_PASSWORD}
+      JUPYTER_PASSWORD: ${UNSLOTH_JUPYTER_PASSWORD:?Set UNSLOTH_JUPYTER_PASSWORD}
+    ports:
+      - 127.0.0.1:${UNSLOTH_STUDIO_PORT:-8000}:8000
+      - 127.0.0.1:${UNSLOTH_JUPYTER_PORT:-8888}:8888
+    shm_size: 16gb
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    volumes:
+      - studio:/opt/unsloth-studio
+      - workspace:/workspace
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities:
+                - gpu
+volumes:
+  studio: {}
+  workspace: {}

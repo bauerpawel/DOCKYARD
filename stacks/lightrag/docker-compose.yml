@@ -1,0 +1,32 @@
+services:
+  lightrag:
+    image: ghcr.io/hkuds/lightrag:v1.5.8@sha256:a7c3b98cd3f46a63c339d186b52d2048661b5de0c1297637b414119633d6248c
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: '9621'
+      WORKING_DIR: /app/data/rag_storage
+      INPUT_DIR: /app/data/inputs
+      AUTH_ACCOUNTS: admin:${LIGHTRAG_ADMIN_PASSWORD:?Set LIGHTRAG_ADMIN_PASSWORD}
+      TOKEN_SECRET: ${LIGHTRAG_TOKEN_SECRET:?Set LIGHTRAG_TOKEN_SECRET}
+      LIGHTRAG_API_KEY: ${LIGHTRAG_API_KEY:?Set LIGHTRAG_API_KEY}
+      LLM_BINDING: ${LIGHTRAG_LLM_BINDING:-ollama}
+      LLM_BINDING_HOST: ${LIGHTRAG_LLM_HOST:-http://host.docker.internal:11434}
+      LLM_MODEL: ${LIGHTRAG_LLM_MODEL:-qwen3:8b}
+      LLM_BINDING_API_KEY: ${LIGHTRAG_LLM_API_KEY:-}
+      OLLAMA_LLM_NUM_CTX: '32768'
+      EMBEDDING_BINDING: ${LIGHTRAG_EMBEDDING_BINDING:-ollama}
+      EMBEDDING_BINDING_HOST: ${LIGHTRAG_EMBEDDING_HOST:-http://host.docker.internal:11434}
+      EMBEDDING_MODEL: ${LIGHTRAG_EMBEDDING_MODEL:-bge-m3:latest}
+      EMBEDDING_DIM: ${LIGHTRAG_EMBEDDING_DIM:-1024}
+      EMBEDDING_BINDING_API_KEY: ${LIGHTRAG_EMBEDDING_API_KEY:-}
+    ports:
+      - 127.0.0.1:${LIGHTRAG_PORT:-9621}:9621
+    volumes:
+      - rag-storage:/app/data/rag_storage
+      - inputs:/app/data/inputs
+    extra_hosts:
+      - host.docker.internal:host-gateway
+volumes:
+  rag-storage: {}
+  inputs: {}

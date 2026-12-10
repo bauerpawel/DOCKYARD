@@ -1,0 +1,35 @@
+name: Unsloth Studio
+slug: unsloth
+category: Development
+type: compose
+image: unsloth/unsloth:v0.1.931-beta@sha256:2b3b40b6da3d547aa5acaffc73ca1b8e0f21ba3833941488ad05cda4810148ee
+compose: stacks/unsloth/docker-compose.yml
+description: >-
+  Web studio for fine-tuning and running open models: LoRA and full fine-tuning with Unsloth's faster training stack,
+  dataset preparation, chat with GGUF models through llama.cpp, export to GGUF, plus JupyterLab with the Unsloth
+  notebooks. The stack reserves all NVIDIA GPUs, so deployment through the MCP plan needs MCP approval. Studio and
+  JupyterLab require passwords and listen on host loopback.
+note: >-
+  Requires an NVIDIA GPU, driver 570.26 or newer and the NVIDIA Container Toolkit; the image is about 12 GB. Generate
+  UNSLOTH_STUDIO_PASSWORD and UNSLOTH_JUPYTER_PASSWORD with openssl rand -hex 32. Open local port 8000 and sign
+  in as unsloth with the Studio password; it is stored in the studio volume on the first start, and later changes
+  need docker exec CONTAINER unsloth studio reset-password. JupyterLab on local port 8888 gives shell access to
+  the container: keep it private. Models download into the Hugging Face cache in the workspace volume, which also
+  holds notebooks and outputs. This release is a beta. Documentation: https://unsloth.ai/docs/get-started/install/docker
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/unsloth.png
+website: https://unsloth.ai/docs
+env:
+  - name: UNSLOTH_STUDIO_PASSWORD
+    label: Studio password
+    description: Required. Initial Unsloth Studio password for user unsloth. Generate with openssl rand -hex 32.
+  - name: UNSLOTH_JUPYTER_PASSWORD
+    label: JupyterLab password
+    description: Required. JupyterLab password. Generate with openssl rand -hex 32.
+  - name: UNSLOTH_STUDIO_PORT
+    label: Local Studio port
+    description: Free host TCP port bound to 127.0.0.1 for the Studio.
+    default: '8000'
+  - name: UNSLOTH_JUPYTER_PORT
+    label: Local JupyterLab port
+    description: Free host TCP port bound to 127.0.0.1 for the JupyterLab.
+    default: '8888'

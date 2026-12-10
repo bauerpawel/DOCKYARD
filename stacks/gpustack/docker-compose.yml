@@ -1,0 +1,12 @@
+services:
+  gpustack:
+    image: gpustack/gpustack:v2.3.1@sha256:2573799fd23f9973838323e93ca0c23b41ea29b8fd8a28bdb1f12ba93c5d0f6a
+    restart: unless-stopped
+    environment:
+      GPUSTACK_BOOTSTRAP_PASSWORD: ${GPUSTACK_ADMIN_PASSWORD:?Set GPUSTACK_ADMIN_PASSWORD}
+    ports:
+      - ${GPUSTACK_PORT:-8090}:80
+    volumes:
+      - data:/var/lib/gpustack
+volumes:
+  data: {}
