@@ -1,0 +1,33 @@
+name: SGLang
+slug: sglang
+category: Development
+type: compose
+image: lmsysorg/sglang:v1.0.0@sha256:02dea624d027bf1ecd8bbab4638b7c8481f8bb90a882c5b187e609c6b7110c97
+compose: stacks/sglang/docker-compose.yml
+description: >-
+  High-performance serving framework for LLMs and vision-language models with an OpenAI-compatible API, RadixAttention
+  prefix caching, continuous batching and structured outputs on NVIDIA GPUs. Serves the selected Hugging Face model.
+  The stack reserves all NVIDIA GPUs, so deployment through the MCP plan needs MCP approval. Requests need an API
+  key, and the server listens on host loopback.
+note: >-
+  Requires an NVIDIA GPU with the NVIDIA Container Toolkit on the Docker host; the model must fit in GPU memory.
+  The image is about 16 GB. Generate SGLANG_API_KEY with openssl rand -hex 32. The first start downloads SGLANG_MODEL
+  into the Hugging Face cache volume; set HF_TOKEN for gated models. Follow the log until the server reports it
+  is ready, then use http://HOST:30000/v1 with the key as a bearer token. Documentation: https://docs.sglang.io/
+logo: https://raw.githubusercontent.com/sgl-project/sglang/main/assets/logo_square.png
+website: https://sglang.io/
+env:
+  - name: SGLANG_MODEL
+    label: Hugging Face model
+    description: Model repository to serve.
+    default: Qwen/Qwen3-0.6B
+  - name: SGLANG_API_KEY
+    label: API key
+    description: Required. Bearer token for the API. Generate with openssl rand -hex 32.
+  - name: HF_TOKEN
+    label: Hugging Face token
+    description: Optional. Needed for gated models.
+  - name: SGLANG_PORT
+    label: Local API port
+    description: Free host TCP port bound to 127.0.0.1 for the API.
+    default: '30000'

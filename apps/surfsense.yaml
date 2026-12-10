@@ -1,0 +1,27 @@
+name: SurfSense
+slug: surfsense
+category: Productivity
+type: compose
+image: ghcr.io/modsetter/surfsense:2.4.0@sha256:8e8686e27f40d6b606044451938cb7f961a9c7f628ce45e30ec71c58d8c093ef
+compose: stacks/surfsense/docker-compose.yml
+description: >-
+  Private research workspace in the style of NotebookLM and Perplexity: collects documents, notes, web pages and
+  connectors such as Slack, Notion and GitHub, then answers with citations, generates podcasts and searches across
+  sources with the AI providers you choose. Runs everything in one container. Password-protected; the web UI listens
+  on host loopback. The image is built for AMD64 only.
+note: >-
+  Generate SURFSENSE_PASSWORD with openssl rand -hex 32. It is applied at every start, so the app shows it locked:
+  change it here and redeploy. Open local port 4929 through an SSH tunnel or a reverse proxy, sign in and add model
+  providers and API keys in the settings; local models work through Ollama or another OpenAI-compatible server.
+  The secret that encrypts stored provider keys is created in the data volume on the first start, together with
+  documents, the database and caches: back up the whole volume. Documentation: https://github.com/MODSetter/SurfSense#readme
+logo: https://raw.githubusercontent.com/MODSetter/SurfSense/main/www/app/icon.png
+website: https://github.com/MODSetter/SurfSense
+env:
+  - name: SURFSENSE_PASSWORD
+    label: Password
+    description: Required. Sign-in password, applied at every start. Generate with openssl rand -hex 32.
+  - name: SURFSENSE_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '4929'

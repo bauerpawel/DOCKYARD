@@ -1,0 +1,45 @@
+name: Presenton
+slug: presenton
+category: Productivity
+type: compose
+image: ghcr.io/presenton/presenton:v0.9.12-beta@sha256:dd444e4384df0caeb7cb96a26bfa7543a12d2be19c83d661446b2087d09aed54
+compose: stacks/presenton/docker-compose.yml
+description: >-
+  AI presentation generator: turns a prompt or uploaded documents into editable slide decks with templates, images
+  and charts, exports them to PowerPoint and PDF, and offers a REST API and an MCP server. Works with OpenAI, Anthropic,
+  Google, Ollama and other OpenAI-compatible providers configured by the admin. The admin account comes from the
+  template, and the web UI listens on host loopback.
+note: >-
+  Generate PRESENTON_ADMIN_PASSWORD with openssl rand -hex 32; the admin account is created at the first start.
+  Open local port 5001, sign in and choose the text and image providers in Settings; for Ollama on the Docker host
+  use http://host.docker.internal:11434 and on Linux let Ollama listen on 0.0.0.0. Set PRESENTON_URL to the address
+  in the browser, because download and edit links use it. The Community gallery loads designs from the Presenton
+  service; turn it off for offline use. Presentations, exports, the database and settings stay in the data volume.
+  This release is a beta. Documentation: https://docs.presenton.ai/
+logo: https://raw.githubusercontent.com/presenton/presenton/main/electron/build/icon-1024.png
+website: https://presenton.ai/
+env:
+  - name: PRESENTON_ADMIN_USER
+    label: Admin username
+    description: Username of the administrator created at the first start.
+    default: admin
+  - name: PRESENTON_ADMIN_PASSWORD
+    label: Admin password
+    description: Required. Generate with openssl rand -hex 32.
+  - name: PRESENTON_URL
+    label: Public URL
+    description: Address of Presenton in the browser, used for download and edit links.
+    default: http://localhost:5001
+  - name: PRESENTON_COMMUNITY
+    label: Community gallery
+    description: Load presentation designs from the Presenton community service.
+    select:
+      - text: 'On'
+        value: 'true'
+        default: true
+      - text: 'Off'
+        value: 'false'
+  - name: PRESENTON_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '5001'

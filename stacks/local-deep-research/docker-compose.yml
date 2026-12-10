@@ -1,0 +1,47 @@
+services:
+  local-deep-research:
+    image: localdeepresearch/local-deep-research:2.0.6@sha256:f234d87998cb71e5e321f10fc62466689b723b8ac09e3a93ed2e548c6c2d2c4e
+    restart: unless-stopped
+    depends_on:
+      searxng:
+        condition: service_started
+    environment:
+      LDR_WEB_HOST: 0.0.0.0
+      LDR_WEB_PORT: '5000'
+      LDR_DATA_DIR: /data
+      LDR_APP_ALLOW_REGISTRATIONS: ${LDR_ALLOW_REGISTRATIONS:-true}
+      LDR_LLM_OLLAMA_URL: ${LDR_OLLAMA_URL:-http://host.docker.internal:11434}
+      LDR_SEARCH_ENGINE_WEB_SEARXNG_DEFAULT_PARAMS_INSTANCE_URL: http://searxng:8080
+    ports:
+      - 127.0.0.1:${LDR_PORT:-5000}:5000
+    volumes:
+      - data:/data
+    security_opt:
+      - no-new-privileges:true
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    stop_grace_period: 60s
+    extra_hosts:
+      - host.docker.internal:host-gateway
+  searxng:
+    image: searxng/searxng:latest@sha256:287af61f1a13e86d02974fcde91a3413a9945788de38b61ffbc491d81a19bcc2
+    restart: unless-stopped
+    volumes:
+      - searxng:/etc/searxng
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -qO-
+        - http://localhost:8080/healthz
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+volumes:
+  data: {}
+  searxng: {}

@@ -1,0 +1,79 @@
+name: LightRAG
+slug: lightrag
+category: Books & Documents
+type: compose
+image: ghcr.io/hkuds/lightrag:v1.5.8@sha256:a7c3b98cd3f46a63c339d186b52d2048661b5de0c1297637b414119633d6248c
+compose: stacks/lightrag/docker-compose.yml
+description: >-
+  Graph-based retrieval-augmented generation server: extracts entities and relations from uploaded documents into
+  a knowledge graph and answers questions from the graph and text chunks, with a web UI for documents, graph exploration
+  and queries, a REST API and an Ollama-compatible chat endpoint. Uses Ollama or an OpenAI-compatible server for
+  the LLM and embeddings. The web UI requires a login, the API a key, and the server listens on host loopback.
+note: >-
+  Generate LIGHTRAG_ADMIN_PASSWORD, LIGHTRAG_TOKEN_SECRET and LIGHTRAG_API_KEY with openssl rand -hex 32. The defaults
+  use Ollama on the Docker host: run ollama pull qwen3:8b and ollama pull bge-m3 first, and on Linux let Ollama
+  listen on 0.0.0.0. For an OpenAI-compatible server choose the openai binding and set the base URL ending in /v1
+  and its key. LightRAG recommends an LLM with at least 32B parameters and a 32k context for entity extraction;
+  smaller models extract less. Open local port 9621 and sign in as admin; the API takes LIGHTRAG_API_KEY in the
+  X-API-Key header, and Ollama clients use it as the API key for the /api routes. Choose the embedding model and
+  dimension before indexing: changing them later needs an empty rag-storage volume. Documentation: https://github.com/HKUDS/LightRAG/blob/main/docs/LightRAG-API-Server.md
+logo: https://raw.githubusercontent.com/HKUDS/LightRAG/main/lightrag_webui/public/favicon.png
+website: https://github.com/HKUDS/LightRAG
+env:
+  - name: LIGHTRAG_ADMIN_PASSWORD
+    label: Admin password
+    description: Required. Web UI password for the admin user. Generate with openssl rand -hex 32.
+  - name: LIGHTRAG_TOKEN_SECRET
+    label: Session token secret
+    description: Required. Signs web UI sessions. Generate with openssl rand -hex 32.
+  - name: LIGHTRAG_API_KEY
+    label: API key
+    description: Required. Sent in the X-API-Key header by API clients. Generate with openssl rand -hex 32.
+  - name: LIGHTRAG_LLM_BINDING
+    label: LLM backend
+    description: Ollama or an OpenAI-compatible server.
+    select:
+      - text: Ollama
+        value: ollama
+        default: true
+      - text: OpenAI-compatible
+        value: openai
+  - name: LIGHTRAG_LLM_HOST
+    label: LLM base URL
+    description: Ollama URL, or an OpenAI-compatible base URL ending in /v1.
+    default: http://host.docker.internal:11434
+  - name: LIGHTRAG_LLM_MODEL
+    label: LLM model
+    description: Model name on the LLM server.
+    default: qwen3:8b
+  - name: LIGHTRAG_LLM_API_KEY
+    label: LLM API key
+    description: Optional. Key for an OpenAI-compatible LLM server.
+  - name: LIGHTRAG_EMBEDDING_BINDING
+    label: Embedding backend
+    description: Ollama or an OpenAI-compatible server.
+    select:
+      - text: Ollama
+        value: ollama
+        default: true
+      - text: OpenAI-compatible
+        value: openai
+  - name: LIGHTRAG_EMBEDDING_HOST
+    label: Embedding base URL
+    description: Ollama URL, or an OpenAI-compatible base URL ending in /v1.
+    default: http://host.docker.internal:11434
+  - name: LIGHTRAG_EMBEDDING_MODEL
+    label: Embedding model
+    description: Embedding model name; fixed once documents are indexed.
+    default: bge-m3:latest
+  - name: LIGHTRAG_EMBEDDING_DIM
+    label: Embedding dimension
+    description: Vector size of the embedding model, 1024 for bge-m3.
+    default: '1024'
+  - name: LIGHTRAG_EMBEDDING_API_KEY
+    label: Embedding API key
+    description: Optional. Key for an OpenAI-compatible embedding server.
+  - name: LIGHTRAG_PORT
+    label: Local web UI and API port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI and API.
+    default: '9621'

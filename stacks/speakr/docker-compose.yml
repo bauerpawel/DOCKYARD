@@ -1,0 +1,26 @@
+services:
+  speakr:
+    image: learnedmachine/speakr:0.12.0-lite@sha256:6e2e55c4965a58fcd1de429a3781eb8087709b02fe7c0b992fb658e39045dcde
+    restart: unless-stopped
+    environment:
+      ADMIN_USERNAME: ${SPEAKR_ADMIN_USER:-admin}
+      ADMIN_EMAIL: ${SPEAKR_ADMIN_EMAIL:?Set SPEAKR_ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${SPEAKR_ADMIN_PASSWORD:?Set SPEAKR_ADMIN_PASSWORD}
+      ALLOW_REGISTRATION: 'false'
+      TEXT_MODEL_BASE_URL: ${SPEAKR_TEXT_MODEL_URL:-http://host.docker.internal:11434/v1}
+      TEXT_MODEL_NAME: ${SPEAKR_TEXT_MODEL:-qwen3:8b}
+      TEXT_MODEL_API_KEY: ${SPEAKR_TEXT_MODEL_API_KEY:-}
+      TRANSCRIPTION_CONNECTOR: openai_whisper
+      TRANSCRIPTION_BASE_URL: ${SPEAKR_TRANSCRIPTION_URL:-https://api.openai.com/v1}
+      TRANSCRIPTION_MODEL: ${SPEAKR_TRANSCRIPTION_MODEL:-whisper-1}
+      TRANSCRIPTION_API_KEY: ${SPEAKR_TRANSCRIPTION_API_KEY:-}
+    ports:
+      - 127.0.0.1:${SPEAKR_PORT:-8899}:8899
+    volumes:
+      - uploads:/data/uploads
+      - instance:/data/instance
+    extra_hosts:
+      - host.docker.internal:host-gateway
+volumes:
+  uploads: {}
+  instance: {}

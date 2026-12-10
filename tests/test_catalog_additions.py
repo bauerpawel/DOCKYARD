@@ -60,6 +60,8 @@ SLUGS = [
     "openhands", "agent-zero", "skyvern", "bolt-diy", "lobehub", "big-agi", "llama-cpp", "llama-swap", "vllm",
     "whisper-asr-webservice", "scriberr", "ebook2audiobook", "moneyprinterturbo", "subgen", "lingarr", "speaches",
     "ragflow", "kotaemon", "crawl4ai", "mcpo",
+    "lightrag", "gpustack", "sglang", "mistral-rs", "unsloth", "txtai", "surfsense", "speakr", "presenton",
+    "openchamber", "text-generation-webui", "local-deep-research", "sim",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -236,6 +238,7 @@ EXAMPLES = {
     "SUBGEN_MEDIA_DIR": "/srv/media",
     "LINGARR_MOVIES_DIR": "/srv/movies",
     "LINGARR_TV_DIR": "/srv/tv",
+    "SPEAKR_ADMIN_EMAIL": "admin@example.com",
 }
 
 
@@ -341,7 +344,7 @@ def test_new_apps_keep_descriptions_setup_notes_and_secrets_in_mcp(additions, mc
     assert plan["description"] == app["description"]
     assert plan["note"] == app["note"]
     assert plan["ready"] is True, plan["blockers"]
-    if slug not in {"komodo", "windmill", "anythingllm", "librenms", "dockhand", "phpipam", "music-assistant", "borgmatic", "shoko-server", "lyrion", "scrypted", "zigbee2mqtt", "zwave-js-ui", "diun", "ntopng", "wud", "photoview", "docker-mailserver", "wg-easy", "crowdsec", "coder", "gluetun", "pigallery2", "portainer-agent", "ersatztv", "keystone", "vllm", "subgen", "lingarr"}:
+    if slug not in {"komodo", "windmill", "anythingllm", "librenms", "dockhand", "phpipam", "music-assistant", "borgmatic", "shoko-server", "lyrion", "scrypted", "zigbee2mqtt", "zwave-js-ui", "diun", "ntopng", "wud", "photoview", "docker-mailserver", "wg-easy", "crowdsec", "coder", "gluetun", "pigallery2", "portainer-agent", "ersatztv", "keystone", "vllm", "subgen", "lingarr", "sglang", "unsloth"}:
         assert result["plan"]["ready"] is True, result["plan"]["blockers"]
     if source["type"] == "compose":
         assert bool(plan["published_ports"]) is (slug not in {"borgmatic", "recyclarr", "scrypted", "keystone"}), slug
@@ -681,7 +684,7 @@ def test_mcp_deployments_resolve_with_the_real_compose_parser(tmp_path, addition
         assert "@sha256:" in service["image"]
     for name, config in parsed.get("configs", {}).items():
         assert "file" not in config
-        if slug not in {"formbricks", "zammad", "dify", "llama-swap"}:
+        if slug not in {"formbricks", "zammad", "dify", "llama-swap", "txtai"}:
             assert "${" not in config["content"]
         if slug == "headscale" or (slug == "netbird" and name == "server-config"):
             assert isinstance(yaml.safe_load(config["content"]), dict)
@@ -1214,7 +1217,7 @@ def test_required_compose_values_cannot_be_silently_omitted(tmp_path, additions)
         text = (ROOT / app["compose"]).read_text(encoding="utf-8")
         # Escaped $${...} belongs to embedded scripts executed inside containers.
         required = set(re.findall(r"(?<!\$)\$\{([A-Z_0-9]+):\?", text))
-        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane", "multi-scrobbler", "kokoro-fastapi", "chroma", "bolt-diy", "big-agi", "scriberr", "ebook2audiobook", "moneyprinterturbo"}, slug
+        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane", "multi-scrobbler", "kokoro-fastapi", "chroma", "bolt-diy", "big-agi", "scriberr", "ebook2audiobook", "moneyprinterturbo", "mistral-rs", "local-deep-research"}, slug
         declared = {spec["name"] for spec in app["env"]}
         assert required <= declared, (slug, required - declared)
         for missing in required:
@@ -1948,3 +1951,137 @@ def test_subtitle_tools_write_next_to_existing_media(tmp_path, additions, slug, 
     assert mount["type"] == "bind" and not mount.get("read_only")
     assert mount["source"].replace("\\", "/").endswith(EXAMPLES[variable])
     assert_bind_refuses_to_create_host_path(mount, (ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))
+
+
+LOCAL_LLM_SLUGS = ["lightrag", "gpustack", "sglang", "mistral-rs", "unsloth", "txtai", "surfsense", "speakr",
+                   "presenton", "openchamber", "text-generation-webui", "local-deep-research", "sim"]
+
+
+@pytest.mark.parametrize("slug", ["sglang", "unsloth"])
+def test_local_llm_batch_gpu_reservations_require_approval(mcp_results, slug):
+    result = mcp_results[slug]
+    assert result["plan"]["ready"] is False
+    assert result["approved"]["ready"] is True
+    assert any("deploy reserves host devices" in item for item in result["plan"]["warnings"])
+    assert "MCP approval" in result["app"]["description"]
+
+
+def test_local_llm_batch_reuses_catalog_services_and_keeps_ports_local(additions):
+    def image(path, *keys):
+        data = yaml.safe_load((ROOT / path).read_text(encoding="utf-8"))
+        for key in keys:
+            data = data[key]
+        return data
+    stacks = {slug: yaml.safe_load((ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))["services"]
+              for slug in LOCAL_LLM_SLUGS}
+    expected = {("sim", "db"): image("stacks/formbricks/docker-compose.yml", "services", "db", "image"),
+                ("sim", "redis"): image("apps/valkey.yaml", "image"),
+                ("local-deep-research", "searxng"): image("apps/searxng.yaml", "image")}
+    for (slug, service), value in expected.items():
+        assert stacks[slug][service]["image"] == value, (slug, service)
+    for slug, services in stacks.items():
+        for name, service in services.items():
+            assert "@sha256:" in service["image"], (slug, name)
+            for key in ["build", "privileged", "cap_add", "devices", "network_mode", "ipc", "pid"]:
+                assert key not in service, (slug, name, key)
+            assert "docker.sock" not in str(service.get("volumes", [])), (slug, name)
+            assert not any(volume.startswith(("/", ".", "~", "$")) for volume in service.get("volumes", [])), (slug, name)
+            for port in service.get("ports", []):
+                assert port.startswith("127.0.0.1:") or (slug, port) == ("gpustack", "${GPUSTACK_PORT:-8090}:80"), (slug, port)
+    for slug, service in [("sim", "db"), ("sim", "redis"), ("sim", "cron"), ("local-deep-research", "searxng")]:
+        assert not stacks[slug][service].get("ports"), (slug, service)
+    assert {image.split("@")[0].rsplit(":", 1)[1] for name, image in
+            ((name, service["image"]) for name, service in stacks["sim"].items()) if "simstudioai" in image} == {"v0.9.79"}
+    for slug in ["sglang", "unsloth"]:
+        service = stacks[slug][slug]
+        assert service["deploy"]["resources"]["reservations"]["devices"][0]["capabilities"] == ["gpu"]
+        assert service["shm_size"] == "16gb"
+    assert "all host interfaces" in additions["gpustack"]["description"]
+    assert "no authentication" in additions["mistral-rs"]["description"]
+    for slug in ["surfsense", "text-generation-webui"]:
+        assert "AMD64 only" in additions[slug]["description"], slug
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+@pytest.mark.parametrize("slug,service,name,template", [
+    ("lightrag", "lightrag", "TOKEN_SECRET", "LIGHTRAG_TOKEN_SECRET"),
+    ("lightrag", "lightrag", "LIGHTRAG_API_KEY", "LIGHTRAG_API_KEY"),
+    ("unsloth", "unsloth", "UNSLOTH_STUDIO_PASSWORD", "UNSLOTH_STUDIO_PASSWORD"),
+    ("unsloth", "unsloth", "JUPYTER_PASSWORD", "UNSLOTH_JUPYTER_PASSWORD"),
+    ("txtai", "txtai", "TXTAI_API_TOKEN", "TXTAI_API_TOKEN"),
+    ("surfsense", "surfsense", "SURFSENSE_PASSWORD", "SURFSENSE_PASSWORD"),
+    ("speakr", "speakr", "ADMIN_PASSWORD", "SPEAKR_ADMIN_PASSWORD"),
+    ("presenton", "presenton", "AUTH_PASSWORD", "PRESENTON_ADMIN_PASSWORD"),
+    ("openchamber", "openchamber", "OPENCHAMBER_UI_PASSWORD", "OPENCHAMBER_UI_PASSWORD"),
+    ("sim", "simstudio", "BETTER_AUTH_SECRET", "SIM_AUTH_SECRET"),
+])
+def test_local_llm_apps_require_credentials_from_the_template(tmp_path, additions, slug, service, name, template):
+    app = resolved_stack(tmp_path, additions, slug)["services"][service]
+    assert app["environment"][name] == env_for(additions[slug])[template]
+    spec = next(spec for spec in additions[slug]["env"] if spec["name"] == template)
+    assert "default" not in spec
+    assert all(port["host_ip"] == "127.0.0.1" for port in app["ports"])
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_local_llm_servers_pass_keys_and_logins_on_their_command_lines(tmp_path, additions):
+    values = {slug: env_for(additions[slug]) for slug in ["lightrag", "gpustack", "sglang", "text-generation-webui", "txtai"]}
+    lightrag = resolved_stack(tmp_path, additions, "lightrag")["services"]["lightrag"]
+    assert lightrag["environment"]["AUTH_ACCOUNTS"] == "admin:" + values["lightrag"]["LIGHTRAG_ADMIN_PASSWORD"]
+    assert any("host.docker.internal" in host and "host-gateway" in host for host in lightrag["extra_hosts"])
+    gpustack = resolved_stack(tmp_path, additions, "gpustack")["services"]["gpustack"]
+    assert gpustack["environment"]["GPUSTACK_BOOTSTRAP_PASSWORD"] == values["gpustack"]["GPUSTACK_ADMIN_PASSWORD"]
+    assert [(port["host_ip"] if "host_ip" in port else "", port["published"], port["target"]) for port in gpustack["ports"]] == [("", "8090", 80)]
+    sglang = resolved_stack(tmp_path, additions, "sglang")["services"]["sglang"]["command"]
+    assert sglang[sglang.index("--api-key") + 1] == values["sglang"]["SGLANG_API_KEY"]
+    assert sglang[sglang.index("--model-path") + 1] == "Qwen/Qwen3-0.6B"
+    textgen = resolved_stack(tmp_path, additions, "text-generation-webui")["services"]["text-generation-webui"]
+    arguments = textgen["environment"]["EXTRA_LAUNCH_ARGS"].split()
+    assert arguments[arguments.index("--gradio-auth") + 1] == "admin:" + values["text-generation-webui"]["TEXTGEN_PASSWORD"]
+    assert arguments[arguments.index("--api-key") + 1] == values["text-generation-webui"]["TEXTGEN_API_KEY"]
+    assert "--listen" in arguments and "--api" in arguments
+    txtai = resolved_stack(tmp_path, additions, "txtai")
+    config = yaml.safe_load(txtai["configs"]["txtai-config"]["content"])
+    assert config == {"path": "/data/index", "writable": True,
+                      "embeddings": {"path": "sentence-transformers/all-MiniLM-L6-v2", "content": True}}
+    service = txtai["services"]["txtai"]
+    assert "TOKEN" not in service["environment"]
+    assert "sha256sum" in service["command"][0] and service["command"][0].rstrip().endswith("txtai.api:app")
+    assert service["environment"]["CONFIG"] == "/config/config.yml"
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_local_llm_stacks_share_credentials_with_their_bundled_services(tmp_path, additions):
+    sim = resolved_stack(tmp_path, additions, "sim")["services"]
+    password = sim["db"]["environment"]["POSTGRES_PASSWORD"]
+    for name in ["simstudio", "realtime", "migrations"]:
+        assert sim[name]["environment"]["DATABASE_URL"] == f"postgresql://postgres:{password}@db:5432/simstudio", name
+    for name in ["simstudio", "realtime"]:
+        assert sim[name]["environment"]["REDIS_URL"] == f"redis://:{sim['redis']['environment']['REDISCLI_AUTH']}@redis:6379"
+    app = sim["simstudio"]["environment"]
+    for name in ["BETTER_AUTH_SECRET", "INTERNAL_API_SECRET"]:
+        assert sim["realtime"]["environment"][name] == app[name]
+    assert sim["realtime"]["environment"]["BETTER_AUTH_URL"] == app["NEXT_PUBLIC_APP_URL"] == "http://localhost:3000"
+    assert sim["cron"]["environment"]["CRON_SECRET"] == app["CRON_SECRET"]
+    assert sim["migrations"]["environment"]["ENCRYPTION_KEY"] == app["ENCRYPTION_KEY"]
+    assert app["SOCKET_SERVER_URL"] == "http://realtime:3002"
+    assert app["REGISTRATION_MODE"] == env_for(additions["sim"])["SIM_REGISTRATION"]
+    for name in ["uploads-init", "migrations"]:
+        assert sim[name]["restart"] == "no"
+        assert sim["simstudio"]["depends_on"][name]["condition"] == "service_completed_successfully"
+    assert sim["uploads-init"]["user"] == "0:0"
+    assert {port["published"] for name in ["simstudio", "realtime"] for port in sim[name]["ports"]} == {"3000", "3002"}
+    research = resolved_stack(tmp_path, additions, "local-deep-research")["services"]
+    ldr = research["local-deep-research"]
+    assert ldr["environment"]["LDR_SEARCH_ENGINE_WEB_SEARXNG_DEFAULT_PARAMS_INSTANCE_URL"] == "http://searxng:8080"
+    assert ldr["environment"]["LDR_DATA_DIR"] == "/data"
+    assert ldr["environment"]["LDR_APP_ALLOW_REGISTRATIONS"] == env_for(additions["local-deep-research"])["LDR_ALLOW_REGISTRATIONS"]
+    assert ldr["security_opt"] == ["no-new-privileges:true"] and "cap_drop" not in ldr
+    assert not research["searxng"].get("ports")
+    surfsense = resolved_stack(tmp_path, additions, "surfsense")["services"]["surfsense"]
+    assert surfsense["environment"]["SURFSENSE_LOCAL_PUBLIC_PORT"] == surfsense["ports"][0]["published"] == "4929"
+    presenton = resolved_stack(tmp_path, additions, "presenton")["services"]["presenton"]
+    assert presenton["environment"]["PRESENTON_HOST_HTTP_PORT"] == presenton["ports"][0]["published"] == "5001"
+    assert presenton["environment"]["AUTH_USERNAME"] == "admin"
+    speakr = resolved_stack(tmp_path, additions, "speakr")["services"]["speakr"]["environment"]
+    assert speakr["ALLOW_REGISTRATION"] == "false" and speakr["ADMIN_EMAIL"] == EXAMPLES["SPEAKR_ADMIN_EMAIL"]

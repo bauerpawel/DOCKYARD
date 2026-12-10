@@ -1,0 +1,30 @@
+name: GPUStack
+slug: gpustack
+category: Development
+type: compose
+image: gpustack/gpustack:v2.3.1@sha256:2573799fd23f9973838323e93ca0c23b41ea29b8fd8a28bdb1f12ba93c5d0f6a
+compose: stacks/gpustack/docker-compose.yml
+description: >-
+  GPU cluster manager for AI models: a web UI and OpenAI-compatible API that deploy models from Hugging Face or
+  a catalog onto GPU workers with vLLM, SGLang or llama.cpp, with API keys, usage metrics, a playground and built-in
+  monitoring. This template runs the control server with its embedded database; GPU workers run on separate hosts.
+  The admin password comes from the template, and the server port is published on all host interfaces so that workers
+  on the network can register.
+note: >-
+  Generate GPUSTACK_ADMIN_PASSWORD with openssl rand -hex 32 and sign in as admin at http://HOST:8090; the password
+  applies only when the data volume is created. The server itself needs no GPU. To add GPU capacity, open Clusters,
+  add a Docker cluster and run the Add Worker command on each Linux GPU host: it starts a privileged worker with
+  the Docker socket and the NVIDIA runtime, and --server-url must be this server's LAN address and port. Workers
+  and API clients reach the server over plain HTTP: allow the port only from your network, or put an HTTPS proxy
+  in front. Create API keys under Access Control for OpenAI clients at http://HOST:8090/v1. The data volume holds
+  the database, models' metadata and the cluster tokens. Documentation: https://docs.gpustack.ai/latest/quickstart/
+logo: https://raw.githubusercontent.com/gpustack/gpustack/main/docs/assets/logo.png
+website: https://gpustack.ai/
+env:
+  - name: GPUSTACK_ADMIN_PASSWORD
+    label: Admin password
+    description: Required. Initial password of the admin user. Generate with openssl rand -hex 32.
+  - name: GPUSTACK_PORT
+    label: Server port
+    description: Free host TCP port published on all interfaces for the web UI, API and workers.
+    default: '8090'

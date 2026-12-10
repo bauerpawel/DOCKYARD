@@ -1,0 +1,31 @@
+name: mistral.rs
+slug: mistral-rs
+category: Development
+type: compose
+image: ghcr.io/ericlbuehler/mistral.rs:cpu-0.9.5@sha256:aec36c75207e094d6ab6a86d35697268141b96ffcbd0fb980440fd3001d8e0e6
+compose: stacks/mistral-rs/docker-compose.yml
+description: >-
+  Rust inference engine for text, vision and speech models with an OpenAI-compatible and Anthropic-compatible API
+  and a built-in chat UI at /ui. This is the CPU image; it downloads the selected Hugging Face model on the first
+  start. mistral.rs has no authentication: anyone who reaches the port can use the model, so it listens on host
+  loopback.
+note: >-
+  Open local port 1234: /ui is the chat interface, and OpenAI clients use http://HOST:1234/v1 with any API key.
+  The first start downloads MISTRALRS_MODEL into the data volume; set HF_TOKEN for gated models. CPU inference is
+  slow, so start with a small model. Agent tools that search the web or run code or shell commands are off. Keep
+  the port private or put an authenticating proxy in front. For NVIDIA GPUs the project publishes CUDA images per
+  GPU generation. Documentation: https://github.com/EricLBuehler/mistral.rs#readme
+logo: https://raw.githubusercontent.com/EricLBuehler/mistral.rs/master/website/public/apple-touch-icon.png
+website: https://github.com/EricLBuehler/mistral.rs
+env:
+  - name: MISTRALRS_MODEL
+    label: Hugging Face model
+    description: Model repository to serve.
+    default: Qwen/Qwen3-0.6B
+  - name: HF_TOKEN
+    label: Hugging Face token
+    description: Optional. Needed for gated models.
+  - name: MISTRALRS_PORT
+    label: Local chat UI and API port
+    description: Free host TCP port bound to 127.0.0.1 for the chat UI and API.
+    default: '1234'

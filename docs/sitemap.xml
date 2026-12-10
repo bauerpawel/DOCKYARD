@@ -918,6 +918,9 @@
     <loc>https://dockyard.kim1.ovh/apps/gotosocial/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/gpustack/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/grafana/</loc>
   </url>
   <url>
@@ -1299,6 +1302,9 @@
     <loc>https://dockyard.kim1.ovh/apps/lidify/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/lightrag/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/limesurvey/</loc>
   </url>
   <url>
@@ -1351,6 +1357,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/lobehub/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/local-deep-research/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/localai/</loc>
@@ -1507,6 +1516,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/misskey/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/mistral-rs/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/modmanager/</loc>
@@ -1738,6 +1750,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/openbudgeteer/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/openchamber/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/openclaw/</loc>
@@ -1989,6 +2004,9 @@
     <loc>https://dockyard.kim1.ovh/apps/prefect/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/presenton/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/pretix/</loc>
   </url>
   <url>
@@ -2226,6 +2244,9 @@
     <loc>https://dockyard.kim1.ovh/apps/sftpgo/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/sglang/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/shaarli/</loc>
   </url>
   <url>
@@ -2269,6 +2290,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/silverstripe/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/sim/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/siyuan/</loc>
@@ -2322,6 +2346,9 @@
     <loc>https://dockyard.kim1.ovh/apps/speaches/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/speakr/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/speedtest-tracker-stack/</loc>
   </url>
   <url>
@@ -2365,6 +2392,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/sure/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/surfsense/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/surrealdb/</loc>
@@ -2434,6 +2464,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/teslamate/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/text-generation-webui/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/thelounge/</loc>
@@ -2511,6 +2544,9 @@
     <loc>https://dockyard.kim1.ovh/apps/twitch-points-miner/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/txtai/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/typebot/</loc>
   </url>
   <url>
@@ -2545,6 +2581,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/unpackerr/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/unsloth/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/upsnap/</loc>

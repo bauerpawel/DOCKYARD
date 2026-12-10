@@ -1,0 +1,20 @@
+services:
+  openchamber:
+    image: ghcr.io/openchamber/openchamber:2.9.1@sha256:6fb04258916fb483d51e3365c4da23722b4e15a693cc2069926e6d1ca8404872
+    restart: unless-stopped
+    environment:
+      OPENCHAMBER_UI_PASSWORD: ${OPENCHAMBER_UI_PASSWORD:?Set OPENCHAMBER_UI_PASSWORD}
+    ports:
+      - 127.0.0.1:${OPENCHAMBER_PORT:-3000}:3000
+    volumes:
+      - config:/home/openchamber/.config
+      - local:/home/openchamber/.local
+      - ssh:/home/openchamber/.ssh
+      - workspaces:/home/openchamber/workspaces
+    extra_hosts:
+      - host.docker.internal:host-gateway
+volumes:
+  config: {}
+  local: {}
+  ssh: {}
+  workspaces: {}

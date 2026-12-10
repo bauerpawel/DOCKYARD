@@ -1,0 +1,18 @@
+services:
+  mistral-rs:
+    image: ghcr.io/ericlbuehler/mistral.rs:cpu-0.9.5@sha256:aec36c75207e094d6ab6a86d35697268141b96ffcbd0fb980440fd3001d8e0e6
+    restart: unless-stopped
+    command:
+      - serve
+      - -p
+      - '1234'
+      - -m
+      - ${MISTRALRS_MODEL:-Qwen/Qwen3-0.6B}
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+    ports:
+      - 127.0.0.1:${MISTRALRS_PORT:-1234}:1234
+    volumes:
+      - data:/data
+volumes:
+  data: {}
