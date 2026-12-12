@@ -1,6 +1,6 @@
 services:
   rundeck:
-    image: rundeck/rundeck:6.3.0@sha256:9b0477556ec3476afab498708b996cbd3373e87b3b3a1447790dadead21db521
+    image: rundeck/rundeck:6.3.0
     platform: linux/amd64
     restart: unless-stopped
     depends_on:
@@ -25,7 +25,7 @@ services:
       - data:/home/rundeck/server/data
       - logs:/home/rundeck/var/logs
   db:
-    image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+    image: postgres:18.6-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_USER: rundeck

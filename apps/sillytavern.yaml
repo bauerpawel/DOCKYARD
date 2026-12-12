@@ -2,7 +2,7 @@ name: SillyTavern
 slug: sillytavern
 category: Productivity
 type: container
-image: ghcr.io/sillytavern/sillytavern:1.19.1@sha256:660d1a23c70517fa6d5b9b76f4456ee11f002cd911007d838569e4a771a096bc
+image: ghcr.io/sillytavern/sillytavern:1.19.1
 description: >-
   Chat frontend for language models with characters, group chats, world info, prompt presets, extensions and
   connections to OpenAI-compatible APIs, Claude, Gemini, OpenRouter, KoboldCpp and Ollama. The template enables

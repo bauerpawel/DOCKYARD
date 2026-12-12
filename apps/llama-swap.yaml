@@ -2,7 +2,7 @@ name: llama-swap
 slug: llama-swap
 category: Development
 type: compose
-image: ghcr.io/mostlygeek/llama-swap:v280-cpu-b13043@sha256:e897da2438d446080a1c919508acf836d730f91e01716a63336f31f94aa869d4
+image: ghcr.io/mostlygeek/llama-swap:v280-cpu-b13043
 compose: stacks/llama-swap/docker-compose.yml
 description: >-
   Model-swapping proxy for local AI servers: one OpenAI-compatible and Anthropic-compatible endpoint that

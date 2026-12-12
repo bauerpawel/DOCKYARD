@@ -2,7 +2,7 @@ name: ejabberd
 slug: ejabberd
 category: Communication
 type: container
-image: ghcr.io/processone/ejabberd:26.09.1@sha256:1842577c33c8088ea15a2a7f940a7b8ffcfb09a4d1c0e713caf03df663f3b069
+image: ghcr.io/processone/ejabberd:26.09.1
 description: >-
   XMPP server for instant messaging, group chat, presence, push notifications and file sharing. Client and
   federation ports are published on all interfaces, and HTTPS on port 5443 serves the web admin, WebSocket,

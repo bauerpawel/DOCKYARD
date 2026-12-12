@@ -1,6 +1,6 @@
 services:
   mediamtx:
-    image: bluenviron/mediamtx:1@sha256:59e43552f3be43695b70c19424dc2a42fcec18075f88d91561a24ac5d70a586c
+    image: bluenviron/mediamtx:1
     restart: unless-stopped
     ports:
       - 8554:8554

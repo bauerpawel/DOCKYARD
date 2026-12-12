@@ -1,6 +1,6 @@
 services:
   init:
-    image: ghcr.io/borgmatic-collective/borgmatic:latest@sha256:f205195cd806f90c09b99177ed6a21f747dd30c243fb3e82ee7d508b4958f4a5
+    image: ghcr.io/borgmatic-collective/borgmatic:latest
     restart: 'no'
     command:
       - borgmatic
@@ -21,7 +21,7 @@ services:
       - source: borgmatic-config
         target: /etc/borgmatic.d/config.yaml
   borgmatic:
-    image: ghcr.io/borgmatic-collective/borgmatic:latest@sha256:f205195cd806f90c09b99177ed6a21f747dd30c243fb3e82ee7d508b4958f4a5
+    image: ghcr.io/borgmatic-collective/borgmatic:latest
     restart: unless-stopped
     hostname: dockyard-backup
     environment:

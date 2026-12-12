@@ -1,6 +1,6 @@
 services:
   jaeger:
-    image: jaegertracing/jaeger:2.23.0@sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e
+    image: jaegertracing/jaeger:2.23.0
     restart: unless-stopped
     command: [--config, /etc/jaeger/config.yaml]
     configs:

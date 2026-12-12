@@ -1,6 +1,6 @@
 services:
   simstudio:
-    image: ghcr.io/simstudioai/simstudio:v0.9.79@sha256:519394a4b8f8b7c181e057db0e6e10bcb2c331b5bd3d1c3a355f0df379403381
+    image: ghcr.io/simstudioai/simstudio:v0.9.79
     restart: unless-stopped
     depends_on:
       uploads-init:
@@ -45,7 +45,7 @@ services:
       retries: 3
       start_period: 60s
   realtime:
-    image: ghcr.io/simstudioai/realtime:v0.9.79@sha256:f274d86d3d8d17dab4e4cac104df66e52068c6882974dc646f5f78b312db02a5
+    image: ghcr.io/simstudioai/realtime:v0.9.79
     restart: unless-stopped
     depends_on:
       db:
@@ -75,7 +75,7 @@ services:
       retries: 3
       start_period: 30s
   uploads-init:
-    image: ghcr.io/simstudioai/simstudio:v0.9.79@sha256:519394a4b8f8b7c181e057db0e6e10bcb2c331b5bd3d1c3a355f0df379403381
+    image: ghcr.io/simstudioai/simstudio:v0.9.79
     restart: 'no'
     user: 0:0
     entrypoint:
@@ -85,7 +85,7 @@ services:
     volumes:
       - uploads:/app/apps/sim/uploads
   migrations:
-    image: ghcr.io/simstudioai/migrations:v0.9.79@sha256:9f98585bb844a4d34639777ebb4953bab22d8245513a909eaf62623cf5228c89
+    image: ghcr.io/simstudioai/migrations:v0.9.79
     restart: 'no'
     working_dir: /app/packages/db
     depends_on:
@@ -99,7 +99,7 @@ services:
       - run
       - db:migrate
   cron:
-    image: ghcr.io/simstudioai/cron:v0.9.79@sha256:52d4d1a3b7d72761d1f64f9cc92ae9a1b0b01974736119478bcd9f24dd5c1962
+    image: ghcr.io/simstudioai/cron:v0.9.79
     restart: on-failure
     depends_on:
       simstudio:
@@ -109,7 +109,7 @@ services:
       CRON_SECRET: ${SIM_CRON_SECRET:?Set SIM_CRON_SECRET}
       TZ: UTC
   db:
-    image: pgvector/pgvector:pg18-bookworm@sha256:2358fcba361ed2233a5ed81b5fe4ca779ccb304120ce531a3bf51c0ed7e2bc11
+    image: pgvector/pgvector:pg18-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
@@ -125,7 +125,7 @@ services:
       timeout: 5s
       retries: 30
   redis:
-    image: valkey/valkey:9.1.3@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
+    image: valkey/valkey:9.1.3
     restart: unless-stopped
     command:
       - valkey-server

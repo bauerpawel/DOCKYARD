@@ -2,7 +2,7 @@ name: Komodo
 slug: komodo
 category: Development
 type: compose
-image: ghcr.io/moghtech/komodo-core:2.3.4@sha256:91b2afd7b3bb2abea0ebd3046d65ec457eb1f3d505868d1d60cb0f8562490ef9
+image: ghcr.io/moghtech/komodo-core:2.3.4
 compose: stacks/komodo/docker-compose.yml
 description: >-
   Build and deploy applications and Compose stacks across servers. Includes Komodo Core, a private MongoDB

@@ -2,7 +2,7 @@ name: DbGate
 slug: dbgate
 category: Database
 type: container
-image: dbgate/dbgate:latest@sha256:ac3df6116e3bb15ea0cb7d1fc373c2f5378f42ee5327ff2c6e830e0fc8e86039
+image: dbgate/dbgate:latest
 description: >-
   Browser-based database client for SQL and NoSQL systems with query editing, schema browsing, import/export
   and diagrams. Password authentication protects the web interface. Some integrations and team features require

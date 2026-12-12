@@ -2,7 +2,7 @@ name: Chatwoot
 slug: chatwoot
 category: Communication
 type: compose
-image: chatwoot/chatwoot:latest@sha256:0ea1fdeecf99470d76c51ca6d60f54d0e0b044c149ea069290741b35113a720d
+image: chatwoot/chatwoot:latest
 compose: stacks/chatwoot/docker-compose.yml
 description: >-
   Customer support inbox with website live chat, conversations and team workflows. Includes Rails, Sidekiq,

@@ -2,7 +2,7 @@ name: LimeSurvey
 slug: limesurvey
 category: Business & Finance
 type: compose
-image: martialblog/limesurvey:7.13.0-261130-apache@sha256:ea9fe6403c5ee008ac874770ac11d2a54463d891de2a6dfcab93cf642cdd1e64
+image: martialblog/limesurvey:7.13.0-261130-apache
 compose: stacks/limesurvey/docker-compose.yml
 description: >-
   Online survey platform with dozens of question types, conditions and quotas, multilingual surveys, tokens

@@ -2,7 +2,7 @@ name: InvokeAI
 slug: invokeai
 category: Science & Learning
 type: compose
-image: ghcr.io/invoke-ai/invokeai:latest@sha256:7c19dcc078351f4fb1948fdfb5b5e2578d2cd92001a9792c0c720cbfb4a078b2
+image: ghcr.io/invoke-ai/invokeai:latest
 compose: stacks/invokeai/docker-compose.yml
 description: >-
   Official InvokeAI image for local image generation. The web UI listens on host loopback and is ready

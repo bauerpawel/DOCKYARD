@@ -2,7 +2,7 @@ name: Kiwix Serve
 slug: kiwix-serve
 category: Science & Learning
 type: container
-image: ghcr.io/kiwix/kiwix-serve:3.8.2@sha256:e478554a9920412eeb5ce1d73f24e4b28445ebed233187cdd03c623c32be46a5
+image: ghcr.io/kiwix/kiwix-serve:3.8.2
 description: >-
   Offline web server for ZIM archives such as Wikipedia, Wiktionary, Stack Exchange, Project Gutenberg and
   TED. Serves every .zim file found in /srv/kiwix with a library page, full-text search and no internet access

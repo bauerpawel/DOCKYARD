@@ -2,7 +2,7 @@ name: Cloudreve
 slug: cloudreve
 category: Cloud & Storage
 type: compose
-image: cloudreve/cloudreve:4.19.1@sha256:5c6c5baf7fa5bc6e1bb9a7509c09dde00e80b618d180244eb1d5f7e36b358ea2
+image: cloudreve/cloudreve:4.19.1
 compose: stacks/cloudreve/docker-compose.yml
 description: >-
   Cloud file manager with sharing links, WebDAV, online preview and editing, and storage policies for local

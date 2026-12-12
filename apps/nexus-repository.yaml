@@ -2,7 +2,7 @@ name: Nexus Repository
 slug: nexus-repository
 category: Development
 type: container
-image: sonatype/nexus3:3.99.0@sha256:88b503a63083c9b24c56de9f24b4fd991d7de4afe4c7bf6572835157e574e62b
+image: sonatype/nexus3:3.99.0
 description: >-
   Artifact repository manager for Maven, npm, PyPI, NuGet, Docker, Helm, APT, raw and other formats, with
   proxy caches of public registries and private hosted repositories. This is Sonatype Nexus Repository Community

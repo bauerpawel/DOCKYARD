@@ -2,7 +2,7 @@ name: GPUStack
 slug: gpustack
 category: Development
 type: compose
-image: gpustack/gpustack:v2.3.1@sha256:2573799fd23f9973838323e93ca0c23b41ea29b8fd8a28bdb1f12ba93c5d0f6a
+image: gpustack/gpustack:v2.3.1
 compose: stacks/gpustack/docker-compose.yml
 description: >-
   GPU cluster manager for AI models: a web UI and OpenAI-compatible API that deploy models from Hugging Face or

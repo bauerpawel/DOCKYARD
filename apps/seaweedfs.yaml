@@ -2,7 +2,7 @@ name: SeaweedFS
 slug: seaweedfs
 category: Cloud & Storage
 type: compose
-image: chrislusf/seaweedfs:latest@sha256:c2658820e763294a9e9de7b36c81e59b879e3459148351aee4e31a126ca64860
+image: chrislusf/seaweedfs:latest
 compose: stacks/seaweedfs/docker-compose.yml
 description: >-
   Distributed file and object storage. This template runs the master, volume server, filer and authenticated

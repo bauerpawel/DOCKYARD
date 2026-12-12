@@ -2,7 +2,7 @@ name: SurfSense
 slug: surfsense
 category: Productivity
 type: compose
-image: ghcr.io/modsetter/surfsense:2.4.0@sha256:8e8686e27f40d6b606044451938cb7f961a9c7f628ce45e30ec71c58d8c093ef
+image: ghcr.io/modsetter/surfsense:2.4.0
 compose: stacks/surfsense/docker-compose.yml
 description: >-
   Private research workspace in the style of NotebookLM and Perplexity: collects documents, notes, web pages and

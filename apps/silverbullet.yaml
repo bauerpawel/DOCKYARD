@@ -2,7 +2,7 @@ name: SilverBullet
 slug: silverbullet
 category: Productivity
 type: container
-image: ghcr.io/silverbulletmd/silverbullet:2.12.1@sha256:370a3bf2daa37b7dbba62183085c57d5d43862189ea127e0765646d230561d9d
+image: ghcr.io/silverbulletmd/silverbullet:2.12.1
 description: >-
   Markdown knowledge base with linked pages, queries, scripting and multiple spaces. Stores notes, server
   configuration and accounts in a persistent data volume. Uses the current multi-space dashboard and includes

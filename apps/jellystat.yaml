@@ -2,7 +2,7 @@ name: Jellystat
 slug: jellystat
 category: Media
 type: compose
-image: cyfershepard/jellystat:latest@sha256:e61c759ec706da378bc8374e797da1dfd298ab30f804cefd82d192c301a888c7
+image: cyfershepard/jellystat:latest
 compose: stacks/jellystat/docker-compose.yml
 description: >-
   Jellyfin viewing statistics and dashboard. Includes a private PostgreSQL 18 database using the same

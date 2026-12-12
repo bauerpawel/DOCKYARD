@@ -1,6 +1,6 @@
 services:
   formbricks:
-    image: ghcr.io/formbricks/formbricks:6.1.2@sha256:3ecf07c78935e5074514e004cef7687df755499538e419fb9fed034913ed1921
+    image: ghcr.io/formbricks/formbricks:6.1.2
     restart: unless-stopped
     ports:
       - ${FORMBRICKS_PORT:-3017}:3000
@@ -42,7 +42,7 @@ services:
       hub:
         condition: service_started
   db:
-    image: pgvector/pgvector:pg18-bookworm@sha256:2358fcba361ed2233a5ed81b5fe4ca779ccb304120ce531a3bf51c0ed7e2bc11
+    image: pgvector/pgvector:pg18-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_DB: formbricks
@@ -58,7 +58,7 @@ services:
       timeout: 5s
       retries: 15
   redis:
-    image: valkey/valkey:9.1.3@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
+    image: valkey/valkey:9.1.3
     restart: unless-stopped
     command:
       - valkey-server
@@ -80,7 +80,7 @@ services:
       timeout: 5s
       retries: 15
   authzed-db-bootstrap:
-    image: pgvector/pgvector:pg18-bookworm@sha256:2358fcba361ed2233a5ed81b5fe4ca779ccb304120ce531a3bf51c0ed7e2bc11
+    image: pgvector/pgvector:pg18-bookworm
     restart: 'no'
     entrypoint:
       - /bin/sh
@@ -97,7 +97,7 @@ services:
       db:
         condition: service_healthy
   spicedb-migrate:
-    image: authzed/spicedb:v1.52.0@sha256:1d205e9e98e39d87f9640893a06787c854a77d1ffcc3f7ece5e3293896565aa9
+    image: authzed/spicedb:v1.52.0
     restart: 'no'
     command:
       - datastore
@@ -110,7 +110,7 @@ services:
       authzed-db-bootstrap:
         condition: service_completed_successfully
   spicedb:
-    image: authzed/spicedb:v1.52.0@sha256:1d205e9e98e39d87f9640893a06787c854a77d1ffcc3f7ece5e3293896565aa9
+    image: authzed/spicedb:v1.52.0
     restart: unless-stopped
     command:
       - serve
@@ -135,7 +135,7 @@ services:
       retries: 20
       start_period: 10s
   formbricks-migrate:
-    image: ghcr.io/formbricks/formbricks:6.1.2@sha256:3ecf07c78935e5074514e004cef7687df755499538e419fb9fed034913ed1921
+    image: ghcr.io/formbricks/formbricks:6.1.2
     restart: 'no'
     entrypoint:
       - sh
@@ -162,7 +162,7 @@ services:
       db:
         condition: service_healthy
   authzed-initialize:
-    image: ghcr.io/formbricks/formbricks:6.1.2@sha256:3ecf07c78935e5074514e004cef7687df755499538e419fb9fed034913ed1921
+    image: ghcr.io/formbricks/formbricks:6.1.2
     restart: 'no'
     entrypoint:
       - formbricks-authzed
@@ -197,7 +197,7 @@ services:
       spicedb:
         condition: service_healthy
   hub-migrate:
-    image: ghcr.io/formbricks/hub:latest@sha256:3407fff46303c3c24091f2d0d0a3dbc94b8539ebd84a258575bcbf52bedda745
+    image: ghcr.io/formbricks/hub:latest
     restart: 'no'
     entrypoint:
       - sh
@@ -211,7 +211,7 @@ services:
       formbricks-migrate:
         condition: service_completed_successfully
   hub:
-    image: ghcr.io/formbricks/hub:latest@sha256:3407fff46303c3c24091f2d0d0a3dbc94b8539ebd84a258575bcbf52bedda745
+    image: ghcr.io/formbricks/hub:latest
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/formbricks?sslmode=disable
@@ -222,7 +222,7 @@ services:
       db:
         condition: service_healthy
   hub-worker:
-    image: ghcr.io/formbricks/hub:latest@sha256:3407fff46303c3c24091f2d0d0a3dbc94b8539ebd84a258575bcbf52bedda745
+    image: ghcr.io/formbricks/hub:latest
     restart: unless-stopped
     entrypoint:
       - /app/hub-worker
@@ -236,7 +236,7 @@ services:
     healthcheck:
       disable: true
   cube:
-    image: ghcr.io/formbricks/cube:1.7.50-1@sha256:30829527cb85b0a78855991c7d03963d25d1ad11e76abbacdac7c22f269eec77
+    image: ghcr.io/formbricks/cube:1.7.50-1
     restart: unless-stopped
     environment:
       CUBEJS_DB_TYPE: postgres

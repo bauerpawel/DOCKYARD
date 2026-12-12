@@ -1,8 +1,8 @@
 # Gluetun–Part-DB setup guide
 
 These twenty entries add four container templates and sixteen local Compose
-stacks. All application and companion images are pinned to reviewed SHA-256
-digests and provide AMD64 and ARM64 manifests. Registry manifests, official
+stacks. All application and companion images are referenced by reviewed
+tags and provide AMD64 and ARM64 manifests. Registry manifests, official
 website titles, logos and documentation links were checked on 2026-12-07. No
 Docker engine was available during verification: checks cover the generated
 feed, PHP MCP plans, the Docker Compose configuration parser and parsing of the

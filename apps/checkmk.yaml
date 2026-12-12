@@ -2,7 +2,7 @@ name: Checkmk Community
 slug: checkmk
 category: Monitoring
 type: compose
-image: checkmk/check-mk-community:2.5.0-latest@sha256:b7070e907f2a1bbcf9aefeabc405b11e4ad7686ce9bc0bb54f831bea05b94980
+image: checkmk/check-mk-community:2.5.0-latest
 compose: stacks/checkmk/docker-compose.yml
 description: >-
   Infrastructure monitoring for servers, applications and network devices. Includes a Community monitoring

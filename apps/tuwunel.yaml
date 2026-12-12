@@ -2,7 +2,7 @@ name: Tuwunel
 slug: tuwunel
 category: Communication
 type: compose
-image: jevolk/tuwunel:v2.1.0@sha256:d63ce59869f341c09ee89e3a4e355147b18488f9293cc78bc9ab14ff2036f2b5
+image: jevolk/tuwunel:v2.1.0
 compose: stacks/tuwunel/docker-compose.yml
 description: >-
   Lightweight Matrix homeserver written in Rust, the successor to conduwuit, with an embedded RocksDB database,

@@ -2,7 +2,7 @@ name: WeKan
 slug: wekan
 category: Productivity
 type: compose
-image: ghcr.io/wekan/wekan:latest@sha256:67bf23a0ccbcb75ddbe768f723d19ead41a74ffbb1e0f82fa0147762eb88c46f
+image: ghcr.io/wekan/wekan:latest
 compose: stacks/wekan/docker-compose.yml
 description: >-
   Kanban boards with cards, checklists, attachments and team collaboration. Uses an authenticated private

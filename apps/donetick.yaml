@@ -2,7 +2,7 @@ name: Donetick
 slug: donetick
 category: Productivity
 type: container
-image: donetick/donetick:v0.1.85@sha256:fe6b04d496f315181c196bdf1fbea93d3525e105642c2d0b7a3e5dd7b53d3674
+image: donetick/donetick:v0.1.85
 description: >-
   Manage recurring household tasks, assign chores to family members and track completion history. Includes
   the web interface, SQLite and automatically generated self-hosted configuration in a single container.

@@ -2,7 +2,7 @@ name: Kroki
 slug: kroki
 category: Development
 type: compose
-image: yuzutech/kroki:0.37.1@sha256:e8860a4abf233b706e8979e54266599713f254a7e695ff927c85f0c7043e34ab
+image: yuzutech/kroki:0.37.1
 compose: stacks/kroki/docker-compose.yml
 description: >-
   Diagrams-as-code server that renders PlantUML, Graphviz, D2, Mermaid, C4, BlockDiag, Ditaa, Structurizr,

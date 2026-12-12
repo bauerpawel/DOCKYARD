@@ -2,7 +2,7 @@ name: ntopng
 slug: ntopng
 category: Monitoring
 type: container
-image: ntop/ntopng:latest@sha256:058be4d26c10587b33a92c91f3314e26260c6b424cae5d85dcc415f754b52608
+image: ntop/ntopng:latest
 description: >-
   Web traffic analysis and flow collector. The published latest image is linux/amd64. It uses the host
   network so it can capture a host interface, and therefore shares the host network and ports. The

@@ -1,6 +1,6 @@
 services:
   zoraxy:
-    image: zoraxydocker/zoraxy:latest@sha256:c64ed57e10631d8f7482ce1ed6b337e653052a05646bd5dd77b009dcf0ae786d
+    image: zoraxydocker/zoraxy:latest
     restart: unless-stopped
     ports:
       - 127.0.0.1:${ZORAXY_ADMIN_PORT:-8002}:8000

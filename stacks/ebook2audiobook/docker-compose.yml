@@ -1,6 +1,6 @@
 services:
   ebook2audiobook:
-    image: athomasson2/ebook2audiobook:v26.12.1-cpu@sha256:9e7818033369115de72ead019181e92e72ca07d59121254a6f2c1e4a4339cf15
+    image: athomasson2/ebook2audiobook:v26.12.1-cpu
     restart: unless-stopped
     tty: true
     stdin_open: true

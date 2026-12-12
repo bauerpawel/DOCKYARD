@@ -2,7 +2,7 @@ name: Subgen
 slug: subgen
 category: Media
 type: compose
-image: mccloud/subgen:2026.12.5-cpu@sha256:0cc52d3169a528689cebc8dec8e6102f1aa189e9df50ffc7b54a56ba43998269
+image: mccloud/subgen:2026.12.5-cpu
 compose: stacks/subgen/docker-compose.yml
 description: >-
   Generates subtitles with whisper.cpp for Jellyfin, Plex, Emby and Tautulli webhooks, Bazarr's Whisper provider

@@ -2,7 +2,7 @@
 
 This stack adapts Plane's official
 [Community Edition release configuration](https://github.com/makeplane/plane/blob/v1.4.2/deployments/cli/community/docker-compose.yml).
-All services use prebuilt images pinned by digest. There are no `build:` contexts,
+All services use prebuilt, release-tagged images. There are no `build:` contexts,
 missing Dockerfiles or `env_file` dependencies. PostgreSQL, Valkey, RabbitMQ and
 RustFS are included. An external S3 account is not needed.
 

@@ -2,7 +2,7 @@ name: Neo4j
 slug: neo4j
 category: Database
 type: compose
-image: neo4j:2026.10.2-community@sha256:4a2fd4f41ce384aa7d6a74b399f22c202e154f3966119c28a18ed9a500904f5e
+image: neo4j:2026.10.2-community
 compose: stacks/neo4j/docker-compose.yml
 description: >-
   Community Edition graph database with the Browser and the Bolt protocol. The password is required and

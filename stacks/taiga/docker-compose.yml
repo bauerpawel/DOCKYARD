@@ -1,6 +1,6 @@
 services:
   taiga-db:
-    image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+    image: postgres:18.6-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_USER: taiga
@@ -16,7 +16,7 @@ services:
       timeout: 5s
       retries: 30
   taiga-back:
-    image: taigaio/taiga-back:latest@sha256:4beed8f62c9ffbbcea824aa01c48fa72a2c2f713be6732e2ee37d2e777843f51
+    image: taigaio/taiga-back:latest
     environment:
       POSTGRES_DB: taiga
       POSTGRES_USER: taiga
@@ -60,7 +60,7 @@ services:
       start_period: 60s
       retries: 30
   taiga-async:
-    image: taigaio/taiga-back:latest@sha256:4beed8f62c9ffbbcea824aa01c48fa72a2c2f713be6732e2ee37d2e777843f51
+    image: taigaio/taiga-back:latest
     entrypoint:
       - /taiga-back/docker/async_entrypoint.sh
     environment:
@@ -94,7 +94,7 @@ services:
     restart: unless-stopped
     platform: linux/amd64
   taiga-async-rabbitmq:
-    image: rabbitmq:3.13-management-alpine@sha256:606d8c0d6b3c18d1da9afc53bc7cdb2a8d5486df91b5a9830e9e07626c9ae281
+    image: rabbitmq:3.13-management-alpine
     environment:
       RABBITMQ_ERLANG_COOKIE: ${RABBITMQ_COOKIE_SECRET:?Set RABBITMQ_COOKIE_SECRET}
       RABBITMQ_DEFAULT_USER: taiga
@@ -114,7 +114,7 @@ services:
       timeout: 10s
       retries: 30
   taiga-front:
-    image: taigaio/taiga-front:latest@sha256:570c8792ce802ff803a2275967e1d593cdd7c748e2d63163c4dab35fe2d2d646
+    image: taigaio/taiga-front:latest
     environment:
       TAIGA_URL: https://${TAIGA_DOMAIN:?Set TAIGA_DOMAIN}
       TAIGA_WEBSOCKETS_URL: wss://${TAIGA_DOMAIN:?Set TAIGA_DOMAIN}
@@ -122,7 +122,7 @@ services:
     restart: unless-stopped
     platform: linux/amd64
   taiga-events:
-    image: taigaio/taiga-events:latest@sha256:92fc0822564f891700d74d23fa44951adf2845cf50c9e56bfd0ef29abdc1ab40
+    image: taigaio/taiga-events:latest
     environment:
       RABBITMQ_USER: taiga
       RABBITMQ_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD}
@@ -133,7 +133,7 @@ services:
     restart: unless-stopped
     platform: linux/amd64
   taiga-events-rabbitmq:
-    image: rabbitmq:3.13-management-alpine@sha256:606d8c0d6b3c18d1da9afc53bc7cdb2a8d5486df91b5a9830e9e07626c9ae281
+    image: rabbitmq:3.13-management-alpine
     environment:
       RABBITMQ_ERLANG_COOKIE: ${RABBITMQ_COOKIE_SECRET:?Set RABBITMQ_COOKIE_SECRET}
       RABBITMQ_DEFAULT_USER: taiga
@@ -153,14 +153,14 @@ services:
       timeout: 10s
       retries: 30
   taiga-protected:
-    image: taigaio/taiga-protected:latest@sha256:fd4568a97a59225db90f422594cf0e05010be50c9a2a383c01477c5ee521d393
+    image: taigaio/taiga-protected:latest
     environment:
       MAX_AGE: '360'
       SECRET_KEY: ${TAIGA_SECRET_KEY:?Set TAIGA_SECRET_KEY}
     restart: unless-stopped
     platform: linux/amd64
   taiga-gateway:
-    image: nginx:stable-alpine@sha256:0e52bd054126cdc040b1276c0af347aeb02a41b9cfe305d6094767ac30e97949
+    image: nginx:stable-alpine
     ports:
       - 127.0.0.1:${TAIGA_PORT:-9001}:80
     volumes:

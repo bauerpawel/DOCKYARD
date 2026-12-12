@@ -1,6 +1,6 @@
 services:
   presenton:
-    image: ghcr.io/presenton/presenton:v0.9.12-beta@sha256:dd444e4384df0caeb7cb96a26bfa7543a12d2be19c83d661446b2087d09aed54
+    image: ghcr.io/presenton/presenton:v0.9.12-beta
     restart: unless-stopped
     environment:
       AUTH_USERNAME: ${PRESENTON_ADMIN_USER:-admin}

@@ -2,7 +2,7 @@ name: Rundeck
 slug: rundeck
 category: Automation
 type: compose
-image: rundeck/rundeck:6.3.0@sha256:9b0477556ec3476afab498708b996cbd3373e87b3b3a1447790dadead21db521
+image: rundeck/rundeck:6.3.0
 compose: stacks/rundeck/docker-compose.yml
 description: >-
   Runbook automation server for scheduled jobs, ad-hoc commands and self-service operations across SSH and other

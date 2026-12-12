@@ -1,7 +1,7 @@
 # Inline configuration requires Docker Compose 2.23.1+.
 services:
   headscale:
-    image: headscale/headscale:0.29.7@sha256:11f81665e842809db9fe3006a38c56a66e968baa5abd4bac498e86445572b970
+    image: headscale/headscale:0.29.7
     restart: unless-stopped
     command: serve
     ports:

@@ -2,7 +2,7 @@ name: Kokoro-FastAPI
 slug: kokoro-fastapi
 category: Media
 type: compose
-image: ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0@sha256:f54c5960c2b9387f6349080a9944f8bc7e8cdb98a4ef9238cb0b0f9ff9795f44
+image: ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0
 compose: stacks/kokoro-fastapi/docker-compose.yml
 description: >-
   Text-to-speech server for the Kokoro-82M model with an OpenAI-compatible speech endpoint, many voices and

@@ -101,7 +101,7 @@ leave `OPENAI_API_KEY` empty and set `INFERENCE_TEXT_MODEL` and
 `INFERENCE_IMAGE_MODEL` to downloaded models (the image model must support vision).
 For another compatible API, also set `OPENAI_BASE_URL`. Apply environment changes
 by recreating the stack. See the [AI provider guide](https://docs.karakeep.app/configuration/different-ai-providers/).
-Chrome's multi-platform release is pinned by digest.
+Chrome uses the multi-platform `release` tag.
 
 The catalog now uses `karakeep` instead of the old `hoarder` slug. For an existing
 Hoarder deployment, update its image in the existing stack to
@@ -126,7 +126,7 @@ over HTTPS and preserve its COOP/COEP headers through the reverse proxy.
 
 ## Appwrite and Plane
 
-The catalog now supplies local, digest-pinned stacks for
+The catalog now supplies local stacks for
 [Appwrite 2.6.2](appwrite/README.md) and [Plane 1.4.2 with RustFS 1.0.4](plane/README.md).
 They share credentials consistently across services and resolve without source
 builds or additional environment/configuration files. Appwrite includes Docker
@@ -145,7 +145,7 @@ they do not upgrade the old source-build or MariaDB stacks automatically.
   contain the literal `none`, and its monitoring password has no shared default.
 - AdGuard Home no longer receives unsupported LinuxServer-style identity or
   context-path variables.
-- The two Let's Encrypt templates use a digest-pinned SWAG image. Certificate
+- The two Let's Encrypt templates use the SWAG image. Certificate
   email, domain and validation settings are visible, invalid JVM-options defaults
   are removed, and the obsolete `DHLEVEL` field is removed. Configure public
   DNS and HTTP validation ports or the DNS plugin credentials. Existing

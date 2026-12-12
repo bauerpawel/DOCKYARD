@@ -1,6 +1,6 @@
 services:
   recorder:
-    image: owntracks/recorder:1.0.7@sha256:8d48df647eb280bb94668658b7fc7ad3b47b9a7307e252aaf63d4c3681c6deaf
+    image: owntracks/recorder:1.0.7
     restart: unless-stopped
     environment:
       OTR_PORT: "0"

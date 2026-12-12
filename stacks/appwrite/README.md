@@ -2,7 +2,7 @@
 
 This is a new PostgreSQL installation adapted from the official
 [2.6.2 Compose definition](https://github.com/appwrite/appwrite/blob/2.6.2/docker-compose.yml)
-and its production variable defaults. Images are pinned by registry digest.
+and its production variable defaults. Images are referenced by release tag.
 ClickHouse configuration and initialization are embedded as Compose configs;
 there is no source checkout, extra configuration file or installer-generated
 `.env` dependency. Docker Compose 2.23.1+ is required for inline configs.

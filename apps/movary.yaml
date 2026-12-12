@@ -2,7 +2,7 @@ name: Movary
 slug: movary
 category: Media
 type: container
-image: leepeuker/movary:latest@sha256:71472991e9f8a71428f3faf370e138b38d7903cff05c744c7350f44f4969ea6a
+image: leepeuker/movary:latest
 description: >-
   Movie watch history, ratings and statistics with imports from tracking services and optional media-server
   scrobbling. Runs with SQLite and persistent local storage. The image applies database migrations and runs

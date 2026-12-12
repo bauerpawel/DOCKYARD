@@ -2,7 +2,7 @@ name: AFFiNE
 slug: affine
 category: Productivity
 type: compose
-image: ghcr.io/toeverything/affine:stable@sha256:b649f5ce2384ffdf13c23bccf81d759e15973d59d0b0058af65d895a84373099
+image: ghcr.io/toeverything/affine:stable
 compose: stacks/affine/docker-compose.yml
 description: >-
   Workspace combining documents, whiteboards, collections and collaborative knowledge management. Includes

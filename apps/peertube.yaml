@@ -2,7 +2,7 @@ name: PeerTube
 slug: peertube
 category: Media
 type: compose
-image: chocobozzz/peertube:production@sha256:a780d76ce6e119adb444484db227f85574b857e3c17612dc77c7a82e015f2b7d
+image: chocobozzz/peertube:production
 compose: stacks/peertube/docker-compose.yml
 description: >-
   Federated video platform with a web UI, comments and subscriptions. Includes private PostgreSQL 18,

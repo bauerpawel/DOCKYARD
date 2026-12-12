@@ -2,7 +2,7 @@ name: txtai
 slug: txtai
 category: Development
 type: compose
-image: neuml/txtai-cpu:9.15.0@sha256:abd468928f5804d4c73bbc7fb82458b51b5597174521d27d0646c3fc4bd298c6
+image: neuml/txtai-cpu:9.15.0
 compose: stacks/txtai/docker-compose.yml
 description: >-
   Embeddings database and AI framework served as a REST API: index text with a sentence-transformers model, then

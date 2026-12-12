@@ -2,7 +2,7 @@ name: CrowdSec
 slug: crowdsec
 category: Security
 type: compose
-image: crowdsecurity/crowdsec:v1.8.2@sha256:65b74942f7e7ed5c60fde4ac15fc4ba715904c398c8b16dd451f4907d90347d4
+image: crowdsecurity/crowdsec:v1.8.2
 compose: stacks/crowdsec/docker-compose.yml
 description: >-
   Intrusion detection engine that parses logs, detects brute-force and scanning behaviour and shares decisions

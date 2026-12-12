@@ -2,7 +2,7 @@ name: InvoiceShelf
 slug: invoiceshelf
 category: Business & Finance
 type: container
-image: invoiceshelf/invoiceshelf:2.4.7@sha256:599dc6aa9d7303c9ae0d099397817c7f6002cd6f7af099bc90511d5eae4e9cd2
+image: invoiceshelf/invoiceshelf:2.4.7
 description: >-
   Create invoices and estimates, manage customers, track payments and expenses, and schedule recurring
   invoices. Uses the supported stable InvoiceShelf 2.x image with SQLite and its built-in scheduler. Application

@@ -2,7 +2,7 @@ name: Nginx UI
 slug: nginx-ui
 category: Networking
 type: container
-image: uozi/nginx-ui:v3.0.9@sha256:8dcc03f202fcb559378aa8801e820ee4ce5f4371788e5dd9497493913c14be88
+image: uozi/nginx-ui:v3.0.9
 description: >-
   Web interface for Nginx bundled with Nginx itself: edits sites and upstreams with templates, issues Let's
   Encrypt certificates, shows logs and server status, and includes a web terminal. Ports 80 and 443 are published

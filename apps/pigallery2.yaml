@@ -2,7 +2,7 @@ name: PiGallery2
 slug: pigallery2
 category: Media
 type: compose
-image: bpatrik/pigallery2:3.8.0@sha256:b11ecc74cd97f6b3f42a6f1591685305267fa42f41fae326254c73a88194470d
+image: bpatrik/pigallery2:3.8.0
 compose: stacks/pigallery2/docker-compose.yml
 description: >-
   Fast, lightweight photo and video gallery for an existing folder tree, with thumbnails, search, maps, faces

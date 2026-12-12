@@ -2,7 +2,7 @@ name: Traccar
 slug: traccar
 category: Networking
 type: compose
-image: traccar/traccar:6.17.0@sha256:b32d9346adf46df7c33c58577e17ad60f6feadd1f3cd87c876041f6c79317ef1
+image: traccar/traccar:6.17.0
 compose: stacks/traccar/docker-compose.yml
 description: >-
   GPS tracking server for vehicles, phones and hardware trackers, with a web map, history, geofences and

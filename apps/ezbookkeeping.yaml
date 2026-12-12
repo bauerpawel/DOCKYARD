@@ -2,7 +2,7 @@ name: ezBookkeeping
 slug: ezbookkeeping
 category: Business & Finance
 type: container
-image: mayswind/ezbookkeeping:2.2.0@sha256:3ffc7b62ac20ccafa6c09c4cd69ba197e257c0dc0adaa0655a0532264c41f982
+image: mayswind/ezbookkeeping:2.2.0
 description: >-
   Lightweight personal finance app for tracking income, expenses, transfers and accounts in multiple currencies,
   with categories, tags, budgets-style statistics, imports from bank and other apps, two-factor sign-in and

@@ -2,7 +2,7 @@ name: LanguageTool
 slug: languagetool
 category: Productivity
 type: compose
-image: meyay/languagetool:latest@sha256:80de71abb2d797511240c3b47e0b4d1ed855ada49c92c8d2ee152f9aa1725aec
+image: meyay/languagetool:latest
 compose: stacks/languagetool/docker-compose.yml
 description: >-
   Self-hosted spelling and grammar HTTP API, including Polish, English, German and French. Uses the community-maintained

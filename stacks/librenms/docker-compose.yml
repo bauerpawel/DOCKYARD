@@ -1,6 +1,6 @@
 services:
   db:
-    image: mariadb:11.4@sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620
+    image: mariadb:11.4
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: librenms
@@ -26,7 +26,7 @@ services:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
   redis:
-    image: redis:7.4-alpine@sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f
+    image: redis:7.4-alpine
     restart: unless-stopped
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD}
@@ -35,7 +35,7 @@ services:
       - -ec
       - exec redis-server --requirepass "$$REDIS_PASSWORD"
   librenms:
-    image: librenms/librenms:26.10.2@sha256:66f586a84355b6c80758e373aaa7c0b230284d1d22588b29b3706540041e2806
+    image: librenms/librenms:26.10.2
     restart: unless-stopped
     cap_add: &id001
       - NET_ADMIN
@@ -65,7 +65,7 @@ services:
       redis:
         condition: service_started
   dispatcher:
-    image: librenms/librenms:26.10.2@sha256:66f586a84355b6c80758e373aaa7c0b230284d1d22588b29b3706540041e2806
+    image: librenms/librenms:26.10.2
     restart: unless-stopped
     cap_add: *id001
     volumes: *id002

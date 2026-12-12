@@ -2,7 +2,7 @@ name: Etherpad
 slug: etherpad
 category: Productivity
 type: compose
-image: etherpad/etherpad:latest@sha256:eab672b563d4355974f186de050ad203890a1ba6637cfff68764e5ad1bf9aca4
+image: etherpad/etherpad:latest
 compose: stacks/etherpad/docker-compose.yml
 description: >-
   Real-time collaborative text editor with a private PostgreSQL database, persistent session state and password-protected

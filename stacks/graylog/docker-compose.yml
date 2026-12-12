@@ -1,12 +1,12 @@
 services:
   mongodb:
-    image: mongo:8.0@sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01
+    image: mongo:8.0
     restart: unless-stopped
     volumes:
       - mongodb:/data/db
       - mongodb-config:/data/configdb
   datanode:
-    image: graylog/graylog-datanode:7.2.3@sha256:3604330012548047bef81044415e6cf2ed52985d953e83a457089fd74c976468
+    image: graylog/graylog-datanode:7.2.3
     restart: unless-stopped
     hostname: datanode
     environment:
@@ -26,7 +26,7 @@ services:
     volumes:
       - datanode:/var/lib/graylog-datanode
   graylog:
-    image: graylog/graylog:7.2.3@sha256:6aa8a8f968b1599118c8d0a11cff39ed0863b93b228ff27811466a46d56ad77a
+    image: graylog/graylog:7.2.3
     restart: unless-stopped
     hostname: server
     entrypoint:

@@ -2,7 +2,7 @@ name: NodeBB
 slug: nodebb
 category: Communication
 type: compose
-image: ghcr.io/nodebb/nodebb:latest@sha256:31a12f0a477eac3a3e30435a8e94a9e9587485ae80ee107ef1617e0b9e31ff1f
+image: ghcr.io/nodebb/nodebb:latest
 compose: stacks/nodebb/docker-compose.yml
 description: >-
   Community forum with live notifications, plugins and a private PostgreSQL database. Persists forum configuration,

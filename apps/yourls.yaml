@@ -2,7 +2,7 @@ name: YOURLS
 slug: yourls
 category: Web
 type: compose
-image: yourls:1.10.6-apache@sha256:9da74a9e9fa2becdc59f8b2dca57c4f1485b1b999d81975a58171444f2a02489
+image: yourls:1.10.6-apache
 compose: stacks/yourls/docker-compose.yml
 description: >-
   URL shortener for your own domain, with branded short links, click statistics and an authenticated administration

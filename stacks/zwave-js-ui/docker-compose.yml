@@ -1,6 +1,6 @@
 services:
   zwave-js-ui:
-    image: zwavejs/zwave-js-ui:latest@sha256:00360afd0b0e833d6166d4127f4ef41d2b24c75f2b2172d32dd4e9d26d613778
+    image: zwavejs/zwave-js-ui:latest
     restart: unless-stopped
     tty: true
     stop_signal: SIGINT

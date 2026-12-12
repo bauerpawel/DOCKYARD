@@ -2,7 +2,7 @@ name: Spoolman
 slug: spoolman
 category: 3D Printing & Modeling
 type: container
-image: ghcr.io/donkie/spoolman:latest@sha256:1ebb4f6a62c2e72a07f18b07ebfdbd96322f5bc2eb72570af3088f68d7c393b1
+image: ghcr.io/donkie/spoolman:latest
 description: >-
   Filament inventory for 3D printers with spool weights, material records, QR labels and a web interface.
   Uses persistent SQLite and integrates with Klipper/Moonraker and OctoPrint. The application has no built-in

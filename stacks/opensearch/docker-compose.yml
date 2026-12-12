@@ -1,6 +1,6 @@
 services:
   opensearch:
-    image: opensearchproject/opensearch:latest@sha256:3b55f6b6249cfdb92b52ee59adc8a266203ba9ef9f5d82544fad6f1af2f3609e
+    image: opensearchproject/opensearch:latest
     restart: unless-stopped
     environment:
       discovery.type: single-node
@@ -28,7 +28,7 @@ services:
       start_period: 60s
       retries: 40
   security-init:
-    image: opensearchproject/opensearch:latest@sha256:3b55f6b6249cfdb92b52ee59adc8a266203ba9ef9f5d82544fad6f1af2f3609e
+    image: opensearchproject/opensearch:latest
     restart: 'no'
     user: 0:0
     entrypoint:
@@ -76,7 +76,7 @@ services:
       opensearch:
         condition: service_healthy
   dashboards:
-    image: opensearchproject/opensearch-dashboards:latest@sha256:256d4cea5928868ac09bca642a0ac8285a2b7e4b7fdd45c4ec06e75a5cf3184c
+    image: opensearchproject/opensearch-dashboards:latest
     restart: unless-stopped
     environment:
       OPENSEARCH_HOSTS: '["https://opensearch:9200"]'

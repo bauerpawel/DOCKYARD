@@ -1,6 +1,6 @@
 services:
   kener:
-    image: rajnandan1/kener:4.2.2@sha256:69352c486147816d5236c42ca55b08747365441f63bbf1a8c13d2941a72a088d
+    image: rajnandan1/kener:4.2.2
     restart: unless-stopped
     depends_on:
       valkey:
@@ -15,7 +15,7 @@ services:
     volumes:
       - data:/app/database
   valkey:
-    image: valkey/valkey:9.1.3@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
+    image: valkey/valkey:9.1.3
     restart: unless-stopped
     command:
       - valkey-server

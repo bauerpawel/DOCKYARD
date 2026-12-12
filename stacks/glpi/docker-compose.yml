@@ -1,6 +1,6 @@
 services:
   db:
-    image: mariadb:11.8@sha256:c4124d1afa875e47f2892edf26b482fa54f796e2f342d3717a04ca091a22a9bd
+    image: mariadb:11.8
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: glpi
@@ -19,7 +19,7 @@ services:
       timeout: 5s
       retries: 30
   glpi:
-    image: glpi/glpi:latest@sha256:f1a08a72afa579393e8bda76edbe9adad00591b5a2228d7953cadc7f04e221be
+    image: glpi/glpi:latest
     restart: unless-stopped
     environment:
       GLPI_DB_HOST: db

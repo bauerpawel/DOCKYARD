@@ -2,7 +2,7 @@ name: TeslaMate
 slug: teslamate
 category: Automation
 type: compose
-image: teslamate/teslamate:latest@sha256:c85b3d447502683ed7bf12fb478e0dae9a985fe975ac22cccb64faeb4c4a5d31
+image: teslamate/teslamate:latest
 compose: stacks/teslamate/docker-compose.yml
 description: >-
   Tesla vehicle data logger. Includes a private PostgreSQL 18 database using the same pinned image as

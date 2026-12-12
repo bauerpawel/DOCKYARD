@@ -1,6 +1,6 @@
 services:
   multi-scrobbler:
-    image: foxxmd/multi-scrobbler:0.21.5@sha256:1af623231a300fa00fc8b563ab7aa4944e44618d8a822b03cbf123413b866f3a
+    image: foxxmd/multi-scrobbler:0.21.5
     restart: unless-stopped
     environment:
       BASE_URL: ${MS_BASE_URL:-http://localhost:9078}

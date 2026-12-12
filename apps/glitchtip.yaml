@@ -2,7 +2,7 @@ name: GlitchTip
 slug: glitchtip
 category: Monitoring
 type: compose
-image: glitchtip/glitchtip:latest@sha256:a3d8eb1b36c1e1603d55ab32711ea3dd8115874742a781a57391a62a16e0dff6
+image: glitchtip/glitchtip:latest
 compose: stacks/glitchtip/docker-compose.yml
 description: >-
   Application error tracking compatible with Sentry SDKs, with uptime checks and performance data. Includes

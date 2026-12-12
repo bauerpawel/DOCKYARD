@@ -2,7 +2,7 @@ name: Label Studio
 slug: label-studio
 category: Science & Learning
 type: container
-image: heartexlabs/label-studio:1.23.2@sha256:afcc516a22775a39d0d66f4c2ddc95d01be3e3d3862b21fcf4f9de34b4ad4e12
+image: heartexlabs/label-studio:1.23.2
 description: >-
   Data labeling tool for text, images, audio, video and time series, used to build training and evaluation
   sets for machine-learning models, with configurable labeling interfaces, review, export formats and ML backend

@@ -2,7 +2,7 @@ name: Flatnotes
 slug: flatnotes
 category: Productivity
 type: container
-image: dullage/flatnotes:latest@sha256:ca4b40ee7491aabf6b52bbb20ab140145cb96981d4b3fe96ab1e797ac6cd93e5
+image: dullage/flatnotes:latest
 description: >-
   Lightweight Markdown note manager with tags, full-text search, wikilinks and a visual editor. Notes are
   regular files stored in one persistent volume. Password authentication is enabled.

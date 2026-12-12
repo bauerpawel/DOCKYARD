@@ -2,7 +2,7 @@ name: Headscale
 slug: headscale
 category: Networking
 type: compose
-image: headscale/headscale:0.29.7@sha256:11f81665e842809db9fe3006a38c56a66e968baa5abd4bac498e86445572b970
+image: headscale/headscale:0.29.7
 compose: stacks/headscale/docker-compose.yml
 description: >-
   Self-hosted coordination server for Tailscale clients. Includes SQLite storage and inline server configuration.

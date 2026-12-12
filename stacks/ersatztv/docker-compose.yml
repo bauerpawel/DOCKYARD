@@ -1,6 +1,6 @@
 services:
   ersatztv:
-    image: ghcr.io/ersatztv/legacy:v26.15.0@sha256:354d096f31f81df964e38125a3dcd918ea946916f2742623ed9b2b9501f13aae
+    image: ghcr.io/ersatztv/legacy:v26.15.0
     restart: unless-stopped
     environment:
       TZ: ${TZ:-Etc/UTC}

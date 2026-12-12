@@ -2,7 +2,7 @@ name: RSS-Bridge
 slug: rss-bridge
 category: Utilities
 type: container
-image: rssbridge/rss-bridge:2026-09-30@sha256:fbb324d75613b90dad7394c385cee361a31f38e04f1ee9089a4758795b1104c3
+image: rssbridge/rss-bridge:2026-09-30
 description: >-
   Generates RSS and Atom feeds for websites and services that do not offer them, with over 400 bridges for
   social networks, video sites, shops and forums. Every request must carry the access token from the template,

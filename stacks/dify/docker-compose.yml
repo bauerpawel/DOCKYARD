@@ -1,6 +1,6 @@
 services:
   api:
-    image: langgenius/dify-api:1.18.0@sha256:0120970fb4ea59aa328d63b7dda635cccc071efb8aae470cd07115a026dbffd3
+    image: langgenius/dify-api:1.18.0
     restart: unless-stopped
     environment:
       CONSOLE_API_URL: ${DIFY_URL:?Set DIFY_URL}
@@ -73,7 +73,7 @@ services:
       retries: 3
       start_period: 30s
   worker:
-    image: langgenius/dify-api:1.18.0@sha256:0120970fb4ea59aa328d63b7dda635cccc071efb8aae470cd07115a026dbffd3
+    image: langgenius/dify-api:1.18.0
     restart: unless-stopped
     environment:
       CONSOLE_API_URL: ${DIFY_URL:?Set DIFY_URL}
@@ -138,7 +138,7 @@ services:
       - ssrf_proxy_network
       - default
   worker_beat:
-    image: langgenius/dify-api:1.18.0@sha256:0120970fb4ea59aa328d63b7dda635cccc071efb8aae470cd07115a026dbffd3
+    image: langgenius/dify-api:1.18.0
     restart: unless-stopped
     environment:
       CONSOLE_API_URL: ${DIFY_URL:?Set DIFY_URL}
@@ -203,7 +203,7 @@ services:
       - ssrf_proxy_network
       - default
   api_websocket:
-    image: langgenius/dify-api:1.18.0@sha256:0120970fb4ea59aa328d63b7dda635cccc071efb8aae470cd07115a026dbffd3
+    image: langgenius/dify-api:1.18.0
     restart: unless-stopped
     environment:
       CONSOLE_API_URL: ${DIFY_URL:?Set DIFY_URL}
@@ -272,7 +272,7 @@ services:
       - ssrf_proxy_network
       - default
   init_permissions:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: busybox:1.37
     restart: 'no'
     user: 0:0
     command:
@@ -283,7 +283,7 @@ services:
     volumes:
       - app-storage:/app/api/storage
   web:
-    image: langgenius/dify-web:1.18.0@sha256:e55a6bf1addf109c3655567663f906624f0980061efed864e0f07d23c71fa385
+    image: langgenius/dify-web:1.18.0
     restart: unless-stopped
     environment:
       CONSOLE_API_URL: ${DIFY_URL:?Set DIFY_URL}
@@ -297,7 +297,7 @@ services:
       api:
         condition: service_healthy
   db_postgres:
-    image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+    image: postgres:18.6-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_DB: dify
@@ -320,7 +320,7 @@ services:
       - source: database-init
         target: /docker-entrypoint-initdb.d/10-dify-plugin.sql
   redis:
-    image: redis:7.4-alpine@sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f
+    image: redis:7.4-alpine
     restart: unless-stopped
     environment:
       REDISCLI_AUTH: ${REDIS_PASSWORD:?Set REDIS_PASSWORD}
@@ -339,7 +339,7 @@ services:
       timeout: 3s
       retries: 20
   weaviate:
-    image: semitechnologies/weaviate:1.39.13@sha256:ad2b986bbe4666fbd5302a5ee0cc6c74a048c4c769198d46147ea232d46a2dd8
+    image: semitechnologies/weaviate:1.39.13
     restart: unless-stopped
     environment:
       PERSISTENCE_DATA_PATH: /var/lib/weaviate
@@ -356,7 +356,7 @@ services:
     volumes:
       - vectors:/var/lib/weaviate
   sandbox:
-    image: langgenius/dify-sandbox:0.2.15@sha256:750e1111426ef31a9217b81c98cccfb750f17b182af3221102e420afa9f0928e
+    image: langgenius/dify-sandbox:0.2.15
     restart: unless-stopped
     environment:
       API_KEY: ${SANDBOX_API_KEY:?Set SANDBOX_API_KEY}
@@ -378,7 +378,7 @@ services:
     networks:
       - ssrf_proxy_network
   plugin_daemon:
-    image: langgenius/dify-plugin-daemon:0.6.10-local@sha256:34412a22d1e1d1a6c73727fef88cffbcdd9be7a21bf9ad3076b4bf5c1b88fd9b
+    image: langgenius/dify-plugin-daemon:0.6.10-local
     restart: unless-stopped
     environment:
       DB_TYPE: postgresql
@@ -414,7 +414,7 @@ services:
       - ssrf_proxy_network
       - default
   agent_backend:
-    image: langgenius/dify-agent-backend:1.18.0@sha256:80d638d7114bb0fbe954952e37da1f464b61969ff870c0b173963b9f2b91e06e
+    image: langgenius/dify-agent-backend:1.18.0
     restart: unless-stopped
     environment:
       DIFY_AGENT_REDIS_URL: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@redis:6379/2
@@ -438,7 +438,7 @@ services:
       - default
       - agent_sandbox_network
   local_sandbox:
-    image: langgenius/dify-agent-local-sandbox:1.18.0@sha256:4c0bdcae2069df2bc4ba4e32547ac898cb66204378634f630d874c51ad81b1fd
+    image: langgenius/dify-agent-local-sandbox:1.18.0
     restart: unless-stopped
     command:
       - shellctl
@@ -468,7 +468,7 @@ services:
       - agent_sandbox_network
       - local_sandbox_proxy_network
   ssrf_proxy:
-    image: ubuntu/squid:latest@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
+    image: ubuntu/squid:latest
     restart: unless-stopped
     entrypoint:
       - /bin/bash
@@ -487,7 +487,7 @@ services:
       - default
       - ssrf_proxy_network
   agent_ssrf_proxy:
-    image: ubuntu/squid:latest@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
+    image: ubuntu/squid:latest
     restart: unless-stopped
     entrypoint:
       - /bin/bash
@@ -506,7 +506,7 @@ services:
       - default
       - local_sandbox_proxy_network
   nginx:
-    image: nginx:1.30-alpine@sha256:0e52bd054126cdc040b1276c0af347aeb02a41b9cfe305d6094767ac30e97949
+    image: nginx:1.30-alpine
     restart: unless-stopped
     ports:
       - 127.0.0.1:${DIFY_PORT:-8080}:80

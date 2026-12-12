@@ -2,7 +2,7 @@ name: NATS
 slug: nats
 category: Development
 type: compose
-image: nats:2-alpine@sha256:823e7f1d6d8ffe3b30dbd73d4a06bbb939acf94929f7fdf224404da7a05bafb5
+image: nats:2-alpine
 compose: stacks/nats/docker-compose.yml
 description: >-
   Messaging server with token authentication and persistent JetStream streams. Client and HTTP monitoring

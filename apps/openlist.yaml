@@ -2,7 +2,7 @@ name: OpenList
 slug: openlist
 category: Cloud & Storage
 type: container
-image: openlistteam/openlist:latest@sha256:897563beb674e7ad04edff14b0037dc8443ca3978570614005519df7eae06434
+image: openlistteam/openlist:latest
 description: >-
   Community-maintained file listing and storage gateway supporting local files, cloud storage providers and
   WebDAV. Keeps account settings, storage connections and its default SQLite database in /opt/openlist/data.

@@ -2,7 +2,7 @@ name: Borgmatic
 slug: borgmatic
 category: Cloud & Storage
 type: compose
-image: ghcr.io/borgmatic-collective/borgmatic:latest@sha256:f205195cd806f90c09b99177ed6a21f747dd30c243fb3e82ee7d508b4958f4a5
+image: ghcr.io/borgmatic-collective/borgmatic:latest
 compose: stacks/borgmatic/docker-compose.yml
 description: >-
   Scheduled encrypted Borg backups with retention and repository/archive checks. Includes a one-shot repository

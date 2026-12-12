@@ -2,7 +2,7 @@ name: Sure
 slug: sure
 category: Business & Finance
 type: compose
-image: ghcr.io/we-promise/sure:stable@sha256:61cd4c1fa9917200f8db4434b45d968235f375c52cdbdc81bf4a4df555a2f090
+image: ghcr.io/we-promise/sure:stable
 compose: stacks/sure/docker-compose.yml
 description: >-
   Community-maintained personal finance manager for accounts, budgets, transactions and net worth. Includes

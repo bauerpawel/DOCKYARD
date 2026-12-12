@@ -2,7 +2,7 @@ name: Dolibarr
 slug: dolibarr
 category: Business & Finance
 type: compose
-image: dolibarr/dolibarr:24.0.1@sha256:638727a1a035515b8f1e9c7694ee25315c4b79d618d4f19878efda977b20d49f
+image: dolibarr/dolibarr:24.0.1
 compose: stacks/dolibarr/docker-compose.yml
 description: >-
   ERP and CRM for contacts, quotes, orders, invoices, stock and business administration. Includes a private

@@ -2,7 +2,7 @@ name: wg-easy
 slug: wg-easy
 category: Networking
 type: compose
-image: ghcr.io/wg-easy/wg-easy:15.5.0@sha256:071f79a639e9361123a5e57733107320207b844ddbbd92dfa6962f541fe8aac8
+image: ghcr.io/wg-easy/wg-easy:15.5.0
 compose: stacks/wg-easy/docker-compose.yml
 description: >-
   WireGuard VPN server with a web UI for adding clients, QR codes, traffic statistics and two-factor sign-in.

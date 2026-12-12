@@ -45,11 +45,11 @@ Everything is generated from a single source of truth — one YAML file per app 
 Requires a Portainer version that supports v3 app templates.
 
 See [local app setup](stacks/README.md) for Open WebUI, Ollama, Backrest, Pocket ID,
-BentoPDF, Pangolin, Appwrite, Plane with RustFS and the Hoarder-to-Karakeep migration. These templates use pinned
+BentoPDF, Pangolin, Appwrite, Plane with RustFS and the Hoarder-to-Karakeep migration. These templates use release-tagged
 images; supply required secrets and deployment settings before starting a stack.
 
 The [2FAuth–Dispatcharr setup guide](stacks/catalog-proposed20.md) covers twenty more
-applications, including Hoppscotch, Rybbit, Sure and Bar Assistant, with pinned images,
+applications, including Hoppscotch, Rybbit, Sure and Bar Assistant, with published images,
 local Compose stacks and first-start instructions.
 
 The [Dockhand–Cleanuparr setup guide](stacks/catalog-infrastructure20.md) adds monitoring,

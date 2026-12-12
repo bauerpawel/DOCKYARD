@@ -2,7 +2,7 @@ name: Zipline
 slug: zipline
 category: Cloud & Storage
 type: compose
-image: ghcr.io/diced/zipline:4.8.2@sha256:cb3769f50a5887e38d678ab466656bd2a56f3ce96bc8a4d0788cc479d19c05c9
+image: ghcr.io/diced/zipline:4.8.2
 compose: stacks/zipline/docker-compose.yml
 description: >-
   File and screenshot sharing server with ShareX integration, upload management and configurable download

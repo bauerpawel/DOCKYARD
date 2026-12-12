@@ -1,6 +1,6 @@
 services:
   db:
-    image: pgvector/pgvector:pg18-bookworm@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47
+    image: pgvector/pgvector:pg18-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_USER: chatwoot
@@ -16,7 +16,7 @@ services:
       timeout: 5s
       retries: 30
   redis:
-    image: redis:8.6-alpine@sha256:f4ed7d6732f9a5dcc6b64e2b347860b9f329334bfd4839a672f78cd981a8bba6
+    image: redis:8.6-alpine
     restart: unless-stopped
     command:
       - redis-server
@@ -37,7 +37,7 @@ services:
       timeout: 5s
       retries: 30
   prepare:
-    image: chatwoot/chatwoot:latest@sha256:0ea1fdeecf99470d76c51ca6d60f54d0e0b044c149ea069290741b35113a720d
+    image: chatwoot/chatwoot:latest
     restart: 'no'
     command:
       - bundle
@@ -68,7 +68,7 @@ services:
       redis:
         condition: service_healthy
   web:
-    image: chatwoot/chatwoot:latest@sha256:0ea1fdeecf99470d76c51ca6d60f54d0e0b044c149ea069290741b35113a720d
+    image: chatwoot/chatwoot:latest
     restart: unless-stopped
     entrypoint:
       - docker/entrypoints/rails.sh
@@ -105,7 +105,7 @@ services:
       prepare:
         condition: service_completed_successfully
   worker:
-    image: chatwoot/chatwoot:latest@sha256:0ea1fdeecf99470d76c51ca6d60f54d0e0b044c149ea069290741b35113a720d
+    image: chatwoot/chatwoot:latest
     restart: unless-stopped
     command:
       - bundle

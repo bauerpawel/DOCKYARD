@@ -1,6 +1,6 @@
 services:
   nats:
-    image: nats:2-alpine@sha256:823e7f1d6d8ffe3b30dbd73d4a06bbb939acf94929f7fdf224404da7a05bafb5
+    image: nats:2-alpine
     restart: unless-stopped
     command:
       - nats-server

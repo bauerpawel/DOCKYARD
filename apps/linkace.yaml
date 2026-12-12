@@ -2,7 +2,7 @@ name: LinkAce
 slug: linkace
 category: Productivity
 type: compose
-image: linkace/linkace:latest@sha256:7fad9fb69b421c7428bab8bc820cfd372df4da5f4ff06e9dd1149d20b3e4abd7
+image: linkace/linkace:latest
 compose: stacks/linkace/docker-compose.yml
 description: >-
   Bookmark archive with tags, lists, link checks, imports and sharing. Includes MariaDB, password-protected

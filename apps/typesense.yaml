@@ -2,7 +2,7 @@ name: Typesense
 slug: typesense
 category: Database
 type: container
-image: typesense/typesense:30.2@sha256:610f2d34b1f93d00762869da2c67736775e5798d19a2c8b91b014b8a0cc1e110
+image: typesense/typesense:30.2
 description: >-
   Typo-tolerant search engine with instant search, faceting, geosearch, vector and hybrid search, and a REST
   API. Keeps its index in /data and requires the admin API key from the template for every request. Applications

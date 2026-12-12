@@ -2,7 +2,7 @@ name: Skyvern
 slug: skyvern
 category: Automation
 type: compose
-image: skyvern/skyvern:v1.0.58@sha256:3f01ecea4113f5b7f035f0ecc48bfe30e67e75a316d898455725671d564f94de
+image: skyvern/skyvern:v1.0.58
 compose: stacks/skyvern/docker-compose.yml
 description: >-
   AI agent that automates browser workflows: it reads pages with an LLM and vision, fills forms, logs in and

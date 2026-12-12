@@ -2,7 +2,7 @@ name: Psono
 slug: psono
 category: Security
 type: compose
-image: psono/psono-combo:7.5.14-4.9.9-1.10.6@sha256:bbe90c9b7206888630641ad66a9545275433e6d7841d722ab16ac4013ce0ce6c
+image: psono/psono-combo:7.5.14-4.9.9-1.10.6
 compose: stacks/psono/docker-compose.yml
 description: >-
   Password manager for teams with client-side encryption, shared folders, groups, emergency codes, an admin

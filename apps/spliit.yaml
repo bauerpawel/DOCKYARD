@@ -2,7 +2,7 @@ name: Spliit
 slug: spliit
 category: Business & Finance
 type: compose
-image: ghcr.io/spliit-app/spliit:1.30.0@sha256:cfaf0f84ef4f11cd3e4c46329039a0f1f51a7d7bf8cc218bf7c1b366e58a99f1
+image: ghcr.io/spliit-app/spliit:1.30.0
 compose: stacks/spliit/docker-compose.yml
 description: >-
   Share group expenses, split costs unevenly and calculate reimbursements for trips, households and friends.

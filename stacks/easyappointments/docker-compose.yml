@@ -1,6 +1,6 @@
 services:
   easyappointments:
-    image: alextselegidis/easyappointments:1.6.1@sha256:6d3a927dc16db11827018bcbc708e6ee7d4be7f577e5d0967e90a1b08b71e2e0
+    image: alextselegidis/easyappointments:1.6.1
     restart: unless-stopped
     ports:
       - ${EASYAPPOINTMENTS_PORT:-8080}:80
@@ -18,7 +18,7 @@ services:
       db:
         condition: service_healthy
   db:
-    image: mariadb:11.4@sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620
+    image: mariadb:11.4
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: easyappointments

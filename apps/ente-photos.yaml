@@ -2,7 +2,7 @@ name: Ente Photos
 slug: ente-photos
 category: Media
 type: compose
-image: ghcr.io/ente/server:latest@sha256:4dba9930b25f6595d17cb28c41c299a6238b803f0244f9027703436fb4fa8aff
+image: ghcr.io/ente/server:latest
 compose: stacks/ente-photos/docker-compose.yml
 description: >-
   End-to-end encrypted photo and video library with mobile backup, shared albums and web clients. Includes

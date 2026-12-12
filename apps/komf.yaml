@@ -2,7 +2,7 @@ name: Komf
 slug: komf
 category: Books & Documents
 type: compose
-image: sndxr/komf:latest@sha256:88111b8a3ca83ce17f341fc63c1908388015e5b33fd08b1baf0d1eeaa026e176
+image: sndxr/komf:latest
 compose: stacks/komf/docker-compose.yml
 description: >-
   Metadata fetcher for Komga and Kavita libraries. This template connects to an existing Komga server through

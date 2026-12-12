@@ -2,7 +2,7 @@ name: Zammad
 slug: zammad
 category: Communication
 type: compose
-image: ghcr.io/zammad/zammad:7.2.2-0024@sha256:a8a52e8b2f2f61a16da3f7f311690ced2a11799ffcf7078a31ce45c77ca81fdd
+image: ghcr.io/zammad/zammad:7.2.2-0024
 compose: stacks/zammad/docker-compose.yml
 description: >-
   Helpdesk for customer conversations, email tickets, teams and support workflows. Includes application

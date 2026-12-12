@@ -2,7 +2,7 @@ name: PdfDing
 slug: pdfding
 category: Books & Documents
 type: container
-image: mrmn/pdfding:latest@sha256:698654cb78e9b0f461cf5d63ed39a8a98306fd9ff30fd1578bdef7bb6056f913
+image: mrmn/pdfding:latest
 description: >-
   PDF library, viewer and editor with annotations, collections, sharing and reading progress. Uses persistent
   SQLite and media volumes. Public signup is disabled and the template expects HTTPS access.

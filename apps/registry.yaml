@@ -2,7 +2,7 @@ name: Registry
 slug: registry
 category: Development
 type: container
-image: registry:latest@sha256:38907510915c3f1604c7e83d6ab602ab3020d092f73bdaed8696773693ff768c
+image: registry:latest
 description: Docker image registry
 logo: https://portainer-io-assets.sfo2.digitaloceanspaces.com/logos/registry.png
 website: https://github.com/distribution/distribution

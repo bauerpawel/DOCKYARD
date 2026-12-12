@@ -1,6 +1,6 @@
 services:
   setup:
-    image: ghcr.io/warp-tech/warpgate:0.31.1@sha256:ad13a83d0d2c15113f31c9ea465bab2652985c2c59cbf9fc60042acd591066cf
+    image: ghcr.io/warp-tech/warpgate:0.31.1
     restart: 'no'
     command:
       - unattended-setup
@@ -20,7 +20,7 @@ services:
     volumes:
       - data:/data
   warpgate:
-    image: ghcr.io/warp-tech/warpgate:0.31.1@sha256:ad13a83d0d2c15113f31c9ea465bab2652985c2c59cbf9fc60042acd591066cf
+    image: ghcr.io/warp-tech/warpgate:0.31.1
     restart: unless-stopped
     depends_on:
       setup:

@@ -2,7 +2,7 @@ name: Vane
 slug: vane
 category: Productivity
 type: compose
-image: itzcrazykns1337/vane:v1.12.2@sha256:61f2bbf3386ff3df08911fb3de0e1893b04702a4d49ef13fbadbda937b47ab7c
+image: itzcrazykns1337/vane:v1.12.2
 compose: stacks/vane/docker-compose.yml
 description: >-
   AI answering engine, formerly Perplexica, that searches the web through its bundled SearXNG and answers

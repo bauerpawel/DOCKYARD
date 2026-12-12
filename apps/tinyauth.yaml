@@ -2,7 +2,7 @@ name: Tinyauth
 slug: tinyauth
 category: Security
 type: container
-image: ghcr.io/tinyauthapp/tinyauth:v5.2.0@sha256:220aa235c76393a73fece831d7ba967b8698d3907fd8e3c4c952f699c7b142a5
+image: ghcr.io/tinyauthapp/tinyauth:v5.2.0
 description: >-
   Authentication gateway for an existing reverse proxy, with local users, optional TOTP, OAuth, LDAP and
   OpenID Connect. Uses SQLite and persistent local keys. Proxy routing and forward-auth rules must be

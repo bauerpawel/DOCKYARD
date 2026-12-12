@@ -2,7 +2,7 @@ name: Fider
 slug: fider
 category: Communication
 type: compose
-image: getfider/fider:stable@sha256:d02293da74e0446cc890c9e1336b06a9575a5c264c52d115685333612b021e11
+image: getfider/fider:stable
 compose: stacks/fider/docker-compose.yml
 description: >-
   Customer feedback portal with feature suggestions, votes and discussion. Uses a private PostgreSQL database

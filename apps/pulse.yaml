@@ -2,7 +2,7 @@ name: Pulse
 slug: pulse
 category: Monitoring
 type: container
-image: rcourtman/pulse:6.6.0@sha256:b47b3fba6ce131a66c23f9a6b2f7b5beef9b6f40d463b362ba4d3833b45071cc
+image: rcourtman/pulse:6.6.0
 description: >-
   Infrastructure monitoring dashboard for Proxmox VE, PBS, Docker, Kubernetes and other supported systems,
   with alerts and history. This template installs the server and persistent data only; monitored systems

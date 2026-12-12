@@ -2,7 +2,7 @@ name: Erugo
 slug: erugo
 category: Cloud & Storage
 type: container
-image: wardy784/erugo:0.4.0@sha256:2a58268e8a178a73ca52aa70ff60402fd934b91dd4b162d50b73ea7affdbe013
+image: wardy784/erugo:0.4.0
 description: >-
   File-sharing platform in the style of WeTransfer: upload files, share links with optional passwords and
   expiry, request files from others with reverse shares and manage users, branding and storage limits. Uses

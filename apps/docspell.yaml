@@ -2,7 +2,7 @@ name: Docspell
 slug: docspell
 category: Books & Documents
 type: compose
-image: ghcr.io/docspell/restserver:latest@sha256:bc8f0c0e072726aca121f07b9f4519ea8360ee3e0a6464f4cd960d3260093826
+image: ghcr.io/docspell/restserver:latest
 compose: stacks/docspell/docker-compose.yml
 description: >-
   Organize scanned documents and email attachments with OCR, automatic metadata extraction and full-text

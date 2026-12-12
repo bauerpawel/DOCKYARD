@@ -1,6 +1,6 @@
 services:
   coturn:
-    image: coturn/coturn:4.19.2-r0@sha256:ccdbc51e6f072130b0fc9eebda21f8d026d0a25581746c52557e887818011a3f
+    image: coturn/coturn:4.19.2-r0
     restart: unless-stopped
     command:
       - -c

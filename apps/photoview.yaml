@@ -2,7 +2,7 @@ name: Photoview
 slug: photoview
 category: Media
 type: compose
-image: photoview/photoview:2.4.0@sha256:03fe7681ece6afcc49533fdaedec338fe6feacdb2211369161570769d55baeb2
+image: photoview/photoview:2.4.0
 compose: stacks/photoview/docker-compose.yml
 description: >-
   Photo gallery for an existing folder tree, with albums, timeline, map, face recognition and sharing links.

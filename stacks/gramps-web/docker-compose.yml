@@ -1,6 +1,6 @@
 services:
   grampsweb:
-    image: ghcr.io/gramps-project/grampsweb:26.11.3@sha256:bf672745c0428ec37f398f51a89e07a0dabe4f2abc1038fd0952e358ae0228a3
+    image: ghcr.io/gramps-project/grampsweb:26.11.3
     restart: unless-stopped
     depends_on:
       valkey:
@@ -24,7 +24,7 @@ services:
       - media:/app/media
       - tmp:/tmp
   celery:
-    image: ghcr.io/gramps-project/grampsweb:26.11.3@sha256:bf672745c0428ec37f398f51a89e07a0dabe4f2abc1038fd0952e358ae0228a3
+    image: ghcr.io/gramps-project/grampsweb:26.11.3
     restart: unless-stopped
     depends_on:
       - grampsweb
@@ -46,7 +46,7 @@ services:
       - media:/app/media
       - tmp:/tmp
   valkey:
-    image: valkey/valkey:9.1.3@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
+    image: valkey/valkey:9.1.3
     restart: unless-stopped
     volumes:
       - queue:/data

@@ -1,6 +1,6 @@
 services:
   anythingllm:
-    image: mintplexlabs/anythingllm:1.19.0@sha256:daf5a6ae9d363ed578e7d41e2d0668c7eaa604bd90b0ff27435f893b0906833e
+    image: mintplexlabs/anythingllm:1.19.0
     restart: unless-stopped
     entrypoint: ['/bin/bash', '-ec']
     command:

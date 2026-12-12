@@ -1,6 +1,6 @@
 services:
   auth-init:
-    image: httpd:2.4-alpine@sha256:070da7661f0be8a05430b2c125c0cde9e53176b4048c813024021969a0e3893c
+    image: httpd:2.4-alpine
     restart: 'no'
     entrypoint:
       - /bin/sh
@@ -16,7 +16,7 @@ services:
     volumes:
       - auth:/auth
   zot:
-    image: ghcr.io/project-zot/zot:latest@sha256:9d3de83ac2099e6f4843045b4c9b65b7e8baf40f92d28f54906dee9d4d390fd7
+    image: ghcr.io/project-zot/zot:latest
     restart: unless-stopped
     command:
       - serve

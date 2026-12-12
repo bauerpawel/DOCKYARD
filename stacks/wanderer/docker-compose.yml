@@ -1,6 +1,6 @@
 services:
   search:
-    image: getmeili/meilisearch:v1.36.0@sha256:203a0854738be101bfdada825ac3cbf95e5681bc849757b6bc199e4cfae98faa
+    image: getmeili/meilisearch:v1.36.0
     restart: unless-stopped
     environment:
       MEILI_MASTER_KEY: "${MEILI_MASTER_KEY:?Set MEILI_MASTER_KEY}"
@@ -13,7 +13,7 @@ services:
       timeout: 10s
       retries: 10
   db:
-    image: flomp/wanderer-db:v0.21.2@sha256:2f8d7f29c2a473dce8e84b1a33ac3a692a21238c39b6757fa0e0162542d85865
+    image: flomp/wanderer-db:v0.21.2
     restart: unless-stopped
     environment:
       MEILI_URL: http://search:7700
@@ -35,7 +35,7 @@ services:
       timeout: 10s
       retries: 10
   web:
-    image: flomp/wanderer-web:v0.21.2@sha256:849f63732d3e751f077c1567bda77aebc68c8b5691271cb418e10efbcf2f364f
+    image: flomp/wanderer-web:v0.21.2
     restart: unless-stopped
     ports:
       - "${WANDERER_PORT:-3000}:3000"

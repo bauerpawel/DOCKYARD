@@ -1,6 +1,6 @@
 services:
   espocrm:
-    image: espocrm/espocrm:10.1.4-apache@sha256:5f8fa9a708893b9fbfe55a778f24c952a6a73b94c97fb126eccd21aa936c878c
+    image: espocrm/espocrm:10.1.4-apache
     restart: unless-stopped
     depends_on:
       db:
@@ -19,7 +19,7 @@ services:
     volumes:
       - app:/var/www/html
   daemon:
-    image: espocrm/espocrm:10.1.4-apache@sha256:5f8fa9a708893b9fbfe55a778f24c952a6a73b94c97fb126eccd21aa936c878c
+    image: espocrm/espocrm:10.1.4-apache
     restart: unless-stopped
     depends_on:
       - espocrm
@@ -27,7 +27,7 @@ services:
     volumes:
       - app:/var/www/html
   db:
-    image: mariadb:11.8@sha256:c4124d1afa875e47f2892edf26b482fa54f796e2f342d3717a04ca091a22a9bd
+    image: mariadb:11.8
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: espocrm

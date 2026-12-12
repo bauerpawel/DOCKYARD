@@ -1,6 +1,6 @@
 services:
   local-deep-research:
-    image: localdeepresearch/local-deep-research:2.0.6@sha256:f234d87998cb71e5e321f10fc62466689b723b8ac09e3a93ed2e548c6c2d2c4e
+    image: localdeepresearch/local-deep-research:2.0.6
     restart: unless-stopped
     depends_on:
       searxng:
@@ -26,7 +26,7 @@ services:
     extra_hosts:
       - host.docker.internal:host-gateway
   searxng:
-    image: searxng/searxng:latest@sha256:287af61f1a13e86d02974fcde91a3413a9945788de38b61ffbc491d81a19bcc2
+    image: searxng/searxng:latest
     restart: unless-stopped
     volumes:
       - searxng:/etc/searxng

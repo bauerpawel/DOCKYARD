@@ -2,7 +2,7 @@ name: Dify
 slug: dify
 category: Development
 type: compose
-image: langgenius/dify-api:1.18.0@sha256:0120970fb4ea59aa328d63b7dda635cccc071efb8aae470cd07115a026dbffd3
+image: langgenius/dify-api:1.18.0
 compose: stacks/dify/docker-compose.yml
 description: >-
   Platform for AI applications, knowledge bases, workflows, tools and agents. Includes Dify 1.18.0 API,

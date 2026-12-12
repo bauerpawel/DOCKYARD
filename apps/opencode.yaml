@@ -2,7 +2,7 @@ name: OpenCode
 slug: opencode
 category: Development
 type: compose
-image: ghcr.io/anomalyco/opencode:2.4.5@sha256:43f16071bfdb76c734c30d9b93d56cbfd6702846f821ac28ada5d2dc386ba15a
+image: ghcr.io/anomalyco/opencode:2.4.5
 compose: stacks/opencode/docker-compose.yml
 description: >-
   Open-source AI coding agent that works with Claude, GPT, Gemini, local models and many other providers.

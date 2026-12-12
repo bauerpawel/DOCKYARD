@@ -2,7 +2,7 @@ name: Papra
 slug: papra
 category: Books & Documents
 type: container
-image: ghcr.io/papra-hq/papra:latest@sha256:d1f596a35332ad04d8a69d88a5e19bc82acd47f2bc2fe687dd2145b1ef5a8b19
+image: ghcr.io/papra-hq/papra:latest
 description: >-
   Document archive with full-text search, tags, organizations, ingestion rules and optional OCR integrations.
   This rootless single-container deployment persists its SQLite database and documents together.

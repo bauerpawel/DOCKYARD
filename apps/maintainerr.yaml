@@ -2,7 +2,7 @@ name: Maintainerr
 slug: maintainerr
 category: Media
 type: container
-image: ghcr.io/maintainerr/maintainerr:latest@sha256:33d86e5f03ed25204788b1e9cd9a2b3f0299cf49fae968220484b57008962399
+image: ghcr.io/maintainerr/maintainerr:latest
 description: >-
   Rule-based library maintenance for Plex, Jellyfin and Emby, with collections and integrations for removing
   media no longer needed. Keeps rules, settings and application data in /opt/data.

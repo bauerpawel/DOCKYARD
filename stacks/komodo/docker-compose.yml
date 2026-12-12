@@ -1,6 +1,6 @@
 services:
   mongo:
-    image: mongo:8.2.4@sha256:6f55a078e025aa29fea2826c82f67ff2f774b82efd816c4c30bbfe67904f0bb8
+    image: mongo:8.2.4
     restart: unless-stopped
     labels:
       komodo.skip: "true"
@@ -17,7 +17,7 @@ services:
       timeout: 10s
       retries: 10
   core:
-    image: ghcr.io/moghtech/komodo-core:2.3.4@sha256:91b2afd7b3bb2abea0ebd3046d65ec457eb1f3d505868d1d60cb0f8562490ef9
+    image: ghcr.io/moghtech/komodo-core:2.3.4
     init: true
     restart: unless-stopped
     ports:
@@ -43,7 +43,7 @@ services:
       mongo:
         condition: service_healthy
   periphery:
-    image: ghcr.io/moghtech/komodo-periphery:2.3.4@sha256:fb4b52961fcce7a31e3776930e422967b6640f653de876f59f26dea243e29beb
+    image: ghcr.io/moghtech/komodo-periphery:2.3.4
     init: true
     restart: unless-stopped
     environment:

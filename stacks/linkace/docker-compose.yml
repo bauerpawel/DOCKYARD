@@ -1,6 +1,6 @@
 services:
   app:
-    image: linkace/linkace:latest@sha256:7fad9fb69b421c7428bab8bc820cfd372df4da5f4ff06e9dd1149d20b3e4abd7
+    image: linkace/linkace:latest
     restart: unless-stopped
     environment:
       APP_KEY: ${APP_KEY:?Set APP_KEY}
@@ -29,7 +29,7 @@ services:
       meilisearch:
         condition: service_started
   db:
-    image: mariadb:11.4@sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620
+    image: mariadb:11.4
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: linkace
@@ -48,7 +48,7 @@ services:
       timeout: 5s
       retries: 20
   redis:
-    image: redis:8.6.4-alpine@sha256:2cc044fc5a07c9b701f8f1255a309ae9ad7856e694ac03513bf3648c01e40763
+    image: redis:8.6.4-alpine
     restart: unless-stopped
     command:
       - redis-server
@@ -69,7 +69,7 @@ services:
       timeout: 5s
       retries: 20
   meilisearch:
-    image: getmeili/meilisearch:v1.16@sha256:c0c45cb82a96221d7c855d1cc36ca04ff4b3ce6330fbd8df5ba82e86e632a053
+    image: getmeili/meilisearch:v1.16
     restart: unless-stopped
     environment:
       MEILI_ENV: production

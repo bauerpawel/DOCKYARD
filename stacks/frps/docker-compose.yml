@@ -1,6 +1,6 @@
 services:
   frps:
-    image: ghcr.io/fatedier/frps:v0.72.0@sha256:17abb20dd392557a44070d9726954630c0eb1f7a9bd6ead5ae9150d165179ea4
+    image: ghcr.io/fatedier/frps:v0.72.0
     restart: unless-stopped
     command:
       - -c

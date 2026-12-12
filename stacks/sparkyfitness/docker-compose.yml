@@ -1,6 +1,6 @@
 services:
   frontend:
-    image: codewithcj/sparkyfitness:latest@sha256:864b052f7cbbc522f5bea2b2696c3734ba79e873abf9f144cb261ad3bd3539e5
+    image: codewithcj/sparkyfitness:latest
     restart: unless-stopped
     ports:
       - ${SPARKYFITNESS_PORT:-3004}:80
@@ -13,7 +13,7 @@ services:
       server:
         condition: service_started
   server:
-    image: codewithcj/sparkyfitness_server:latest@sha256:375e0f2df6e8e4c54186cfe0cc6acdef6fcf02177314f287c8f037e29ce5d9f0
+    image: codewithcj/sparkyfitness_server:latest
     restart: unless-stopped
     environment:
       SPARKY_FITNESS_DB_HOST: db
@@ -38,7 +38,7 @@ services:
         condition: service_healthy
     stop_grace_period: 20s
   db:
-    image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+    image: postgres:18.6-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_DB: sparkyfitness

@@ -2,7 +2,7 @@ name: CyberChef
 slug: cyberchef
 category: Development
 type: container
-image: ghcr.io/gchq/cyberchef:latest@sha256:f04a39926344faf8e4cbbc8c92fb125d2b466f9be62db09aff23c7c406101a51
+image: ghcr.io/gchq/cyberchef:latest
 description: >-
   Browser-based toolbox for encoding, decoding, encryption, compression, hashing and data analysis. Recipes
   run in the browser and can be saved or shared. This static application needs no server database.

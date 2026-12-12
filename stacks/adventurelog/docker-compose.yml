@@ -1,7 +1,7 @@
 # PostGIS is required by AdventureLog; the upstream database image is amd64 only.
 services:
   app:
-    image: ghcr.io/seanmorley15/adventurelog:v0.13.1@sha256:67ff66e4a2b46b3ca4806a3ecb47cb71c42443ea2d88c18e1ea3dba3ae0d2cf5
+    image: ghcr.io/seanmorley15/adventurelog:v0.13.1
     restart: unless-stopped
     ports:
       - "${ADVENTURELOG_PORT:-8015}:80"
@@ -23,7 +23,7 @@ services:
       db:
         condition: service_healthy
   db:
-    image: postgis/postgis:16-3.5@sha256:94146ac37bc61e2322f88016056c5920729cb8c64c8542ed590af8fc2abdac07
+    image: postgis/postgis:16-3.5
     platform: linux/amd64
     restart: unless-stopped
     environment:

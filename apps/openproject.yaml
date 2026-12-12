@@ -2,7 +2,7 @@ name: OpenProject
 slug: openproject
 category: Productivity
 type: compose
-image: openproject/openproject:17.9.6-slim@sha256:817640f6637157903846ac79808fe0333b279ae6cddf3c57fe4bea6ff98b56d1
+image: openproject/openproject:17.9.6-slim
 compose: stacks/openproject/docker-compose.yml
 description: >-
   Project management with tasks, milestones, Gantt schedules, time tracking and collaborative editing.

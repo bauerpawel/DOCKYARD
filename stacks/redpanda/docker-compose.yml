@@ -1,6 +1,6 @@
 services:
   redpanda:
-    image: redpandadata/redpanda:v26.2.6@sha256:8b1076e0d61bfceb66594dc01536427ce0b529f8ead35fdab9763ab6085891ce
+    image: redpandadata/redpanda:v26.2.6
     restart: unless-stopped
     command:
       - redpanda
@@ -38,7 +38,7 @@ services:
       retries: 30
       start_period: 30s
   console:
-    image: redpandadata/console:latest@sha256:d72608f64c65a5631adca6c99b44d157cefb9edb0473ed58451f91affcfcfa1b
+    image: redpandadata/console:latest
     restart: unless-stopped
     environment:
       CONFIG_FILEPATH: /etc/console/config.yml

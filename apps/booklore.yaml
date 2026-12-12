@@ -2,7 +2,7 @@ name: BookLore
 slug: booklore
 category: Books & Documents
 type: compose
-image: ghcr.io/booklore-app/booklore:v2.4.0@sha256:f92dae443c38098bf8348742465f6f3b17b619cb8f0e5c2cf195dcdfbb88eaeb
+image: ghcr.io/booklore-app/booklore:v2.4.0
 compose: stacks/booklore/docker-compose.yml
 description: >-
   Multi-user ebook library with metadata management, a browser reader for EPUB/PDF/comics, OPDS and reader-device

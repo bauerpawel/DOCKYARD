@@ -2,7 +2,7 @@ name: Cal.diy / Cal.com
 slug: cal-diy
 category: Productivity
 type: compose
-image: calcom/cal.com:v5.6.19@sha256:751923ca75fed7a264b8f72ac737c45f67b7b224a9e492676a296ec4f07b958f
+image: calcom/cal.com:v5.6.19
 compose: stacks/cal-diy/docker-compose.yml
 description: >-
   Appointment scheduling with availability rules and calendar integrations. Uses the published Cal.com 5.6.19

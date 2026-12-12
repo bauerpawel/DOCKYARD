@@ -2,7 +2,7 @@ name: Langfuse
 slug: langfuse
 category: Development
 type: compose
-image: langfuse/langfuse:4.94.0@sha256:6a08d0f90e11e05149197117602735d9aaa98c30eeeb445bc1844538f499aa67
+image: langfuse/langfuse:4.94.0
 compose: stacks/langfuse/docker-compose.yml
 description: >-
   Open-source observability and evaluation platform for LLM applications and agents: traces, prompt management,

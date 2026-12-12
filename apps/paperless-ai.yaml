@@ -2,7 +2,7 @@ name: Paperless-AI
 slug: paperless-ai
 category: Books & Documents
 type: compose
-image: clusterzx/paperless-ai:latest@sha256:2b65888163fd59716f1c8285b31c5bd0b30c9c3c192c42b516688e3887d4ba60
+image: clusterzx/paperless-ai:latest
 compose: stacks/paperless-ai/docker-compose.yml
 description: >-
   AI-assisted document analysis, tagging and document search for an existing Paperless-ngx installation. The

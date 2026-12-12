@@ -1,6 +1,6 @@
 services:
   cleanuparr:
-    image: ghcr.io/cleanuparr/cleanuparr:latest@sha256:d0212e4c66bd0522e23c5e5da5d3006bd5ff0e0de1e3ecfcf892e039d55721e2
+    image: ghcr.io/cleanuparr/cleanuparr:latest
     restart: unless-stopped
     environment:
       PORT: '11011'

@@ -2,7 +2,7 @@ name: OwnTracks Recorder
 slug: owntracks-recorder
 category: Science & Learning
 type: compose
-image: owntracks/recorder:1.0.7@sha256:8d48df647eb280bb94668658b7fc7ad3b47b9a7307e252aaf63d4c3681c6deaf
+image: owntracks/recorder:1.0.7
 compose: stacks/owntracks-recorder/docker-compose.yml
 description: >-
   Private location history for the OwnTracks Android and iOS apps, with a map, tracks per day and a reverse

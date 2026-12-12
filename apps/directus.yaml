@@ -2,7 +2,7 @@ name: Directus
 slug: directus
 category: CMS
 type: compose
-image: directus/directus:12.6.0@sha256:5a475c31cf547da604b3ef1bd85097145825ca6aab8841dc784bb08eaa21681b
+image: directus/directus:12.6.0
 compose: stacks/directus/docker-compose.yml
 description: >-
   Data management studio and REST/GraphQL API over a private PostgreSQL database, with users, permissions,

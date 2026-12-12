@@ -2,7 +2,7 @@ name: Rybbit
 slug: rybbit
 category: Monitoring
 type: compose
-image: ghcr.io/rybbit-io/rybbit-backend:latest@sha256:e5fc900b59251f4e43f8caef600b0cfd26a63c7b1732e725900bf4ea2ab8a3d7
+image: ghcr.io/rybbit-io/rybbit-backend:latest
 compose: stacks/rybbit/docker-compose.yml
 description: >-
   Web and product analytics with events, funnels, dashboards and session replay. Includes PostgreSQL, ClickHouse,

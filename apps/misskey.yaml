@@ -2,7 +2,7 @@ name: Misskey
 slug: misskey
 category: Communication
 type: compose
-image: misskey/misskey:2026.11.1@sha256:681dc608791d36936895772ff255114d3ac3ea47e6bbea409d82113e92f9cfde
+image: misskey/misskey:2026.11.1
 compose: stacks/misskey/docker-compose.yml
 description: >-
   Federated social platform for the fediverse, with notes, reactions, custom emoji, drive, channels, antennas and

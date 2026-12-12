@@ -2,7 +2,7 @@ name: AdventureLog
 slug: adventurelog
 category: Productivity
 type: compose
-image: ghcr.io/seanmorley15/adventurelog:v0.13.1@sha256:67ff66e4a2b46b3ca4806a3ecb47cb71c42443ea2d88c18e1ea3dba3ae0d2cf5
+image: ghcr.io/seanmorley15/adventurelog:v0.13.1
 compose: stacks/adventurelog/docker-compose.yml
 description: >-
   Travel journal and trip planner with maps, visited places, photos and itineraries. Includes the combined

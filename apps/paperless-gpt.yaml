@@ -2,7 +2,7 @@ name: Paperless-GPT
 slug: paperless-gpt
 category: Books & Documents
 type: compose
-image: icereed/paperless-gpt:v0.31.0@sha256:d668941a829552cc0eddbc7c22506b3480dfbf61bd0d6eae881ad9fcfe2de70c
+image: icereed/paperless-gpt:v0.31.0
 compose: stacks/paperless-gpt/docker-compose.yml
 description: >-
   AI-assisted titles, tags and OCR for an existing Paperless-ngx installation. Uses an existing Ollama

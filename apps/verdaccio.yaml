@@ -2,7 +2,7 @@ name: Verdaccio
 slug: verdaccio
 category: Development
 type: container
-image: verdaccio/verdaccio:latest@sha256:c1b1b86154b43a4e1861bc7a4496d4977aa43c8bdb5db49b68445f8a9273729f
+image: verdaccio/verdaccio:latest
 description: >-
   Private npm registry with a web UI. Stores packages and the htpasswd account file in /verdaccio/storage.
   Anonymous clients can read packages, and missing packages are proxied from registry.npmjs.org. Publishing

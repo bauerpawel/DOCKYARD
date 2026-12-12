@@ -3,8 +3,8 @@
 These thirteen entries add local Compose stacks for local LLM servers, a GPU
 cluster manager, fine-tuning, graph and vector retrieval, research and
 transcription workspaces, a presentation generator, a coding-agent UI and an AI
-workflow builder. All application and companion images are pinned to reviewed
-SHA-256 digests. SurfSense and the Text Generation Web UI image provide AMD64
+workflow builder. All application and companion images are referenced by
+reviewed tags. SurfSense and the Text Generation Web UI image provide AMD64
 manifests only; every other image provides AMD64 and ARM64 manifests. Registry
 manifests, image configurations, official website titles, logos and
 documentation links were checked on 2026-12-10. No Docker engine was available

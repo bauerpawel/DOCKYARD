@@ -2,7 +2,7 @@ name: MediaMTX
 slug: mediamtx
 category: Media
 type: compose
-image: bluenviron/mediamtx:1@sha256:59e43552f3be43695b70c19424dc2a42fcec18075f88d91561a24ac5d70a586c
+image: bluenviron/mediamtx:1
 compose: stacks/mediamtx/docker-compose.yml
 description: >-
   Media relay/server for RTSP, RTMP, HLS and WebRTC. Uses separate publisher and viewer credentials and TCP-only

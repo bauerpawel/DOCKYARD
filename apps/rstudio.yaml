@@ -2,7 +2,7 @@ name: RStudio Server
 slug: rstudio
 category: Science & Learning
 type: container
-image: rocker/rstudio:4.6.2@sha256:ab667f419a10edc60f95da38149644d6f9eea266216b51dcce1d4df9e36dfcd6
+image: rocker/rstudio:4.6.2
 description: >-
   RStudio IDE for R in the browser, from the Rocker project's versioned image with R, the tidyverse installers
   and system libraries for building packages. Sign-in uses the rstudio account and the password from the template.

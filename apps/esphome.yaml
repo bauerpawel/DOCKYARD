@@ -2,7 +2,7 @@ name: ESPHome
 slug: esphome
 category: Automation
 type: container
-image: ghcr.io/esphome/esphome:2026.10.1@sha256:eab8cd6b4f51077c3883af4cedc058280ddc34a94f3b2ffee23e9d2cd5f1db64
+image: ghcr.io/esphome/esphome:2026.10.1
 description: >-
   ESPHome Device Builder for configuring, compiling and updating microcontroller firmware from a browser.
   Persists device YAML, secrets and build data in /config. This bridge-network template supports fixed-IP

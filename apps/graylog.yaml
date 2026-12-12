@@ -2,7 +2,7 @@ name: Graylog
 slug: graylog
 category: Monitoring
 type: compose
-image: graylog/graylog:7.2.3@sha256:6aa8a8f968b1599118c8d0a11cff39ed0863b93b228ff27811466a46d56ad77a
+image: graylog/graylog:7.2.3
 compose: stacks/graylog/docker-compose.yml
 description: >-
   Centralized log management: collects syslog, GELF, Beats and other inputs, then searches, parses, alerts

@@ -2,7 +2,7 @@
 # Based on netbird v0.82.0 infrastructure_files/getting-started.sh.
 services:
   server:
-    image: netbirdio/netbird-server:0.82.0@sha256:7b5b53b2dc8bc25639f791cf72d47cf86911894ff3f8a97cb79bab9be958109c
+    image: netbirdio/netbird-server:0.82.0
     restart: unless-stopped
     command: [--config, /etc/netbird/config.yaml]
     ports:
@@ -14,7 +14,7 @@ services:
         target: /etc/netbird/config.yaml
     networks: [backend]
   dashboard:
-    image: netbirdio/dashboard:v2.34.0@sha256:b435b54f6a74428a0443b4b768356b2978fecf1460ac25bfb1d348569dfdda01
+    image: netbirdio/dashboard:v2.34.0
     restart: unless-stopped
     environment:
       NETBIRD_MGMT_API_ENDPOINT: "https://${NETBIRD_DOMAIN:?Set NETBIRD_DOMAIN}"
@@ -30,7 +30,7 @@ services:
       LETSENCRYPT_DOMAIN: none
     networks: [backend]
   caddy:
-    image: caddy:2.11.2-alpine@sha256:834468128c7696cec0ceea6172f7d692daf645ae51983ca76e39da54a97c570d
+    image: caddy:2.11.2-alpine
     restart: unless-stopped
     ports:
       - "80:80"

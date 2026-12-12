@@ -1,6 +1,6 @@
 services:
   openclaw-init:
-    image: ghcr.io/openclaw/openclaw:2026.12.4@sha256:390647b005178da03112c382fcfc93a8fac82b3f08603ba13de32b717bdb4cf9
+    image: ghcr.io/openclaw/openclaw:2026.12.4
     restart: 'no'
     entrypoint:
       - sh
@@ -29,7 +29,7 @@ services:
     security_opt:
       - no-new-privileges:true
   openclaw-gateway:
-    image: ghcr.io/openclaw/openclaw:2026.12.4@sha256:390647b005178da03112c382fcfc93a8fac82b3f08603ba13de32b717bdb4cf9
+    image: ghcr.io/openclaw/openclaw:2026.12.4
     restart: unless-stopped
     depends_on:
       openclaw-init:

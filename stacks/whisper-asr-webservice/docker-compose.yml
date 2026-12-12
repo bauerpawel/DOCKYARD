@@ -1,6 +1,6 @@
 services:
   whisper-asr:
-    image: onerahmet/openai-whisper-asr-webservice:v1.11.0@sha256:ee1be3f75828d009517d1f27be2a6a52d0ca5e8e9f6a0d75ed65fd492fa25810
+    image: onerahmet/openai-whisper-asr-webservice:v1.11.0
     restart: unless-stopped
     environment:
       ASR_ENGINE: ${WHISPER_ASR_ENGINE:-faster_whisper}

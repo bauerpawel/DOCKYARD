@@ -2,7 +2,7 @@ name: OpenChamber
 slug: openchamber
 category: Development
 type: compose
-image: ghcr.io/openchamber/openchamber:2.9.1@sha256:6fb04258916fb483d51e3365c4da23722b4e15a693cc2069926e6d1ca8404872
+image: ghcr.io/openchamber/openchamber:2.9.1
 compose: stacks/openchamber/docker-compose.yml
 description: >-
   Web interface for the OpenCode AI coding agent: chat sessions with diffs, a file browser, a terminal, Git operations

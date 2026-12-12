@@ -2,7 +2,7 @@ name: SonarQube Community Build
 slug: sonarqube
 category: Development
 type: compose
-image: sonarqube:community@sha256:f95aaa9016dd4e92c7d70691167a6d96dbb5d8acffd61eba1cb4335d364a7840
+image: sonarqube:community
 compose: stacks/sonarqube/docker-compose.yml
 description: >-
   Code-quality and security analysis server with a private PostgreSQL 18 database. Includes persistent analysis
