@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+    image: postgres:18.6-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_USER: typebot
@@ -16,7 +16,7 @@ services:
       timeout: 5s
       retries: 30
   redis:
-    image: redis:8.6-alpine@sha256:f4ed7d6732f9a5dcc6b64e2b347860b9f329334bfd4839a672f78cd981a8bba6
+    image: redis:8.6-alpine
     restart: unless-stopped
     command:
       - redis-server
@@ -37,7 +37,7 @@ services:
       timeout: 5s
       retries: 30
   builder:
-    image: baptistearno/typebot-builder:latest@sha256:9b277e31c84773f49a07ef2d48c90dc83b01cabeaeef6eb1c43005264d194fdd
+    image: baptistearno/typebot-builder:latest
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://typebot:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/typebot
@@ -72,7 +72,7 @@ services:
       retries: 30
       start_period: 60s
   viewer:
-    image: baptistearno/typebot-viewer:latest@sha256:1fba8b9a165c196af09c652e44feef01f6948204261d956cf7b545b2acd24425
+    image: baptistearno/typebot-viewer:latest
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://typebot:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/typebot

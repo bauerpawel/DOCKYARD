@@ -1,6 +1,6 @@
 services:
   lyrion:
-    image: lmscommunity/lyrionmusicserver:latest@sha256:f7bb1d01d54c7eae0f382414491a5b98290014f0e9877b2cbb7484e0538ce1a4
+    image: lmscommunity/lyrionmusicserver:latest
     restart: unless-stopped
     environment:
       PUID: ${PUID:-1000}

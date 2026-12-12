@@ -1,6 +1,6 @@
 services:
   profilarr:
-    image: ghcr.io/dictionarry-hub/profilarr:latest@sha256:352e42dec74ecfd68d13bb198fbc6d9346e3a8c55003026e1814e59319a2176d
+    image: ghcr.io/dictionarry-hub/profilarr:latest
     restart: unless-stopped
     environment:
       ORIGIN: ${ORIGIN:?Set ORIGIN}
@@ -17,7 +17,7 @@ services:
       parser:
         condition: service_started
   parser:
-    image: ghcr.io/dictionarry-hub/profilarr-parser:latest@sha256:234084df7037e76b98c66f5ab220dc0d10ef8f34145ded57b9af257f057bdda6
+    image: ghcr.io/dictionarry-hub/profilarr-parser:latest
     restart: unless-stopped
 volumes:
   config: {}

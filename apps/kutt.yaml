@@ -2,7 +2,7 @@ name: Kutt
 slug: kutt
 category: Utilities
 type: container
-image: kutt/kutt:v3.2.6@sha256:fa3d24a89b04e0feb542ed7d3c77993d58dbcc1406e5291a369595d543886146
+image: kutt/kutt:v3.2.6
 description: >-
   URL shortener with custom aliases, expiring and password-protected links, visit statistics, an admin page and
   an API. Uses an SQLite database in a volume, so no separate database service is needed. Public registration

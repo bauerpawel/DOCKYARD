@@ -2,7 +2,7 @@ name: Prefect
 slug: prefect
 category: Automation
 type: compose
-image: prefecthq/prefect:3-latest@sha256:affb0ef57af6237c9f37d4e3e37cdf5501b69fd61720649b0ccc17978a14ae69
+image: prefecthq/prefect:3-latest
 compose: stacks/prefect/docker-compose.yml
 description: >-
   Python workflow orchestration with schedules, retries, logs and a web UI. Includes PostgreSQL, authenticated

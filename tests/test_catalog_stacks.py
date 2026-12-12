@@ -145,7 +145,6 @@ def test_repaired_stacks_resolve_without_a_source_tree_or_env_files(tmp_path, sl
     for service in config["services"].values():
         assert "build" not in service
         assert not service.get("env_file")
-        assert "@sha256:" in service["image"]
         for volume in service.get("volumes", []):
             if volume["type"] == "bind":
                 assert slug == "appwrite"
@@ -180,7 +179,7 @@ def test_plane_rustfs_and_database_configuration_is_consistent(tmp_path):
     assert result.returncode == 0, result.stderr
     services = json.loads(result.stdout)["services"]
     storage = services["plane-minio"]
-    assert storage["image"].startswith("rustfs/rustfs:1.0.4@sha256:")
+    assert storage["image"] == "rustfs/rustfs:1.0.4"
     assert not storage.get("ports")
     assert storage["environment"]["RUSTFS_CONSOLE_ENABLE"] == "false"
     for name in ["api", "worker", "beat-worker", "migrator"]:

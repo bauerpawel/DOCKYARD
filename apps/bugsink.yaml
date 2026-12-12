@@ -2,7 +2,7 @@ name: Bugsink
 slug: bugsink
 category: Development
 type: compose
-image: bugsink/bugsink:2.6.2@sha256:a013fe0da745b753d65f9816020d36f91620e6d1c62ac22d82463b3a6ec2d71e
+image: bugsink/bugsink:2.6.2
 compose: stacks/bugsink/docker-compose.yml
 description: >-
   Self-hosted application error tracking with event grouping, stack traces, project dashboards and Sentry

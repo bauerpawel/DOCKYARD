@@ -2,7 +2,7 @@ name: SGLang
 slug: sglang
 category: Development
 type: compose
-image: lmsysorg/sglang:v1.0.0@sha256:02dea624d027bf1ecd8bbab4638b7c8481f8bb90a882c5b187e609c6b7110c97
+image: lmsysorg/sglang:v1.0.0
 compose: stacks/sglang/docker-compose.yml
 description: >-
   High-performance serving framework for LLMs and vision-language models with an OpenAI-compatible API, RadixAttention

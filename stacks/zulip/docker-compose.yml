@@ -1,6 +1,6 @@
 services:
   database:
-    image: zulip/zulip-postgresql:14@sha256:e71ba8616fa42cdc1b248f51263d9290c29681cb8c1992eb9b498af0bb656b29
+    image: zulip/zulip-postgresql:14
     restart: unless-stopped
     environment:
       POSTGRES_DB: zulip
@@ -16,7 +16,7 @@ services:
       timeout: 5s
       retries: 30
   memcached:
-    image: memcached:alpine@sha256:6a089e37cbb8acd75c80c6c0667fe57ec54db68782fb1b3afb1d0eb265e50070
+    image: memcached:alpine
     restart: unless-stopped
     command:
       - sh
@@ -31,7 +31,7 @@ services:
       MEMCACHED_SASL_PWDB: /home/memcache/memcached-sasl-db
       MEMCACHED_PASSWORD: ${MEMCACHED_PASSWORD:?Set MEMCACHED_PASSWORD}
   rabbitmq:
-    image: rabbitmq:4.2@sha256:97f4d5e14f7c59e585554b9e90c3dec2c7bb6b249792fa54f7e7cf56b6582203
+    image: rabbitmq:4.2
     restart: unless-stopped
     environment:
       RABBITMQ_DEFAULT_USER: zulip
@@ -48,7 +48,7 @@ services:
       timeout: 10s
       retries: 30
   redis:
-    image: redis:8.6-alpine@sha256:f4ed7d6732f9a5dcc6b64e2b347860b9f329334bfd4839a672f78cd981a8bba6
+    image: redis:8.6-alpine
     restart: unless-stopped
     command:
       - redis-server
@@ -69,7 +69,7 @@ services:
       timeout: 5s
       retries: 30
   zulip:
-    image: ghcr.io/zulip/zulip-server:12.3-0@sha256:76a1ecc4ba5470869d9609ef1ec16497b410189918b2daba85862183a59aa275
+    image: ghcr.io/zulip/zulip-server:12.3-0
     restart: unless-stopped
     environment:
       SECRETS_postgres_password: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}

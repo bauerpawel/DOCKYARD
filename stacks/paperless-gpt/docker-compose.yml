@@ -1,6 +1,6 @@
 services:
   paperless-gpt:
-    image: icereed/paperless-gpt:v0.31.0@sha256:d668941a829552cc0eddbc7c22506b3480dfbf61bd0d6eae881ad9fcfe2de70c
+    image: icereed/paperless-gpt:v0.31.0
     restart: unless-stopped
     ports:
       - "127.0.0.1:${PAPERLESS_GPT_PORT:-8087}:8080"

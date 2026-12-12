@@ -2,7 +2,7 @@ name: DumbDrop
 slug: dumbdrop
 category: Cloud & Storage
 type: container
-image: dumbwareio/dumbdrop:latest@sha256:8a377413d4e041410ec734deb1ad085caa3adfeebeab0f6f342272d234b86e52
+image: dumbwareio/dumbdrop:latest
 description: >-
   Simple drag-and-drop file upload page that saves files into a persistent server directory. Includes file-size
   limits and PIN protection. This template keeps public file listing and deletion disabled.

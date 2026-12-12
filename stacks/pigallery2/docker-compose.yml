@@ -1,6 +1,6 @@
 services:
   pigallery2:
-    image: bpatrik/pigallery2:3.8.0@sha256:b11ecc74cd97f6b3f42a6f1591685305267fa42f41fae326254c73a88194470d
+    image: bpatrik/pigallery2:3.8.0
     restart: unless-stopped
     environment:
       NODE_ENV: production

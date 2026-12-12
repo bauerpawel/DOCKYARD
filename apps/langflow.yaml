@@ -2,7 +2,7 @@ name: Langflow
 slug: langflow
 category: Automation
 type: compose
-image: langflowai/langflow:1.13.5@sha256:9d27b8a0020b9220185abf1d521213616d0aef8fae6cc79dafbcd0fa93fead9e
+image: langflowai/langflow:1.13.5
 compose: stacks/langflow/docker-compose.yml
 description: >-
   Visual builder for AI agents, RAG pipelines and MCP servers with a drag-and-drop flow editor, Python components

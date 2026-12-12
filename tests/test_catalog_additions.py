@@ -459,7 +459,7 @@ def test_missing_batch_reuses_postgresql_except_for_required_vector_extension(ad
         assert "database:/var/lib/postgresql" in database["volumes"]
     for slug in ["affine", "formbricks"]:
         database = yaml.safe_load((ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))["services"]["db"]
-        assert database["image"].startswith("pgvector/pgvector:pg18-bookworm@sha256:")
+        assert database["image"] == "pgvector/pgvector:pg18-bookworm"
         assert "pgvector" in additions[slug]["description"]
         assert not database.get("ports")
 
@@ -529,7 +529,7 @@ def test_graph_flags_telemetry_and_podcasts_reuse_private_catalog_postgres(addit
     assert pinepods["valkey"]["image"] == additions["valkey"]["image"]
     assert not pinepods["valkey"].get("ports")
     teslamate = yaml.safe_load((ROOT / additions["teslamate"]["compose"]).read_text(encoding="utf-8"))["services"]
-    assert teslamate["grafana"]["image"].startswith("teslamate/grafana:latest@sha256:")
+    assert teslamate["grafana"]["image"] == "teslamate/grafana:latest"
     assert teslamate["mosquitto"]["command"] == "mosquitto -c /mosquitto-no-auth.conf"
     assert not teslamate["mosquitto"].get("ports")
 
@@ -577,7 +577,7 @@ def test_infrastructure_postgresql_storage_and_private_databases(additions):
         assert "database:/var/lib/postgresql" in services["db"]["volumes"]
         assert not services["db"].get("ports")
         if slug == "chatwoot":
-            assert services["db"]["image"].startswith("pgvector/pgvector:pg18-bookworm@sha256:")
+            assert services["db"]["image"] == "pgvector/pgvector:pg18-bookworm"
         else:
             assert services["db"]["image"] == additions["postgresql"]["image"]
     for slug in ["phpipam", "glpi", "erpnext"]:
@@ -681,7 +681,6 @@ def test_mcp_deployments_resolve_with_the_real_compose_parser(tmp_path, addition
     for service in parsed["services"].values():
         assert "build" not in service
         assert not service.get("env_file")
-        assert "@sha256:" in service["image"]
     for name, config in parsed.get("configs", {}).items():
         assert "file" not in config
         if slug not in {"formbricks", "zammad", "dify", "llama-swap", "txtai"}:
@@ -1635,7 +1634,7 @@ def test_openclaw_runs_the_pinned_image_onboards_once_and_keeps_the_gateway_loca
     services = resolved_stack(tmp_path, additions, "openclaw")["services"]
     assert set(services) == {"openclaw-init", "openclaw-gateway"}
     for service in services.values():
-        assert service["image"] == app["image"] and "@sha256:" in service["image"]
+        assert service["image"] == app["image"]
         assert "build" not in service
         assert {"NET_RAW", "NET_ADMIN"} <= set(service["cap_drop"])
         assert service["environment"]["OPENCLAW_GATEWAY_TOKEN"] == env_for(app)["OPENCLAW_GATEWAY_TOKEN"]
@@ -1655,7 +1654,7 @@ def test_openclaw_runs_the_pinned_image_onboards_once_and_keeps_the_gateway_loca
 
 def test_portainer_agent_host_control_requires_approval(additions, mcp_results):
     app = additions["portainer-agent"]
-    assert app["type"] == "container" and app["image"].startswith("portainer/agent:2.45.4@sha256:")
+    assert app["type"] == "container" and app["image"] == "portainer/agent:2.45.4"
     assert {(volume["bind"], volume["container"]) for volume in app["volumes"]} == {
         ("/var/run/docker.sock", "/var/run/docker.sock"), ("/var/lib/docker/volumes", "/var/lib/docker/volumes"),
         ("/", "/host")}
@@ -1696,7 +1695,6 @@ def test_ersatztv_batch_reuses_catalog_services_and_keeps_web_ports_local(additi
               ("signoz", "4317:4317/tcp"), ("signoz", "4318:4318/tcp")}
     for slug, services in stacks.items():
         for name, service in services.items():
-            assert "@sha256:" in service["image"], (slug, name)
             for port in service.get("ports", []):
                 assert port.startswith("127.0.0.1:") or (slug, port) in public, (slug, name, port)
     assert stacks["keystone"]["keystone"]["network_mode"] == "host" and "ports" not in stacks["keystone"]["keystone"]
@@ -1852,7 +1850,6 @@ def test_ai_batch_reuses_catalog_services_and_keeps_ports_local(additions):
         assert stacks[slug][service]["image"] == value, (slug, service)
     for slug, services in stacks.items():
         for name, service in services.items():
-            assert "@sha256:" in service["image"], (slug, name)
             assert "build" not in service and "privileged" not in service, (slug, name)
             assert "/var/run/docker.sock" not in str(service.get("volumes", [])), (slug, name)
             for port in service.get("ports", []):
@@ -1981,7 +1978,6 @@ def test_local_llm_batch_reuses_catalog_services_and_keeps_ports_local(additions
         assert stacks[slug][service]["image"] == value, (slug, service)
     for slug, services in stacks.items():
         for name, service in services.items():
-            assert "@sha256:" in service["image"], (slug, name)
             for key in ["build", "privileged", "cap_add", "devices", "network_mode", "ipc", "pid"]:
                 assert key not in service, (slug, name, key)
             assert "docker.sock" not in str(service.get("volumes", [])), (slug, name)

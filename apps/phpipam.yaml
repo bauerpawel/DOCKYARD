@@ -2,7 +2,7 @@ name: phpIPAM
 slug: phpipam
 category: Networking
 type: compose
-image: phpipam/phpipam-www:latest@sha256:a0fc25d7c805b254b40be8449cf0bd703c15f81a20be28be005d40efdc10d7c9
+image: phpipam/phpipam-www:latest
 compose: stacks/phpipam/docker-compose.yml
 description: >-
   IP address, subnet and VLAN management with a web frontend, scheduled discovery worker and private MariaDB

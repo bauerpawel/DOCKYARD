@@ -1,6 +1,6 @@
 services:
   tuwunel:
-    image: jevolk/tuwunel:v2.1.0@sha256:d63ce59869f341c09ee89e3a4e355147b18488f9293cc78bc9ab14ff2036f2b5
+    image: jevolk/tuwunel:v2.1.0
     restart: unless-stopped
     stop_grace_period: 30m
     environment:

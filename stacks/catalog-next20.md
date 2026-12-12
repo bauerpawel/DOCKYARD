@@ -1,8 +1,8 @@
 # Setup for the next twenty applications
 
 These entries add Readeck through GlitchTip to the catalog. Three are single-container
-templates; seventeen use local, self-contained Compose files. Every image is pinned by
-digest, including companion services. No external stackfile or build context is needed.
+templates; seventeen use local, self-contained Compose files. Every image, including
+companion services, is referenced by tag. No external stackfile or build context is needed.
 
 Supply the environment fields shown by Portainer before deploying. In a local Docker
 deployment, put those values in a private `.env` and use the selected stackfile:

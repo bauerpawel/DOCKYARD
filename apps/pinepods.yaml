@@ -2,7 +2,7 @@ name: PinePods
 slug: pinepods
 category: Media
 type: compose
-image: madeofpendletonwool/pinepods:latest@sha256:a0463a3a2d7762ba198f94c6aee8856feb0393594792ad0466ae4c170e4bb86c
+image: madeofpendletonwool/pinepods:latest
 compose: stacks/pinepods/docker-compose.yml
 description: >-
   Podcast library and player. Includes a private PostgreSQL 18 database using the same pinned image as

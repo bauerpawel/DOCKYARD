@@ -1,6 +1,6 @@
 # Rocket.Chat–MediaWiki setup guide
 
-These twenty templates use published images pinned to reviewed SHA-256 digests.
+These twenty templates use published images referenced by reviewed tags.
 Registry manifests, official website titles, logos and documentation links were
 checked on 2026-11-26. Rundeck's image requires Linux AMD64; the remaining
 application images provide AMD64 and ARM64 manifests. No Docker engine was

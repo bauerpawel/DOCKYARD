@@ -1,6 +1,6 @@
 services:
   web:
-    image: ghcr.io/jitsi/web:stable-11248-2@sha256:212b46259b7e27625b30d93fa3571deb6b4cae92068d2d1fd820e2fe0bc0b556
+    image: ghcr.io/jitsi/web:stable-11248-2
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -36,7 +36,7 @@ services:
     ports:
       - ${JITSI_HTTP_PORT:-8880}:8000
   prosody:
-    image: ghcr.io/jitsi/prosody:stable-11248-2@sha256:47a2ac616f9f9daef0513be7561fce75beee7e1ec02c5980fe01cb13cdd4a0a8
+    image: ghcr.io/jitsi/prosody:stable-11248-2
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -69,7 +69,7 @@ services:
         aliases:
           - xmpp.meet.jitsi
   jicofo:
-    image: ghcr.io/jitsi/jicofo:stable-11248-2@sha256:cedbfcc5efd987b10a027c941929581ee2a18a846ad11830d83efe8c646b47bd
+    image: ghcr.io/jitsi/jicofo:stable-11248-2
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -95,7 +95,7 @@ services:
     networks:
       - meet.jitsi
   jvb:
-    image: ghcr.io/jitsi/jvb:stable-11248-2@sha256:fbee39d421aad572f7050bce15a89c07f524ae01e590c62939b2d6235fdb15ef
+    image: ghcr.io/jitsi/jvb:stable-11248-2
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -122,7 +122,7 @@ services:
     ports:
       - ${JITSI_MEDIA_PORT:-10000}:${JITSI_MEDIA_PORT:-10000}/udp
   volume-init:
-    image: alpine:3.23.4@sha256:5b10f432ef3da1b8d4c7eb6c487f2f5a8f096bc91145e68878dd4a5019afde11
+    image: alpine:3.23.4
     restart: 'no'
     network_mode: none
     command:

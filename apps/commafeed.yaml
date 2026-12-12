@@ -2,7 +2,7 @@ name: CommaFeed
 slug: commafeed
 category: Books & Documents
 type: container
-image: athou/commafeed:7.4.1-h2@sha256:59b59cf87cc2ab4501dfbd05079db77b0e0a3454bd17974fb733431d866223ee
+image: athou/commafeed:7.4.1-h2
 description: >-
   Self-hosted RSS reader inspired by Google Reader, with folders, filters, keyboard shortcuts, OPML import/export
   and mobile-client APIs. Uses the official H2 image with an embedded database and persistent data volume.

@@ -2,7 +2,7 @@ name: Radicale
 slug: radicale
 category: Productivity
 type: compose
-image: tomsquest/docker-radicale:3.9.2.0@sha256:cc586f75ec709d45d15dfbf20e53bab99e85ee5a4d7beafc7bbf852b2f07a2da
+image: tomsquest/docker-radicale:3.9.2.0
 compose: stacks/radicale/docker-compose.yml
 description: >-
   Lightweight CalDAV and CardDAV server for calendars, contacts and task lists. Stores collections as plain files

@@ -2,7 +2,7 @@ name: Snipe-IT
 slug: snipe-it
 category: Business & Finance
 type: compose
-image: snipe/snipe-it:v8.8.3@sha256:eb6d78c1bdae46d15177b149fcc14d7cd795d9f6c17e53dc4d87e04da9653218
+image: snipe/snipe-it:v8.8.3
 compose: stacks/snipe-it/docker-compose.yml
 description: >-
   IT asset and license management with equipment assignments, check-in/check-out history and inventory

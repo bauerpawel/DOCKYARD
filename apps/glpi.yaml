@@ -2,7 +2,7 @@ name: GLPI
 slug: glpi
 category: Business & Finance
 type: compose
-image: glpi/glpi:latest@sha256:f1a08a72afa579393e8bda76edbe9adad00591b5a2228d7953cadc7f04e221be
+image: glpi/glpi:latest
 compose: stacks/glpi/docker-compose.yml
 description: >-
   IT service management with helpdesk tickets, asset inventory and administrative workflows. Uses the official

@@ -2,7 +2,7 @@ name: Sim
 slug: sim
 category: Automation
 type: compose
-image: ghcr.io/simstudioai/simstudio:v0.9.79@sha256:519394a4b8f8b7c181e057db0e6e10bcb2c331b5bd3d1c3a355f0df379403381
+image: ghcr.io/simstudioai/simstudio:v0.9.79
 compose: stacks/sim/docker-compose.yml
 description: >-
   Visual builder for AI agent workflows: connect LLM blocks, tools, knowledge bases with vector search, APIs and

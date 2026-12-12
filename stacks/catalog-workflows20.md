@@ -1,6 +1,6 @@
 # Spoolman–Temporal setup guide
 
-These twenty templates use published images pinned to reviewed SHA-256 digests.
+These twenty templates use published images referenced by reviewed tags.
 Registry manifests, image startup metadata, official website titles and logo
 content were checked on 2026-11-04. Cal.diy's compatibility image and the Taiga
 application images require Linux AMD64. The remaining application images provide

@@ -2,7 +2,7 @@ name: Crawl4AI
 slug: crawl4ai
 category: Development
 type: compose
-image: unclecode/crawl4ai:0.9.6@sha256:4603d7c4d69769673dfa1214fa9abbcac2a874d4d9af07d784782af528b65c68
+image: unclecode/crawl4ai:0.9.6
 compose: stacks/crawl4ai/docker-compose.yml
 description: >-
   Web crawler and scraper for LLMs and agents: renders pages with a headless browser and returns clean Markdown,

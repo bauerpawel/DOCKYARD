@@ -1,7 +1,7 @@
 # Klipper/Moonraker/Mainsail configuration using the pi-hosted service layout and documented image interfaces.
 services:
   klipper:
-    image: mkuf/klipper:latest@sha256:9be2ac3900f3e0290ad0ab84d757114e4a511b36a619c9263fbc6ab5309a51db
+    image: mkuf/klipper:latest
     hostname: klipper
     restart: unless-stopped
     devices:
@@ -12,7 +12,7 @@ services:
     - printer_run:/opt/printer_data/run
     - gcodes:/opt/printer_data/gcodes
   moonraker:
-    image: mkuf/moonraker:latest@sha256:d51e5b827b54fee81f60ce59932862f803d3f8c4c6cd4394166da7f93710caea
+    image: mkuf/moonraker:latest
     hostname: moonraker
     restart: unless-stopped
     ports:
@@ -23,7 +23,7 @@ services:
     - printer_run:/opt/printer_data/run
     - gcodes:/opt/printer_data/gcodes
   mainsail:
-    image: ghcr.io/mainsail-crew/mainsail:edge@sha256:b7fa941ae8e07f3a51ba6a662dd0296bb18710dc05c67b6428201f54f6f06b52
+    image: ghcr.io/mainsail-crew/mainsail:edge
     restart: unless-stopped
     ports:
     - ${KLIPPER_WEB_PORT:-4070}:80

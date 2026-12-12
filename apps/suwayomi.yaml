@@ -2,7 +2,7 @@ name: Suwayomi
 slug: suwayomi
 category: Books & Documents
 type: container
-image: ghcr.io/suwayomi/suwayomi-server:stable@sha256:1fac27c387dc2ea9949e1a01ad7f6d6de9d72d3988338a95476748e5c45c4582
+image: ghcr.io/suwayomi/suwayomi-server:stable
 description: >-
   Manga library, downloader and reader. The downloads volume is listed before the Tachidesk data volume
   because the image requires that order. The web UI listens on port 4567. Extensions are installed in

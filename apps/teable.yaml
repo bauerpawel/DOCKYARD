@@ -2,7 +2,7 @@ name: Teable Community
 slug: teable
 category: Productivity
 type: compose
-image: ghcr.io/teableio/teable-community:latest@sha256:b14f386a22849d61706ef12fb2d2b3d055948da9f662142b76c0db81c8546b7a
+image: ghcr.io/teableio/teable-community:latest
 compose: stacks/teable/docker-compose.yml
 description: >-
   Collaborative no-code database with a spreadsheet interface, linked records, views and APIs. Uses the

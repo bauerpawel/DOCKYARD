@@ -2,7 +2,7 @@ name: go2rtc
 slug: go2rtc
 category: Media
 type: compose
-image: alexxit/go2rtc:1.10.0@sha256:1908d097d1747e52abc5d17b337869d8bc7c3929938b7d26606550b23287752f
+image: alexxit/go2rtc:1.10.0
 compose: stacks/go2rtc/docker-compose.yml
 description: >-
   Camera streaming gateway that takes RTSP, ONVIF, HomeKit, WebRTC, RTMP, HTTP and many vendor streams and

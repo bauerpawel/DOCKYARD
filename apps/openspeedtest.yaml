@@ -2,7 +2,7 @@ name: OpenSpeedTest
 slug: openspeedtest
 category: Networking
 type: container
-image: openspeedtest/latest:latest@sha256:1127de0693c36bcf8c297c73d09891df8ec243680d027a6b6fab13fa0954ff46
+image: openspeedtest/latest:latest
 description: >-
   Browser-based upload, download and latency tests between a client and your own server. Useful for checking
   LAN, Wi-Fi or remote access performance. Uses a single unprivileged web-server image and needs no database

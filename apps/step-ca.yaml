@@ -2,7 +2,7 @@ name: step-ca
 slug: step-ca
 category: Security
 type: container
-image: smallstep/step-ca:latest@sha256:a2b17872915c193259b75a5474c398326f41bd199f0842093e52cf4182bc8270
+image: smallstep/step-ca:latest
 description: >-
   Private X.509 certificate authority with encrypted CA keys and a persistent certificate database. Automatically
   initializes a new CA on the first start. Clients must explicitly trust this private CA; issued certificates

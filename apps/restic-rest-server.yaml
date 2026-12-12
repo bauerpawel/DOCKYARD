@@ -2,7 +2,7 @@ name: Restic REST Server
 slug: restic-rest-server
 category: Cloud & Storage
 type: container
-image: restic/rest-server:0.15.0@sha256:5922067eb6f1ed8a632bc56101677ab4968a3b88a28806423e95ebb5eeecdebb
+image: restic/rest-server:0.15.0
 description: >-
   HTTP backend for restic backups, faster and simpler than SFTP. Stores repositories in /data and requires
   HTTP basic authentication from an htpasswd file kept in the same volume. The default options give each user a

@@ -2,7 +2,7 @@ name: Apache Answer
 slug: apache-answer
 category: Communication
 type: container
-image: apache/answer:latest@sha256:5ff4b4757366f74c4afaed6244b4da5c91c5b3eb1f58c68c8faecd3a456b89af
+image: apache/answer:latest
 description: >-
   Question-and-answer platform for communities and internal knowledge sharing, with questions, answers, tags
   and moderation. The single-container template uses SQLite and stores installation settings and database

@@ -2,7 +2,7 @@ name: Grist
 slug: grist
 category: Productivity
 type: container
-image: gristlabs/grist-oss:1.7.22@sha256:40d2c0ce0c29b2aa1ec1dcf9652ec26a13a8f2b4b44116733bcede428afd27dc
+image: gristlabs/grist-oss:1.7.22
 description: >-
   Relational spreadsheets with formulas, linked tables, forms and configurable views for personal or team
   records. Uses the open-source Community image and persistent local storage. No external database is

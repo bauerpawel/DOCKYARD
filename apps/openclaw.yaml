@@ -2,7 +2,7 @@ name: OpenClaw
 slug: openclaw
 category: Automation
 type: compose
-image: ghcr.io/openclaw/openclaw:2026.12.4@sha256:390647b005178da03112c382fcfc93a8fac82b3f08603ba13de32b717bdb4cf9
+image: ghcr.io/openclaw/openclaw:2026.12.4
 compose: stacks/openclaw/docker-compose.yml
 description: >-
   Self-hosted personal AI assistant gateway. Connects model providers to messaging channels such as WhatsApp,

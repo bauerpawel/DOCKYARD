@@ -2,7 +2,7 @@ name: Hoppscotch
 slug: hoppscotch
 category: Development
 type: compose
-image: hoppscotch/hoppscotch:latest@sha256:b4ba7d797fc84f66d55160645453d58620d79490743ae5c74016b20b2516ff9c
+image: hoppscotch/hoppscotch:latest
 compose: stacks/hoppscotch/docker-compose.yml
 description: >-
   Self-hosted Community Edition API client with request collections, workspaces and REST/GraphQL tools. Includes

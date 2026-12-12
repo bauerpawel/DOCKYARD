@@ -2,7 +2,7 @@ name: Zoraxy
 slug: zoraxy
 category: Networking
 type: compose
-image: zoraxydocker/zoraxy:latest@sha256:c64ed57e10631d8f7482ce1ed6b337e653052a05646bd5dd77b009dcf0ae786d
+image: zoraxydocker/zoraxy:latest
 compose: stacks/zoraxy/docker-compose.yml
 description: >-
   HTTP reverse proxy with a web management UI, TLS certificate management and HTTP/3 support. This template

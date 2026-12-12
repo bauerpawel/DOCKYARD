@@ -2,7 +2,7 @@ name: Speakr
 slug: speakr
 category: Productivity
 type: compose
-image: learnedmachine/speakr:0.12.0-lite@sha256:6e2e55c4965a58fcd1de429a3781eb8087709b02fe7c0b992fb658e39045dcde
+image: learnedmachine/speakr:0.12.0-lite
 compose: stacks/speakr/docker-compose.yml
 description: >-
   Self-hosted transcription of meetings and voice notes: records or uploads audio, transcribes it through an OpenAI-compatible

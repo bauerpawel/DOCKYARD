@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+    image: postgres:18.6-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_USER: prefect
@@ -16,7 +16,7 @@ services:
       timeout: 5s
       retries: 30
   redis:
-    image: redis:8.6-alpine@sha256:f4ed7d6732f9a5dcc6b64e2b347860b9f329334bfd4839a672f78cd981a8bba6
+    image: redis:8.6-alpine
     restart: unless-stopped
     command:
       - redis-server
@@ -37,7 +37,7 @@ services:
       timeout: 5s
       retries: 30
   server:
-    image: prefecthq/prefect:3-latest@sha256:affb0ef57af6237c9f37d4e3e37cdf5501b69fd61720649b0ccc17978a14ae69
+    image: prefecthq/prefect:3-latest
     restart: unless-stopped
     command:
       - prefect
@@ -74,7 +74,7 @@ services:
       retries: 30
       start_period: 60s
   services:
-    image: prefecthq/prefect:3-latest@sha256:affb0ef57af6237c9f37d4e3e37cdf5501b69fd61720649b0ccc17978a14ae69
+    image: prefecthq/prefect:3-latest
     restart: unless-stopped
     command:
       - prefect
@@ -93,7 +93,7 @@ services:
       server:
         condition: service_healthy
   worker:
-    image: prefecthq/prefect:3-latest@sha256:affb0ef57af6237c9f37d4e3e37cdf5501b69fd61720649b0ccc17978a14ae69
+    image: prefecthq/prefect:3-latest
     restart: unless-stopped
     command:
       - prefect

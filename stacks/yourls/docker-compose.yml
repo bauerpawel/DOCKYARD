@@ -1,6 +1,6 @@
 services:
   yourls:
-    image: yourls:1.10.6-apache@sha256:9da74a9e9fa2becdc59f8b2dca57c4f1485b1b999d81975a58171444f2a02489
+    image: yourls:1.10.6-apache
     restart: unless-stopped
     ports:
       - ${YOURLS_PORT:-8085}:80
@@ -19,7 +19,7 @@ services:
       db:
         condition: service_healthy
   db:
-    image: mariadb:11.4@sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620
+    image: mariadb:11.4
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: yourls

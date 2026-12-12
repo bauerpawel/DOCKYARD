@@ -1,6 +1,6 @@
 services:
   growthbook:
-    image: growthbook/growthbook:5.2.1@sha256:0da8afcb9ed92d8e09abca3ea9d9531e29b7e39b0bccba03d9a3d4cc47f1f60d
+    image: growthbook/growthbook:5.2.1
     restart: unless-stopped
     depends_on:
       mongo:
@@ -17,7 +17,7 @@ services:
     volumes:
       - uploads:/usr/local/src/app/packages/back-end/uploads
   mongo:
-    image: mongo:8.0@sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01
+    image: mongo:8.0
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: root

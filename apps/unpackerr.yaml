@@ -2,7 +2,7 @@ name: Unpackerr
 slug: unpackerr
 category: Downloaders
 type: compose
-image: golift/unpackerr:latest@sha256:fc8b69571033f197d4db5cf22a573acb3bb891c9f8033431b9a1fcf679ca3e9c
+image: golift/unpackerr:latest
 compose: stacks/unpackerr/docker-compose.yml
 description: >-
   Extracts completed downloads for Sonarr, Radarr, Lidarr and Readarr. Runs as PUID:PGID and reads the

@@ -1,6 +1,6 @@
 services:
   router-db:
-    image: oxidized/oxidized:0.38.1@sha256:bc73a214316c18ab50a3021a34ab99eb72eb9845e13f0e7513f459546d411fc6
+    image: oxidized/oxidized:0.38.1
     restart: 'no'
     user: root
     entrypoint:
@@ -18,7 +18,7 @@ services:
     volumes:
       - data:/home/oxidized/.config/oxidized
   oxidized:
-    image: oxidized/oxidized:0.38.1@sha256:bc73a214316c18ab50a3021a34ab99eb72eb9845e13f0e7513f459546d411fc6
+    image: oxidized/oxidized:0.38.1
     restart: unless-stopped
     depends_on:
       router-db:

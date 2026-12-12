@@ -2,7 +2,7 @@ name: OliveTin
 slug: olivetin
 category: Automation
 type: compose
-image: ghcr.io/olivetin/olivetin:latest@sha256:74e9364a1915ede4547361b7571b0a83c031bd16d71ea55264e7a28db9029aec
+image: ghcr.io/olivetin/olivetin:latest
 compose: stacks/olivetin/docker-compose.yml
 description: >-
   Web buttons for predefined shell commands. Includes a harmless container-clock example in an inline configuration.

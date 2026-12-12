@@ -1,6 +1,6 @@
 services:
   komf:
-    image: sndxr/komf:latest@sha256:88111b8a3ca83ce17f341fc63c1908388015e5b33fd08b1baf0d1eeaa026e176
+    image: sndxr/komf:latest
     restart: unless-stopped
     environment:
       KOMF_KOMGA_BASE_URI: ${KOMF_KOMGA_BASE_URI:?Set KOMF_KOMGA_BASE_URI}

@@ -2,7 +2,7 @@ name: NocoBase
 slug: nocobase
 category: Development
 type: compose
-image: nocobase/nocobase:2.2.37-full@sha256:4d219e0965c3f36b35d94da301188455a8aa18a70eb92f6a99eeea16f9b04298
+image: nocobase/nocobase:2.2.37-full
 compose: stacks/nocobase/docker-compose.yml
 description: >-
   Data-model-driven no-code platform for business applications, forms, permissions and workflows. Includes

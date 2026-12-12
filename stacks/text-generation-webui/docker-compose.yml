@@ -1,6 +1,6 @@
 services:
   text-generation-webui:
-    image: atinoda/text-generation-webui:default-cpu-v4.8@sha256:2b0ed7669a95f0daef6f42eb3cca9e0a9377cf81274522bb4254d90909a867dd
+    image: atinoda/text-generation-webui:default-cpu-v4.8
     restart: unless-stopped
     init: true
     environment:

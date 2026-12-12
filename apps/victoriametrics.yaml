@@ -2,7 +2,7 @@ name: VictoriaMetrics
 slug: victoriametrics
 category: Monitoring
 type: compose
-image: victoriametrics/victoria-metrics:latest@sha256:f60dc268b54ecf87f6e09d740c2b732838aa9193090cc741417c9f6386a130df
+image: victoriametrics/victoria-metrics:latest
 compose: stacks/victoriametrics/docker-compose.yml
 description: >-
   Single-node time-series database with Prometheus-compatible ingestion/query interfaces and the built-in

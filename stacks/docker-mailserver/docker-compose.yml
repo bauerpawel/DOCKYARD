@@ -1,6 +1,6 @@
 services:
   account-init:
-    image: mailserver/docker-mailserver:17.0.0@sha256:95c253916e477c3dcd5caadf182978489f40cfdb29d694ca2bc6a0b51915bbe2
+    image: mailserver/docker-mailserver:17.0.0
     restart: "no"
     environment:
       DMS_ADMIN_EMAIL: ${DMS_ADMIN_EMAIL:?Set DMS_ADMIN_EMAIL}
@@ -13,7 +13,7 @@ services:
         if [ -s /tmp/docker-mailserver/postfix-accounts.cf ]; then echo 'Mail accounts already exist';
         else setup email add "$$DMS_ADMIN_EMAIL" "$$DMS_ADMIN_PASSWORD"; fi
   mailserver:
-    image: mailserver/docker-mailserver:17.0.0@sha256:95c253916e477c3dcd5caadf182978489f40cfdb29d694ca2bc6a0b51915bbe2
+    image: mailserver/docker-mailserver:17.0.0
     restart: unless-stopped
     hostname: ${DMS_HOSTNAME:?Set DMS_HOSTNAME}
     stop_grace_period: 1m

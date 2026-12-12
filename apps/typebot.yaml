@@ -2,7 +2,7 @@ name: Typebot
 slug: typebot
 category: Automation
 type: compose
-image: baptistearno/typebot-builder:latest@sha256:9b277e31c84773f49a07ef2d48c90dc83b01cabeaeef6eb1c43005264d194fdd
+image: baptistearno/typebot-builder:latest
 compose: stacks/typebot/docker-compose.yml
 description: >-
   Visual builder and viewer for conversational forms and chatbots. Includes PostgreSQL and Redis, with email

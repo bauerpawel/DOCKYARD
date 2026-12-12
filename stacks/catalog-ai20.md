@@ -2,7 +2,7 @@
 
 These twenty new entries add local Compose stacks for AI agents, local LLM
 servers, speech, video and document AI. All application and companion images
-are pinned to reviewed SHA-256 digests and provide AMD64 and ARM64 manifests.
+are referenced by reviewed tags and provide AMD64 and ARM64 manifests.
 Registry manifests, image configurations, official website titles, logos and
 documentation links were checked on 2026-12-08. No Docker engine was available
 during verification: checks cover the generated feed, PHP MCP plans, the Docker

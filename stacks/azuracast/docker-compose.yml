@@ -1,6 +1,6 @@
 services:
   azuracast:
-    image: ghcr.io/azuracast/azuracast:0.24.1@sha256:ed517bef827c9f074370d48f61d1cbba5bb05f40dd04b46b031ec107443583a2
+    image: ghcr.io/azuracast/azuracast:0.24.1
     restart: unless-stopped
     environment:
       APPLICATION_ENV: production

@@ -2,7 +2,7 @@ name: Roundcube
 slug: roundcube
 category: Communication
 type: container
-image: roundcube/roundcubemail:latest-apache@sha256:e440257796672b039072bfb09c678984141559f8ff0ddff804bf21e7261d2b65
+image: roundcube/roundcubemail:latest-apache
 description: >-
   Browser-based IMAP mail client with an Apache web server and persistent SQLite account metadata. Connects
   to existing IMAP/SMTP servers; it does not host mailboxes or deliver mail by itself.

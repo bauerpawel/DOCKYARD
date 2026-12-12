@@ -2,7 +2,7 @@ name: Grafana Loki
 slug: grafana-loki
 category: Monitoring
 type: compose
-image: grafana/loki:3.7.10@sha256:b43c257ccfc925d4a50b8717cac61a3b51df8c48d01847936057e5c4075a24a7
+image: grafana/loki:3.7.10
 compose: stacks/grafana-loki/docker-compose.yml
 description: >-
   Log aggregation with a single-binary Loki on local filesystem storage and a Grafana instance provisioned with

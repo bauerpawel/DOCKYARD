@@ -1,6 +1,6 @@
 services:
   users-init:
-    image: tomsquest/docker-radicale:3.9.2.0@sha256:cc586f75ec709d45d15dfbf20e53bab99e85ee5a4d7beafc7bbf852b2f07a2da
+    image: tomsquest/docker-radicale:3.9.2.0
     restart: "no"
     environment:
       RADICALE_USER: ${RADICALE_USER:-admin}
@@ -18,7 +18,7 @@ services:
             os.chown(path, 2999, 2999)
             path.chmod(0o640)
   radicale:
-    image: tomsquest/docker-radicale:3.9.2.0@sha256:cc586f75ec709d45d15dfbf20e53bab99e85ee5a4d7beafc7bbf852b2f07a2da
+    image: tomsquest/docker-radicale:3.9.2.0
     restart: unless-stopped
     depends_on:
       users-init:

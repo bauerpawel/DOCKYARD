@@ -1,6 +1,6 @@
 services:
   kafka:
-    image: apache/kafka:4.4.0@sha256:833b867a9585a141da455dc2b57431c65cbccb27f11c91f694444cca9f777e0f
+    image: apache/kafka:4.4.0
     restart: unless-stopped
     hostname: kafka
     environment:
@@ -25,7 +25,7 @@ services:
     volumes:
       - data:/var/lib/kafka/data
   kafka-ui:
-    image: kafbat/kafka-ui:v1.5.1@sha256:c0585fdfed6a9b8adedc3b0965113d4a84f292d61e58a2c7dcc603394defb7d1
+    image: kafbat/kafka-ui:v1.5.1
     restart: unless-stopped
     depends_on:
       - kafka

@@ -1,6 +1,6 @@
 services:
   setup:
-    image: akaunting/akaunting:3.3.2@sha256:cb5e1bd2993657ed9c99bfeea76a105c43f7718372d1709c8becdb879bc35e98
+    image: akaunting/akaunting:3.3.2
     restart: 'no'
     depends_on:
       db:
@@ -35,7 +35,7 @@ services:
     volumes:
       - data:/var/www/html
   akaunting:
-    image: akaunting/akaunting:3.3.2@sha256:cb5e1bd2993657ed9c99bfeea76a105c43f7718372d1709c8becdb879bc35e98
+    image: akaunting/akaunting:3.3.2
     restart: unless-stopped
     depends_on:
       setup:
@@ -56,7 +56,7 @@ services:
     volumes:
       - data:/var/www/html
   db:
-    image: mariadb:11.8@sha256:c4124d1afa875e47f2892edf26b482fa54f796e2f342d3717a04ca091a22a9bd
+    image: mariadb:11.8
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: akaunting

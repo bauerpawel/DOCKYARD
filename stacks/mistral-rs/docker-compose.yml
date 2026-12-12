@@ -1,6 +1,6 @@
 services:
   mistral-rs:
-    image: ghcr.io/ericlbuehler/mistral.rs:cpu-0.9.5@sha256:aec36c75207e094d6ab6a86d35697268141b96ffcbd0fb980440fd3001d8e0e6
+    image: ghcr.io/ericlbuehler/mistral.rs:cpu-0.9.5
     restart: unless-stopped
     command:
       - serve

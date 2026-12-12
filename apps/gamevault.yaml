@@ -2,7 +2,7 @@ name: GameVault
 slug: gamevault
 category: Gaming
 type: compose
-image: phalcode/gamevault-backend:latest@sha256:87999b98d686b3297ddd7abde51f42dd2fa30b987f0cf050a42403a398711199
+image: phalcode/gamevault-backend:latest
 compose: stacks/gamevault/docker-compose.yml
 description: >-
   Self-hosted library for your DRM-free game installers with metadata, a web UI and desktop clients. Includes

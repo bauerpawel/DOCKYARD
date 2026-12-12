@@ -2,7 +2,7 @@ name: RSSHub
 slug: rsshub
 category: Utilities
 type: container
-image: diygod/rsshub:latest@sha256:2704bc6925532260daebc438fda55315688c9de6fb34dd791e6855871c06f324
+image: diygod/rsshub:latest
 description: >-
   Generates RSS feeds from supported websites, publications and online services that do not expose useful
   feeds themselves. Uses in-memory caching. Routes that require a headless browser, cookies or provider

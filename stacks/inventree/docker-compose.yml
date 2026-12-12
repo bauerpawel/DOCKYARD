@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+    image: postgres:18.6-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_USER: inventree
@@ -15,7 +15,7 @@ services:
       timeout: 5s
       retries: 10
   valkey:
-    image: valkey/valkey:9.1.3@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
+    image: valkey/valkey:9.1.3
     restart: unless-stopped
     command: [valkey-server, --save, "", --appendonly, "no"]
     healthcheck:
@@ -24,7 +24,7 @@ services:
       timeout: 5s
       retries: 10
   server:
-    image: inventree/inventree:1.7.4@sha256:0b7a1b433fcdc0459f92ea0526bf5ae3dd147d498a5afce5397611b7cebd5104
+    image: inventree/inventree:1.7.4
     restart: unless-stopped
     depends_on:
       db:
@@ -62,7 +62,7 @@ services:
       retries: 10
       start_period: 120s
   worker:
-    image: inventree/inventree:1.7.4@sha256:0b7a1b433fcdc0459f92ea0526bf5ae3dd147d498a5afce5397611b7cebd5104
+    image: inventree/inventree:1.7.4
     restart: unless-stopped
     command: invoke worker
     depends_on:
@@ -84,7 +84,7 @@ services:
     volumes:
       - data:/home/inventree/data
   proxy:
-    image: caddy:2.11.2-alpine@sha256:834468128c7696cec0ceea6172f7d692daf645ae51983ca76e39da54a97c570d
+    image: caddy:2.11.2-alpine
     restart: unless-stopped
     depends_on:
       server:

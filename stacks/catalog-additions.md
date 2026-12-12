@@ -1,6 +1,6 @@
 # Catalog additions: setup and dependencies
 
-These thirty entries use registry-verified images pinned by tag and SHA-256 digest.
+These thirty entries use registry-verified images referenced by tag.
 Verification date: 2026-10-30. Descriptions, environment help and deployment notes
 live in `apps/<slug>.yaml` and are regenerated into the feed. These templates create
 new installations; they do not migrate existing databases or application data.
@@ -11,7 +11,7 @@ The [PostgreSQL template](../apps/postgresql.yaml), Metabase, Warracker, Spliit 
 Firefly III, Zipline, Bugsink and Keycloak use exactly the same image:
 
 ```text
-postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+postgres:18.6-bookworm
 ```
 
 Each stack includes its own PostgreSQL service, credentials and named volume.
@@ -92,8 +92,8 @@ Komodo FerretDB option is a separate setup for unsupported hardware.
 | [Docling Serve](https://github.com/docling-project/docling-serve) | Official CPU-only image and local conversion engine | Set `DOCLING_SERVE_API_KEY`; API clients use `X-Api-Key` on `:5001`. `/docs` is publicly readable; demo UI is disabled. The image/model artifacts need substantial disk space and memory. Results are temporary, so the client must store them. No GPU, Ollama or queue service is required. |
 | [Keycloak](https://www.keycloak.org/server/containers) | Production-mode server and private PostgreSQL | Set public HTTPS hostname URL, database password, bootstrap administrator password and trusted proxy addresses. Backend binds to `127.0.0.1:8089`; configure an HTTPS reverse proxy to reach it. Trusted addresses must match the proxy source seen inside the container. Create a permanent administrator after initial login. Management port 9000 stays private. |
 
-All images above are pinned to registry-verified digests, including the private
-database services. The new PostgreSQL stacks use the same image and PostgreSQL 18
+All images above, including the private database services, use registry-verified
+tags. The new PostgreSQL stacks use the same image and PostgreSQL 18
 volume layout as the standalone entry. Snipe-IT uses its supported MariaDB stack
 instead. No external stackfiles, source builds or separate `.env` files are
 required by these local Compose templates; supply the described variables in

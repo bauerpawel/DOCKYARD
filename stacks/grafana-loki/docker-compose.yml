@@ -1,6 +1,6 @@
 services:
   loki:
-    image: grafana/loki:3.7.10@sha256:b43c257ccfc925d4a50b8717cac61a3b51df8c48d01847936057e5c4075a24a7
+    image: grafana/loki:3.7.10
     restart: unless-stopped
     command: [-config.file=/etc/loki/dockyard.yaml]
     configs:
@@ -11,7 +11,7 @@ services:
     volumes:
       - loki:/loki
   grafana:
-    image: grafana/grafana:13.0.14@sha256:5b9445edbd1a35e7a09a4c5688e03f2138d3f8a1b1b70619707d35dc4388a1bb
+    image: grafana/grafana:13.0.14
     restart: unless-stopped
     depends_on:
       - loki

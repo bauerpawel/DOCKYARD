@@ -2,7 +2,7 @@ name: OpenObserve
 slug: openobserve
 category: Monitoring
 type: container
-image: public.ecr.aws/zinclabs/openobserve:v1.1.2@sha256:4a154849432f75c4fb024de32fe34163c02406c905dab22bf8d213d2e3386392
+image: public.ecr.aws/zinclabs/openobserve:v1.1.2
 description: >-
   Centralized logs, metrics, traces, dashboards and alerting. This single-server deployment keeps its
   metadata and captured data on local persistent storage. Collection agents and application instrumentation

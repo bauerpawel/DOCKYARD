@@ -2,7 +2,7 @@ name: SnappyMail
 slug: snappymail
 category: Communication
 type: container
-image: djmaze/snappymail:v3.1.4-1@sha256:13006205801c5f3e365738265f69289f9e8eb68870e17cd08859396c3c9fc341
+image: djmaze/snappymail:v3.1.4-1
 description: >-
   Lightweight webmail client for existing IMAP and SMTP servers, with PGP, Sieve filters, contacts and a mobile
   layout. Stores settings, domain configuration and the generated admin password in /var/lib/snappymail; mail

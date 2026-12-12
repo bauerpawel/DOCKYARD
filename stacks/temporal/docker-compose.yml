@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+    image: postgres:18.6-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_USER: temporal
@@ -19,7 +19,7 @@ services:
       - source: visibility-db
         target: /docker-entrypoint-initdb.d/01-visibility.sql
   schema:
-    image: temporalio/admin-tools:latest@sha256:4a95866efba29d7e17ab012df5232795e8b0ad0f7d5f9d1ec4df321f7792a754
+    image: temporalio/admin-tools:latest
     restart: 'no'
     entrypoint:
       - /bin/sh
@@ -41,7 +41,7 @@ services:
       db:
         condition: service_healthy
   temporal:
-    image: temporalio/server:latest@sha256:7bf69188a6232fea14869b9cef3d94aa82a1601d99517f7e86c71f22da4e0670
+    image: temporalio/server:latest
     restart: unless-stopped
     environment:
       DB: postgres12
@@ -71,7 +71,7 @@ services:
       start_period: 30s
       retries: 60
   namespace:
-    image: temporalio/admin-tools:latest@sha256:4a95866efba29d7e17ab012df5232795e8b0ad0f7d5f9d1ec4df321f7792a754
+    image: temporalio/admin-tools:latest
     restart: 'no'
     entrypoint:
       - /bin/sh
@@ -91,7 +91,7 @@ services:
       temporal:
         condition: service_healthy
   ui:
-    image: temporalio/ui:latest@sha256:d36185e811d0ce1720b8d3ca4d9ac4dac504b67181e9b5e3d3ca72b2294f3590
+    image: temporalio/ui:latest
     restart: unless-stopped
     environment:
       TEMPORAL_ADDRESS: temporal:7233

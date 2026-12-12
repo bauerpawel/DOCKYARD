@@ -2,7 +2,7 @@ name: Windmill
 slug: windmill
 category: Development
 type: compose
-image: ghcr.io/windmill-labs/windmill:main@sha256:bc1a4c9af16831a11054cf70c100d55d6ffe16145649e3dae684492f609b8831
+image: ghcr.io/windmill-labs/windmill:main
 compose: stacks/windmill/docker-compose.yml
 description: >-
   Code-based automation platform that turns scripts into workflows, forms, APIs and internal tools. Includes

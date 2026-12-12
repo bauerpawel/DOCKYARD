@@ -2,7 +2,7 @@ name: QuestDB
 slug: questdb
 category: Database
 type: container
-image: questdb/questdb:10.1.0@sha256:3b11dc5f77aa299c7c9191b10cf50124c9e97663ce93bc50df5040374e87efc9
+image: questdb/questdb:10.1.0
 description: >-
   SQL time-series database for telemetry, measurements and event ingestion. Includes a web console and PostgreSQL
   wire interface. Both interfaces use the supplied credentials; unauthenticated InfluxDB TCP ingestion is

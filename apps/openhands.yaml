@@ -2,7 +2,7 @@ name: OpenHands
 slug: openhands
 category: Development
 type: compose
-image: ghcr.io/openhands/agent-canvas:1.51.0@sha256:e1867ef627d57a54c109d2b24d50578aea06c1c0f32c70672b8d1d4081e19943
+image: ghcr.io/openhands/agent-canvas:1.51.0
 compose: stacks/openhands/docker-compose.yml
 description: >-
   Open-source AI coding agent platform. Agent Canvas runs the web UI, the agent server and the automation

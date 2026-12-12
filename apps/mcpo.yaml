@@ -2,7 +2,7 @@ name: mcpo
 slug: mcpo
 category: Development
 type: compose
-image: ghcr.io/open-webui/mcpo:v0.0.22@sha256:5852ff21811c633bacc5ec56f38a5ccd02ffd9b885cc714d6924fa8f9c48346e
+image: ghcr.io/open-webui/mcpo:v0.0.22
 compose: stacks/mcpo/docker-compose.yml
 description: >-
   MCP-to-OpenAPI proxy from the Open WebUI project: exposes the tools of MCP servers (stdio, SSE or streamable

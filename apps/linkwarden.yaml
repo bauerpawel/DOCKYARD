@@ -2,7 +2,7 @@ name: Linkwarden
 slug: linkwarden
 category: Productivity
 type: compose
-image: ghcr.io/linkwarden/linkwarden:v2.16.3@sha256:0664c28a039bda8ffa6663389e8536b2fc717219e329f85b83faca7efed3b144
+image: ghcr.io/linkwarden/linkwarden:v2.16.3
 compose: stacks/linkwarden/docker-compose.yml
 description: >-
   Collaborative bookmark manager with collections, page preservation, reading and annotations. Includes

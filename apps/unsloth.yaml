@@ -2,7 +2,7 @@ name: Unsloth Studio
 slug: unsloth
 category: Development
 type: compose
-image: unsloth/unsloth:v0.1.931-beta@sha256:2b3b40b6da3d547aa5acaffc73ca1b8e0f21ba3833941488ad05cda4810148ee
+image: unsloth/unsloth:v0.1.931-beta
 compose: stacks/unsloth/docker-compose.yml
 description: >-
   Web studio for fine-tuning and running open models: LoRA and full fine-tuning with Unsloth's faster training stack,

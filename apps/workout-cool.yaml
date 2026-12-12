@@ -2,7 +2,7 @@ name: Workout.cool
 slug: workout-cool
 category: Productivity
 type: compose
-image: ghcr.io/snouzy/workout-cool:latest@sha256:f0cdfcef359557bb35472ac06f6dd7f314f68e7d763be15370218ff463275839
+image: ghcr.io/snouzy/workout-cool:latest
 compose: stacks/workout-cool/docker-compose.yml
 description: >-
   Workout planning and progress tracker with an exercise library and a private PostgreSQL database. Uses the

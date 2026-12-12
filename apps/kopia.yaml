@@ -2,7 +2,7 @@ name: Kopia
 slug: kopia
 category: Cloud & Storage
 type: container
-image: kopia/kopia:0.23.1@sha256:89fd95ee2942880ca00eae964266958a394421ddbdf69bca62e38afc55f5900e
+image: kopia/kopia:0.23.1
 description: >-
   Encrypted, deduplicated backups with snapshot schedules, retention policies and a web repository manager.
   The source directory /srv/dockyard/kopia/source is mounted read-only from the host. Uses persistent

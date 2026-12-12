@@ -1,7 +1,7 @@
 # Setup for Dockhand through Cleanuparr
 
 This batch adds twenty applications: eighteen local Compose stacks and two container
-templates. Application and companion images are pinned by SHA-256 digest. No source
+templates. Application and companion images are referenced by tag. No source
 build or external Compose repository is needed. Checkmk's reviewed image is AMD64-only;
 the other application images have AMD64 and ARM64 manifests.
 

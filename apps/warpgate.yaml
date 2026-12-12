@@ -2,7 +2,7 @@ name: Warpgate
 slug: warpgate
 category: Remote Access
 type: compose
-image: ghcr.io/warp-tech/warpgate:0.31.1@sha256:ad13a83d0d2c15113f31c9ea465bab2652985c2c59cbf9fc60042acd591066cf
+image: ghcr.io/warp-tech/warpgate:0.31.1
 compose: stacks/warpgate/docker-compose.yml
 description: >-
   Transparent bastion host for SSH, HTTPS, MySQL and PostgreSQL targets, with per-user access rules, one-time

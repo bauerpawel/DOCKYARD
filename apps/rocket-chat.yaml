@@ -2,7 +2,7 @@ name: Rocket.Chat
 slug: rocket-chat
 category: Communication
 type: compose
-image: rocketchat/rocket.chat:9.0.0@sha256:ce4f33c7efc0f0cc672ed9c3de46d32d811a4b109df2247817d9a80ba283f415
+image: rocketchat/rocket.chat:9.0.0
 compose: stacks/rocket-chat/docker-compose.yml
 description: >-
   Team chat with channels, direct messages, threads, file sharing and voice and video integrations. Includes a

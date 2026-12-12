@@ -1,6 +1,6 @@
 services:
   vane:
-    image: itzcrazykns1337/vane:v1.12.2@sha256:61f2bbf3386ff3df08911fb3de0e1893b04702a4d49ef13fbadbda937b47ab7c
+    image: itzcrazykns1337/vane:v1.12.2
     restart: unless-stopped
     ports:
       - 127.0.0.1:${VANE_PORT:-3000}:3000

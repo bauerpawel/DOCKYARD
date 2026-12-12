@@ -1,6 +1,6 @@
 services:
   scrypted:
-    image: ghcr.io/koush/scrypted:latest@sha256:e78b4fcecdd6c61acaaf22b50ccef303c738da58cc0be57afdb116521df52296
+    image: ghcr.io/koush/scrypted:latest
     restart: unless-stopped
     network_mode: host
     environment:

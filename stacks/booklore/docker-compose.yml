@@ -1,6 +1,6 @@
 services:
   booklore:
-    image: ghcr.io/booklore-app/booklore:v2.4.0@sha256:f92dae443c38098bf8348742465f6f3b17b619cb8f0e5c2cf195dcdfbb88eaeb
+    image: ghcr.io/booklore-app/booklore:v2.4.0
     restart: unless-stopped
     ports:
       - ${BOOKLORE_PORT:-6060}:6060
@@ -20,7 +20,7 @@ services:
       db:
         condition: service_healthy
   db:
-    image: mariadb:11.4@sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620
+    image: mariadb:11.4
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: booklore

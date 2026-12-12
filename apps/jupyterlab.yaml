@@ -2,7 +2,7 @@ name: JupyterLab
 slug: jupyterlab
 category: Science & Learning
 type: container
-image: quay.io/jupyter/scipy-notebook:2026-11-23@sha256:21b93d2df02daa665b11442282d01f96d5a639e8ca9045cfd296e2896709b2fc
+image: quay.io/jupyter/scipy-notebook:2026-11-23
 description: >-
   Interactive notebooks, terminals and a file browser in JupyterLab, with Python and the scientific stack:
   NumPy, pandas, SciPy, scikit-learn, Matplotlib and more. Access requires the token from the template. Notebooks,

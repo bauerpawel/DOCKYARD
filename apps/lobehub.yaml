@@ -2,7 +2,7 @@ name: LobeHub
 slug: lobehub
 category: Productivity
 type: compose
-image: lobehub/lobehub:2.3.7@sha256:0a14516d999b201c16ca56301f12fbaf663c86863b8e72be17ef53f00b2e0a0d
+image: lobehub/lobehub:2.3.7
 compose: stacks/lobehub/docker-compose.yml
 description: >-
   AI chat and agent workspace with an agent marketplace, plugins and MCP tools, knowledge bases, file uploads

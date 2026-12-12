@@ -2,7 +2,7 @@ name: Local Deep Research
 slug: local-deep-research
 category: Productivity
 type: compose
-image: localdeepresearch/local-deep-research:2.0.6@sha256:f234d87998cb71e5e321f10fc62466689b723b8ac09e3a93ed2e548c6c2d2c4e
+image: localdeepresearch/local-deep-research:2.0.6
 compose: stacks/local-deep-research/docker-compose.yml
 description: >-
   AI research assistant that breaks a question into searches, reads the results and writes cited reports, with a

@@ -2,7 +2,7 @@ name: LiteLLM
 slug: litellm
 category: Development
 type: compose
-image: docker.litellm.ai/berriai/litellm:main-stable@sha256:37e2dafb088a7723beb998590682957386dfc83ffea1848486f8e0e5cfac0b06
+image: docker.litellm.ai/berriai/litellm:main-stable
 compose: stacks/litellm/docker-compose.yml
 description: >-
   AI gateway for multiple model providers, with a management UI, virtual API keys, model routing, budgets

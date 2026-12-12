@@ -2,7 +2,7 @@ name: Portainer Agent
 slug: portainer-agent
 category: Utilities
 type: container
-image: portainer/agent:2.45.4@sha256:481254e877ca278b8d6e4ffd37e352ee221fbf712dfb4635edf93c6378ae8c35
+image: portainer/agent:2.45.4
 description: >-
   Agent that lets a Portainer Server manage this Docker host as an Agent environment, with host file browsing
   and volume management. It mounts the Docker socket, the Docker volumes directory and the host root filesystem,

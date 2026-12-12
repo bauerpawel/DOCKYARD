@@ -2,7 +2,7 @@ name: Flagsmith
 slug: flagsmith
 category: Development
 type: compose
-image: flagsmith/flagsmith:2.295.2@sha256:48905c664152d8ae2c843ec9cee72ff197e7caff6e91b959bb851a235915ea35
+image: flagsmith/flagsmith:2.295.2
 compose: stacks/flagsmith/docker-compose.yml
 description: >-
   Feature flag and remote configuration service with environments, segments, percentage rollouts, audit logs

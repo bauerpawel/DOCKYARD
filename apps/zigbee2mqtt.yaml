@@ -2,7 +2,7 @@ name: Zigbee2MQTT
 slug: zigbee2mqtt
 category: Automation
 type: compose
-image: ghcr.io/koenkk/zigbee2mqtt:2.14.3@sha256:fb4a6b0f6868ad1cd6a9996479802b2420e599c3463b62bbff8c8cd9a908f43a
+image: ghcr.io/koenkk/zigbee2mqtt:2.14.3
 compose: stacks/zigbee2mqtt/docker-compose.yml
 description: >-
   Zigbee USB-to-MQTT bridge with a web UI for pairing devices and editing their settings. Maps the host

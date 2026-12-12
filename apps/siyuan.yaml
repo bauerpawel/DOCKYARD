@@ -2,7 +2,7 @@ name: SiYuan
 slug: siyuan
 category: Productivity
 type: container
-image: b3log/siyuan:latest@sha256:4f9c119048b9dc685603b04aebf9e9d513695014c9fbd834e0dadd1c22801235
+image: b3log/siyuan:latest
 description: >-
   Personal knowledge workspace with block references, linked notes, Markdown import/export and persistent
   local storage. Password authentication is required. Some synchronization and publishing features are paid

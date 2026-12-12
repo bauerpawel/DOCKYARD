@@ -2,7 +2,7 @@ name: zot
 slug: zot
 category: Development
 type: compose
-image: ghcr.io/project-zot/zot:latest@sha256:9d3de83ac2099e6f4843045b4c9b65b7e8baf40f92d28f54906dee9d4d390fd7
+image: ghcr.io/project-zot/zot:latest
 compose: stacks/zot/docker-compose.yml
 description: >-
   OCI container image and artifact registry with persistent local storage and bcrypt password authentication.

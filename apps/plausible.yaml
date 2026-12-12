@@ -2,7 +2,7 @@ name: Plausible CE
 slug: plausible
 category: Monitoring
 type: compose
-image: ghcr.io/plausible/community-edition:v3.2.1@sha256:33e60bfb40f2df5da00f8753b76fad04f67dba3abe6d73eb516e440e3fb62985
+image: ghcr.io/plausible/community-edition:v3.2.1
 compose: stacks/plausible/docker-compose.yml
 description: >-
   Self-hosted Community Edition of Plausible web analytics, with traffic sources, page views, goals and

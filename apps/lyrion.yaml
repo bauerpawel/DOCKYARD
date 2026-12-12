@@ -2,7 +2,7 @@ name: Lyrion Music Server
 slug: lyrion
 category: Media
 type: compose
-image: lmscommunity/lyrionmusicserver:latest@sha256:f7bb1d01d54c7eae0f382414491a5b98290014f0e9877b2cbb7484e0538ce1a4
+image: lmscommunity/lyrionmusicserver:latest
 compose: stacks/lyrion/docker-compose.yml
 description: >-
   Music and internet radio server for Squeezebox and Squeezelite players. Persists configuration and playlists

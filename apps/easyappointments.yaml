@@ -2,7 +2,7 @@ name: Easy!Appointments
 slug: easyappointments
 category: Business & Finance
 type: compose
-image: alextselegidis/easyappointments:1.6.1@sha256:6d3a927dc16db11827018bcbc708e6ee7d4be7f577e5d0967e90a1b08b71e2e0
+image: alextselegidis/easyappointments:1.6.1
 compose: stacks/easyappointments/docker-compose.yml
 description: >-
   Appointment scheduler for businesses and service providers, with customer bookings, staff availability,

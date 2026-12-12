@@ -2,7 +2,7 @@ name: LibreChat
 slug: librechat
 category: Communication
 type: compose
-image: registry.librechat.ai/librechat-ai/librechat:v0.8.8@sha256:5b706bcee1ca154a1e2987303aaeca0eb27f97919cccee4bb604226c2f8abf61
+image: registry.librechat.ai/librechat-ai/librechat:v0.8.8
 compose: stacks/librechat/docker-compose.yml
 description: >-
   Multi-user AI chat interface for multiple model providers, with conversation history, files and per-user

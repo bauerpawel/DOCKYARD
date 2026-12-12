@@ -2,7 +2,7 @@ name: An Otter Wiki
 slug: otterwiki
 category: Productivity
 type: container
-image: redimp/otterwiki:2.28.0@sha256:e5d25dc6ca74cef16c6b94cb1f8f7829cefa77e86d27d8663881b268b8547cf9
+image: redimp/otterwiki:2.28.0
 description: >-
   Minimalist Markdown wiki that stores every page in a Git repository, with page history, diffs, attachments,
   a sidebar page index and full-text search. Defaults to a private wiki where only approved accounts can read

@@ -2,7 +2,7 @@ name: Z-Wave JS UI
 slug: zwave-js-ui
 category: Automation
 type: compose
-image: zwavejs/zwave-js-ui:latest@sha256:00360afd0b0e833d6166d4127f4ef41d2b24c75f2b2172d32dd4e9d26d613778
+image: zwavejs/zwave-js-ui:latest
 compose: stacks/zwave-js-ui/docker-compose.yml
 description: >-
   Z-Wave control panel with a web UI for inclusion, configuration and MQTT. Maps the host adapter named

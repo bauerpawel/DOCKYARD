@@ -2,7 +2,7 @@ name: Zulip
 slug: zulip
 category: Communication
 type: compose
-image: ghcr.io/zulip/zulip-server:12.3-0@sha256:76a1ecc4ba5470869d9609ef1ec16497b410189918b2daba85862183a59aa275
+image: ghcr.io/zulip/zulip-server:12.3-0
 compose: stacks/zulip/docker-compose.yml
 description: >-
   Team chat organized into channels and topics. Runs the official Zulip 12 image with PostgreSQL, authenticated

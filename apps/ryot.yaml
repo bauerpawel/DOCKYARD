@@ -2,7 +2,7 @@ name: Ryot
 slug: ryot
 category: Media
 type: compose
-image: ignisda/ryot:v10@sha256:d7a07c2eac3d8ee3c2be16e21da4a158cb1e550d9fd073a8c98da63ef0d67710
+image: ignisda/ryot:v10
 compose: stacks/ryot/docker-compose.yml
 description: >-
   Personal tracker for movies, shows, books, games and other interests. Includes PostgreSQL and the community

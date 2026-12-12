@@ -1,6 +1,6 @@
 services:
   txtai:
-    image: neuml/txtai-cpu:9.15.0@sha256:abd468928f5804d4c73bbc7fb82458b51b5597174521d27d0646c3fc4bd298c6
+    image: neuml/txtai-cpu:9.15.0
     restart: unless-stopped
     entrypoint:
       - sh

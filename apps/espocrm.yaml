@@ -2,7 +2,7 @@ name: EspoCRM
 slug: espocrm
 category: Business & Finance
 type: compose
-image: espocrm/espocrm:10.1.4-apache@sha256:5f8fa9a708893b9fbfe55a778f24c952a6a73b94c97fb126eccd21aa936c878c
+image: espocrm/espocrm:10.1.4-apache
 compose: stacks/espocrm/docker-compose.yml
 description: >-
   Customer relationship management for contacts, accounts, leads, opportunities, cases, calendars and e-mail,

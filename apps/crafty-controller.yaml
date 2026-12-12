@@ -2,7 +2,7 @@ name: Crafty Controller
 slug: crafty-controller
 category: Gaming
 type: container
-image: registry.gitlab.com/crafty-controller/crafty-4:latest@sha256:7b6e87514259549647e15ceeaf73d238792e6d77e2c79fc744d5badc8d6e997c
+image: registry.gitlab.com/crafty-controller/crafty-4:latest
 description: >-
   Web panel for Minecraft servers that runs the game servers inside this container. The panel publishes
   HTTPS on 8443 and HTTP on 8000. Each game server, Dynmap and Bedrock port is added on its own. The

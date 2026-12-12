@@ -1,6 +1,6 @@
 services:
   server:
-    image: ghcr.io/windmill-labs/windmill:main@sha256:bc1a4c9af16831a11054cf70c100d55d6ffe16145649e3dae684492f609b8831
+    image: ghcr.io/windmill-labs/windmill:main
     restart: unless-stopped
     ports:
       - ${WINDMILL_BIND_IP:-127.0.0.1}:${WINDMILL_PORT:-8001}:8000
@@ -13,7 +13,7 @@ services:
       db:
         condition: service_healthy
   worker:
-    image: ghcr.io/windmill-labs/windmill:main@sha256:bc1a4c9af16831a11054cf70c100d55d6ffe16145649e3dae684492f609b8831
+    image: ghcr.io/windmill-labs/windmill:main
     restart: unless-stopped
     privileged: true
     environment:
@@ -29,7 +29,7 @@ services:
         condition: service_healthy
     mem_limit: 2048m
   native-worker:
-    image: ghcr.io/windmill-labs/windmill:main@sha256:bc1a4c9af16831a11054cf70c100d55d6ffe16145649e3dae684492f609b8831
+    image: ghcr.io/windmill-labs/windmill:main
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://windmill:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/windmill?sslmode=disable
@@ -44,7 +44,7 @@ services:
         condition: service_healthy
     mem_limit: 2048m
   db:
-    image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+    image: postgres:18.6-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_DB: windmill

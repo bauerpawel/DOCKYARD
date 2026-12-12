@@ -2,7 +2,7 @@ name: Whisper ASR Webservice
 slug: whisper-asr-webservice
 category: Development
 type: compose
-image: onerahmet/openai-whisper-asr-webservice:v1.11.0@sha256:ee1be3f75828d009517d1f27be2a6a52d0ca5e8e9f6a0d75ed65fd492fa25810
+image: onerahmet/openai-whisper-asr-webservice:v1.11.0
 compose: stacks/whisper-asr-webservice/docker-compose.yml
 description: >-
   Speech-to-text API built on OpenAI Whisper, faster-whisper and WhisperX: transcription, translation to English,

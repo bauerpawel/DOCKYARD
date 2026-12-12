@@ -1,6 +1,6 @@
 services:
   cert-init:
-    image: kanidm/server:1.12.2@sha256:555618fc71aa5cbbacf0041136f8a5430615ee215d677386594726abcc18dbf0
+    image: kanidm/server:1.12.2
     restart: "no"
     command: [/sbin/kanidmd, cert-generate]
     environment:
@@ -13,7 +13,7 @@ services:
     volumes:
       - data:/data
   kanidm:
-    image: kanidm/server:1.12.2@sha256:555618fc71aa5cbbacf0041136f8a5430615ee215d677386594726abcc18dbf0
+    image: kanidm/server:1.12.2
     restart: unless-stopped
     depends_on:
       cert-init:

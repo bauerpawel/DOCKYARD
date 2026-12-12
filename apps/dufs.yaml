@@ -2,7 +2,7 @@ name: Dufs
 slug: dufs
 category: Cloud & Storage
 type: container
-image: sigoden/dufs:latest@sha256:e5152c04e41d5a9d785546278b632bf035c8a08c52d7e8d35f4b59681f5ff35a
+image: sigoden/dufs:latest
 description: >-
   Lightweight file server with browser uploads, folder downloads, search and WebDAV. This template enables
   file operations within /data and requires an authentication rule. Uploaded files persist in a managed volume.

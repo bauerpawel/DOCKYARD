@@ -1,6 +1,6 @@
 services:
   volume-init:
-    image: busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    image: busybox:1.37
     user: '0:0'
     restart: 'no'
     command: ['sh', '-c', 'chown 1000:1000 /config /data']
@@ -8,7 +8,7 @@ services:
       - config:/config
       - data:/data
   opencloud:
-    image: opencloudeu/opencloud-rolling:9.0.0@sha256:bd57f039d0dd3df510fb25f178beefdf0b1f049097285feead607824460e6506
+    image: opencloudeu/opencloud-rolling:9.0.0
     user: '1000:1000'
     restart: unless-stopped
     entrypoint: ['/bin/sh', '-ec']

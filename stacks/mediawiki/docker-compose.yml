@@ -1,6 +1,6 @@
 services:
   setup:
-    image: mediawiki:1.46.3@sha256:7b3031566b116d3e9a0e0cad4cdb6c1551aa2d552d74786b497e33982612d4fb
+    image: mediawiki:1.46.3
     restart: "no"
     depends_on:
       db:
@@ -29,7 +29,7 @@ services:
             --pass="$$MW_ADMIN_PASSWORD" "$$MW_SITE_NAME" "$$MW_ADMIN_USER"
         fi
   mediawiki:
-    image: mediawiki:1.46.3@sha256:7b3031566b116d3e9a0e0cad4cdb6c1551aa2d552d74786b497e33982612d4fb
+    image: mediawiki:1.46.3
     restart: unless-stopped
     depends_on:
       setup:
@@ -42,7 +42,7 @@ services:
       - data:/var/www/data:ro
       - images:/var/www/html/images
   db:
-    image: mariadb:11.8@sha256:c4124d1afa875e47f2892edf26b482fa54f796e2f342d3717a04ca091a22a9bd
+    image: mariadb:11.8
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: mediawiki

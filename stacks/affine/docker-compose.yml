@@ -1,6 +1,6 @@
 services:
   affine:
-    image: ghcr.io/toeverything/affine:stable@sha256:b649f5ce2384ffdf13c23bccf81d759e15973d59d0b0058af65d895a84373099
+    image: ghcr.io/toeverything/affine:stable
     restart: unless-stopped
     ports:
       - ${AFFINE_PORT:-3010}:3010
@@ -20,7 +20,7 @@ services:
       migration:
         condition: service_completed_successfully
   config-init:
-    image: ghcr.io/toeverything/affine:stable@sha256:b649f5ce2384ffdf13c23bccf81d759e15973d59d0b0058af65d895a84373099
+    image: ghcr.io/toeverything/affine:stable
     restart: 'no'
     command:
       - node
@@ -34,7 +34,7 @@ services:
       - storage:/root/.affine/storage
       - config:/root/.affine/config
   migration:
-    image: ghcr.io/toeverything/affine:stable@sha256:b649f5ce2384ffdf13c23bccf81d759e15973d59d0b0058af65d895a84373099
+    image: ghcr.io/toeverything/affine:stable
     restart: 'no'
     command:
       - node
@@ -55,7 +55,7 @@ services:
       config-init:
         condition: service_completed_successfully
   db:
-    image: pgvector/pgvector:pg18-bookworm@sha256:2358fcba361ed2233a5ed81b5fe4ca779ccb304120ce531a3bf51c0ed7e2bc11
+    image: pgvector/pgvector:pg18-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_DB: affine
@@ -71,7 +71,7 @@ services:
       timeout: 5s
       retries: 15
   redis:
-    image: redis:7.4-alpine@sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f
+    image: redis:7.4-alpine
     restart: unless-stopped
     command:
       - redis-server

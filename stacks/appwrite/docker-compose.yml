@@ -228,7 +228,7 @@ x-appwrite-environment: &id001
   _APP_TRUSTED_PROXIES: 127.0.0.1,::1,172.16.0.0/12
 services:
   traefik:
-    image: traefik:3.6@sha256:31267173a15b4944e797a76ffd9c419707c8d8b32fe5b610f80cd0cfa05f372d
+    image: traefik:3.6
     logging:
       driver: json-file
       options:
@@ -266,7 +266,7 @@ services:
       options:
         max-file: '5'
         max-size: 10m
-    image: appwrite/appwrite:2.6.2@sha256:bc2d41def03f9a493fb383b0e9bc793cc77a7fcb232da2e1f9893cc6954ea239
+    image: appwrite/appwrite:2.6.2
     healthcheck:
       test:
       - CMD-SHELL
@@ -318,7 +318,7 @@ services:
       options:
         max-file: '5'
         max-size: 10m
-    image: appwrite/new:1.2.108-self-hosted@sha256:14edc23e68d8b525ad3ae3fcc887b6f3e19e9e0d09729dde24df40a4851db481
+    image: appwrite/new:1.2.108-self-hosted
     restart: unless-stopped
     networks:
     - appwrite
@@ -349,7 +349,7 @@ services:
       options:
         max-file: '5'
         max-size: 10m
-    image: appwrite/appwrite:2.6.2@sha256:bc2d41def03f9a493fb383b0e9bc793cc77a7fcb232da2e1f9893cc6954ea239
+    image: appwrite/appwrite:2.6.2
     restart: unless-stopped
     labels:
     - traefik.enable=true
@@ -378,7 +378,7 @@ services:
       options:
         max-file: '5'
         max-size: 10m
-    image: appwrite/appwrite:2.6.2@sha256:bc2d41def03f9a493fb383b0e9bc793cc77a7fcb232da2e1f9893cc6954ea239
+    image: appwrite/appwrite:2.6.2
     restart: unless-stopped
     healthcheck:
       test:
@@ -415,7 +415,7 @@ services:
       options:
         max-file: '5'
         max-size: 10m
-    image: appwrite/appwrite:2.6.2@sha256:bc2d41def03f9a493fb383b0e9bc793cc77a7fcb232da2e1f9893cc6954ea239
+    image: appwrite/appwrite:2.6.2
     networks:
     - appwrite
     - browser
@@ -447,7 +447,7 @@ services:
       options:
         max-file: '5'
         max-size: 10m
-    image: appwrite/appwrite:2.6.2@sha256:bc2d41def03f9a493fb383b0e9bc793cc77a7fcb232da2e1f9893cc6954ea239
+    image: appwrite/appwrite:2.6.2
     networks:
     - appwrite
     depends_on:
@@ -466,7 +466,7 @@ services:
       options:
         max-file: '5'
         max-size: 10m
-    image: appwrite/appwrite:2.6.2@sha256:bc2d41def03f9a493fb383b0e9bc793cc77a7fcb232da2e1f9893cc6954ea239
+    image: appwrite/appwrite:2.6.2
     networks:
     - appwrite
     depends_on:
@@ -483,7 +483,7 @@ services:
       options:
         max-file: '5'
         max-size: 10m
-    image: appwrite/appwrite:2.6.2@sha256:bc2d41def03f9a493fb383b0e9bc793cc77a7fcb232da2e1f9893cc6954ea239
+    image: appwrite/appwrite:2.6.2
     networks:
     - appwrite
     depends_on:
@@ -493,7 +493,7 @@ services:
         condition: service_healthy
     environment: *id001
   appwrite-browser:
-    image: appwrite/browser:0.3.8@sha256:27c43cbccba9d86b2fc9ff64f88419e953507e2793a478b5008041635acea810
+    image: appwrite/browser:0.3.8
     networks:
     - browser
     environment:
@@ -503,19 +503,19 @@ services:
     - 8.8.8.8
     restart: unless-stopped
   appwrite-autogravity:
-    image: ghcr.io/appwrite/autogravity:0.0.11@sha256:ba67720a2ba285d1ba42369bf8426068a0429d1647c3131c07261bf3759d2104
+    image: ghcr.io/appwrite/autogravity:0.0.11
     environment:
     - MODEL_BACKEND=focalnet
     restart: unless-stopped
     networks:
     - appwrite
   appwrite-exiftool:
-    image: ghcr.io/appwrite/exiftool:0.1.1@sha256:1088a67df8639de033e7deeb66a24eb40bf4bfea1de041c5cd319da61c4f2fc9
+    image: ghcr.io/appwrite/exiftool:0.1.1
     restart: unless-stopped
     networks:
     - appwrite
   clickhouse:
-    image: clickhouse/clickhouse-server:26.4.3-alpine@sha256:128168041226ef603588377b42e07ab4afd7d8f87f59ea46558a69655ff5ad4b
+    image: clickhouse/clickhouse-server:26.4.3-alpine
     restart: unless-stopped
     networks:
     - appwrite
@@ -549,7 +549,7 @@ services:
       options:
         max-file: '5'
         max-size: 10m
-    image: appwrite/geo:0.3.2@sha256:a6323c5e56e19685fb4550f7f5272b021f56d383fe55075a93f8d6242a02dbcb
+    image: appwrite/geo:0.3.2
     restart: unless-stopped
     networks:
     - appwrite
@@ -570,7 +570,7 @@ services:
         max-file: '5'
         max-size: 10m
     stop_signal: SIGINT
-    image: openruntimes/executor:1.1.2@sha256:c4df27f96205bcd92a0eee2b9731bd002685ce9024a78a59a4eb7da414b5bd7c
+    image: openruntimes/executor:1.1.2
     restart: unless-stopped
     networks:
     - appwrite
@@ -608,7 +608,7 @@ services:
       options:
         max-file: '5'
         max-size: 10m
-    image: ghcr.io/open-runtimes/orchestrator/orchestrator:2.2.4@sha256:bd70ebf43f0ae093ec835c10ce170d21079bfc37ea04de2d28b5472473af86bb
+    image: ghcr.io/open-runtimes/orchestrator/orchestrator:2.2.4
     restart: unless-stopped
     user: root
     networks:
@@ -621,7 +621,7 @@ services:
       DOCKER_NETWORK: appwrite
       ARTIFACT_ENDPOINT: http://orchestrator:8080
   postgresql:
-    image: appwrite/postgres:0.1.0@sha256:77156232a16d80f5830d914edb44f52a0853058939f2365cc3301d08db9d05e9
+    image: appwrite/postgres:0.1.0
     init: true
     shm_size: 1g
     logging:
@@ -649,7 +649,7 @@ services:
     - postgres
     restart: unless-stopped
   redis:
-    image: redis:7.4.7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
+    image: redis:7.4.7-alpine
     logging:
       driver: json-file
       options:

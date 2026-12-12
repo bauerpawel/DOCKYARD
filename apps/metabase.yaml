@@ -2,7 +2,7 @@ name: Metabase
 slug: metabase
 category: Business & Finance
 type: compose
-image: metabase/metabase:v0.64.3@sha256:af7d417252600549ea64c3ed1be50bdce2714054f072426223458b74ee34e57c
+image: metabase/metabase:v0.64.3
 compose: stacks/metabase/docker-compose.yml
 description: >-
   Business intelligence dashboards, SQL exploration and visual reports. Includes a private PostgreSQL

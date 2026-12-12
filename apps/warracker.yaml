@@ -2,7 +2,7 @@ name: Warracker
 slug: warracker
 category: Productivity
 type: compose
-image: ghcr.io/sassanix/warracker/main:1.0.3@sha256:c7e90aae5d0505f5e561ca2e55018243f20a0ce0e76235976829884ba1529f64
+image: ghcr.io/sassanix/warracker/main:1.0.3
 compose: stacks/warracker/docker-compose.yml
 description: >-
   Track product warranties, expiry dates, receipts and related documents. Includes a private PostgreSQL

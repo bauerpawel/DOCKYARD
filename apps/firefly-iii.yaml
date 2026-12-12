@@ -2,7 +2,7 @@ name: Firefly III
 slug: firefly-iii
 category: Business & Finance
 type: compose
-image: fireflyiii/core:version-6.7.9@sha256:d51ab6a3a7b91a5c892441578e0da7f2935f84f36bd1151fc3833acc6e060871
+image: fireflyiii/core:version-6.7.9
 compose: stacks/firefly-iii/docker-compose.yml
 description: >-
   Personal finance manager for accounts, transactions, budgets and reports. Includes a private PostgreSQL

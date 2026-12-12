@@ -2,7 +2,7 @@ name: LibreTranslate
 slug: libretranslate
 category: Utilities
 type: compose
-image: libretranslate/libretranslate:latest@sha256:cf85439147da3cf73fb525a303cfeb884946a9bc633083143bd771d6c6efb007
+image: libretranslate/libretranslate:latest
 compose: stacks/libretranslate/docker-compose.yml
 description: >-
   Self-hosted translation web interface and API powered by Argos Translate. Downloads only the selected language

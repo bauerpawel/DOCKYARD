@@ -2,7 +2,7 @@ name: Endurain
 slug: endurain
 category: Science & Learning
 type: compose
-image: ghcr.io/endurain-project/endurain:v0.21.0@sha256:7d3097a24e56e1fabcba95ac7e2854f715ef6df45fb3e8e126106e37524bd661
+image: ghcr.io/endurain-project/endurain:v0.21.0
 compose: stacks/endurain/docker-compose.yml
 description: >-
   Self-hosted fitness tracker in the spirit of Strava: imports GPX, TCX and FIT files, syncs Strava and Garmin

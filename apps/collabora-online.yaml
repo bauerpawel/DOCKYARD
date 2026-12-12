@@ -2,7 +2,7 @@ name: Collabora Online (CODE)
 slug: collabora-online
 category: Books & Documents
 type: container
-image: collabora/code:latest@sha256:a2f5d4e88addd46033d8440f7a13b82f7e6fe444bf8c6b5a3eadc789f0b5342b
+image: collabora/code:latest
 description: >-
   Collabora Online Development Edition: browser-based editing of documents, spreadsheets and presentations for
   file platforms such as Nextcloud, ownCloud, Seafile and OpenCloud from this catalog. Stores no files itself; the

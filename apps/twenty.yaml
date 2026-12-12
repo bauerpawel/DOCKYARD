@@ -2,7 +2,7 @@ name: Twenty
 slug: twenty
 category: Business & Finance
 type: compose
-image: twentycrm/twenty:latest@sha256:d975ae730bbb270f803d298609c10ac30a686fd098b0b7937ce5e6bf3a4ef68b
+image: twentycrm/twenty:latest
 compose: stacks/twenty/docker-compose.yml
 description: >-
   CRM for contacts, companies, opportunities, activities and custom records. Includes the server, background

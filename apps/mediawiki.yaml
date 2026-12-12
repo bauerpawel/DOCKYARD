@@ -2,7 +2,7 @@ name: MediaWiki
 slug: mediawiki
 category: CMS
 type: compose
-image: mediawiki:1.46.3@sha256:7b3031566b116d3e9a0e0cad4cdb6c1551aa2d552d74786b497e33982612d4fb
+image: mediawiki:1.46.3
 compose: stacks/mediawiki/docker-compose.yml
 description: >-
   The wiki engine behind Wikipedia, with page history, templates, categories, file uploads and thousands of

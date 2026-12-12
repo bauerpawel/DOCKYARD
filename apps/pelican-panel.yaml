@@ -2,7 +2,7 @@ name: Pelican Panel
 slug: pelican-panel
 category: Gaming
 type: compose
-image: ghcr.io/pelican/panel:v1.0.0-rc.5@sha256:02e804c93c65bb7f6ca52c1ce52cd243965b730ca9989a214d0c7be2fd45b348
+image: ghcr.io/pelican/panel:v1.0.0-rc.5
 compose: stacks/pelican-panel/docker-compose.yml
 description: >-
   Web panel for game servers, the successor to Pterodactyl, with egg templates for Minecraft, Rust, ARK, Valheim

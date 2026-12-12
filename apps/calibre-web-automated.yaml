@@ -2,7 +2,7 @@ name: Calibre-Web Automated
 slug: calibre-web-automated
 category: Books & Documents
 type: container
-image: crocodilestick/calibre-web-automated:v4.0.8@sha256:5e00373854247750cc3e4479b492ae09293ff5e06ed10177f226634d97888679
+image: crocodilestick/calibre-web-automated:v4.0.8
 description: >-
   Calibre-Web with automatic ingestion: books dropped into an ingest folder are converted, enriched with
   metadata and covers, and added to the library. Includes Kobo sync, OPDS, a web reader and send-to-e-reader.

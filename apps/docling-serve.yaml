@@ -2,7 +2,7 @@ name: Docling Serve
 slug: docling-serve
 category: Books & Documents
 type: container
-image: ghcr.io/docling-project/docling-serve-cpu:v1.38.2@sha256:7a480a1604fa3b42efeddc7db9527690d9f9bc903226136013e2bfe6b1a4dfb0
+image: ghcr.io/docling-project/docling-serve-cpu:v1.38.2
 description: >-
   Local document conversion API with OCR, table extraction and structured outputs. Uses the official CPU-only
   image with the local compute engine, requiring no GPU, Ollama, Redis or companion database. Can be configured

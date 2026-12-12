@@ -2,7 +2,7 @@ name: Dispatcharr
 slug: dispatcharr
 category: Media
 type: container
-image: ghcr.io/dispatcharr/dispatcharr:latest@sha256:96bc548978c68e684677da7895692eeeefb7f0b2edfa38311dac2b702c61d236
+image: ghcr.io/dispatcharr/dispatcharr:latest
 description: >-
   IPTV playlist, channel, EPG and stream management with an all-in-one Docker image. The image bundles PostgreSQL
   and Redis, and this CPU-only template persists its application data under /data.

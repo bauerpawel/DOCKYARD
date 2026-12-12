@@ -2,7 +2,7 @@ name: Wishlist
 slug: wishlist
 category: Productivity
 type: container
-image: ghcr.io/cmintey/wishlist:v0.69.0@sha256:a3c0482c5d55155a3aa96c4cbb63d2aa379f02ae3bbeb76909ffed2b15980f36
+image: ghcr.io/cmintey/wishlist:v0.69.0
 description: >-
   Share gift wishlists with family and friends, reserve items to avoid duplicate presents and manage separate
   groups or public gift registries. Includes SQLite and persistent uploaded product images. No external

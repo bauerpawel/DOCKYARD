@@ -2,7 +2,7 @@ name: docker-mailserver
 slug: docker-mailserver
 category: Communication
 type: compose
-image: mailserver/docker-mailserver:17.0.0@sha256:95c253916e477c3dcd5caadf182978489f40cfdb29d694ca2bc6a0b51915bbe2
+image: mailserver/docker-mailserver:17.0.0
 compose: stacks/docker-mailserver/docker-compose.yml
 description: >-
   Complete mail server in one container: Postfix for SMTP, Dovecot for IMAP and Rspamd for spam filtering, DKIM

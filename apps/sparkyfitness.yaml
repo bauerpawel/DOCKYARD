@@ -2,7 +2,7 @@ name: SparkyFitness
 slug: sparkyfitness
 category: Productivity
 type: compose
-image: codewithcj/sparkyfitness_server:latest@sha256:375e0f2df6e8e4c54186cfe0cc6acdef6fcf02177314f287c8f037e29ce5d9f0
+image: codewithcj/sparkyfitness_server:latest
 compose: stacks/sparkyfitness/docker-compose.yml
 description: >-
   Personal and family tracking for meals, exercise, hydration and body measurements. Includes the web

@@ -2,7 +2,7 @@ name: LibreNMS
 slug: librenms
 category: Monitoring
 type: compose
-image: librenms/librenms:26.10.2@sha256:66f586a84355b6c80758e373aaa7c0b230284d1d22588b29b3706540041e2806
+image: librenms/librenms:26.10.2
 compose: stacks/librenms/docker-compose.yml
 description: >-
   Network monitoring with SNMP discovery, traffic graphs, alerting and a dedicated polling dispatcher.

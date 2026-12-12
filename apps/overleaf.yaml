@@ -2,7 +2,7 @@ name: Overleaf Community Edition
 slug: overleaf
 category: Books & Documents
 type: compose
-image: sharelatex/sharelatex:6.3.4@sha256:8fe42ff1991cb0cd5a3750171d2c568f78cd8c75f60eba1279e5ddf6fd427271
+image: sharelatex/sharelatex:6.3.4
 compose: stacks/overleaf/docker-compose.yml
 description: >-
   Collaborative LaTeX editor with real-time editing, PDF preview, project history and templates. Includes a

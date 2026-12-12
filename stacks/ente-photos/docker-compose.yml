@@ -1,7 +1,7 @@
 # Adapted from ente/ente server/quickstart.sh; inline configs need Compose 2.23.1+.
 services:
   web:
-    image: ghcr.io/ente/web:latest@sha256:918d5c271cb48016e79098303f18eafbc458f40c0514781d89ebf98001038ca2
+    image: ghcr.io/ente/web:latest
     restart: unless-stopped
     ports:
       - "${ENTE_WEB_PORT:-3000}:3000"
@@ -13,7 +13,7 @@ services:
       museum:
         condition: service_healthy
   museum:
-    image: ghcr.io/ente/server:latest@sha256:4dba9930b25f6595d17cb28c41c299a6238b803f0244f9027703436fb4fa8aff
+    image: ghcr.io/ente/server:latest
     restart: unless-stopped
     ports:
       - "${ENTE_API_PORT:-8080}:8080"
@@ -37,7 +37,7 @@ services:
       retries: 5
       start_period: 120s
   db:
-    image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+    image: postgres:18.6-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_DB: ente_db
@@ -51,7 +51,7 @@ services:
       timeout: 5s
       retries: 10
   storage:
-    image: pgsty/silo:latest@sha256:7bb2aff6b89efe1cb1303c10fc21d579447434ed06649ac9ec05a5e2dbf30ad7
+    image: pgsty/silo:latest
     restart: unless-stopped
     command: [server, /data, --address, ':3200', --console-address, ':3201']
     environment:
@@ -63,7 +63,7 @@ services:
     volumes:
       - objects:/data
   storage-init:
-    image: pgsty/silo:latest@sha256:7bb2aff6b89efe1cb1303c10fc21d579447434ed06649ac9ec05a5e2dbf30ad7
+    image: pgsty/silo:latest
     restart: 'no'
     entrypoint: [/bin/sh, -ec]
     command:

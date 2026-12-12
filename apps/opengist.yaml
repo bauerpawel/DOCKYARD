@@ -2,7 +2,7 @@ name: Opengist
 slug: opengist
 category: Development
 type: container
-image: ghcr.io/thomiceli/opengist:1.15.3@sha256:f5dd39cc9409b4006f8b090e5f9ed042cdb736d28a06b4f985c674dacafc94d5
+image: ghcr.io/thomiceli/opengist:1.15.3
 description: >-
   Git-backed code snippets and paste sharing with revision history, private snippets and HTTP/SSH Git
   access. Includes SQLite, Git repositories and built-in search in a single container. No external database

@@ -2,7 +2,7 @@ name: OneDev
 slug: onedev
 category: Development
 type: compose
-image: 1dev/server:17.2.4@sha256:da5add944fc39270ea8f3cf05a98b9a589429e2e45e5ba3b99bc162bbd092fdd
+image: 1dev/server:17.2.4
 compose: stacks/onedev/docker-compose.yml
 description: >-
   Git server with built-in CI/CD, issue tracking, pull requests, code search and package registries. Uses a

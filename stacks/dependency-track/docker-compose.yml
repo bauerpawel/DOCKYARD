@@ -1,6 +1,6 @@
 services:
   apiserver:
-    image: ghcr.io/dependencytrack/apiserver:5.2.1@sha256:a7ce7a42928c6c03e94e8255e2ee871f5268f55b638a69729cae7afc47ef43b8
+    image: ghcr.io/dependencytrack/apiserver:5.2.1
     restart: unless-stopped
     mem_limit: 2g
     depends_on:
@@ -16,7 +16,7 @@ services:
     volumes:
       - data:/data
   frontend:
-    image: ghcr.io/dependencytrack/frontend:5.2.1@sha256:1c0f63b083af8e89ff4ede5e7ed5cfc4e23ab871fa140ed101e8dc56f53eb51c
+    image: ghcr.io/dependencytrack/frontend:5.2.1
     restart: unless-stopped
     depends_on:
       - apiserver
@@ -26,7 +26,7 @@ services:
     ports:
       - 127.0.0.1:${DT_UI_PORT:-8081}:8080
   db:
-    image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+    image: postgres:18.6-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_USER: dtrack

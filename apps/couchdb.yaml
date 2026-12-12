@@ -2,7 +2,7 @@ name: Apache CouchDB
 slug: couchdb
 category: Database
 type: container
-image: apache/couchdb:3@sha256:07e18eaf33e6fefce98ce6c0a54606e12da64425a0abeec09079d5959887bab3
+image: apache/couchdb:3
 description: >-
   JSON document database with an HTTP API, replication and the Fauxton administration interface. Persists
   database files in a named volume. Requires an administrator username/password.

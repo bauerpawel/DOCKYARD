@@ -2,7 +2,7 @@ name: ERPNext
 slug: erpnext
 category: Business & Finance
 type: compose
-image: frappe/erpnext:v16.53.0@sha256:b192e88b4fb7ec18bd63d1aa01c466010e6a155ec92387ba214afb3c29731a64
+image: frappe/erpnext:v16.53.0
 compose: stacks/erpnext/docker-compose.yml
 description: >-
   Business suite for accounting, CRM, sales, purchasing, inventory and projects. Includes MariaDB, authenticated

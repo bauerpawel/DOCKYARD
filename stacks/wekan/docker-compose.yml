@@ -1,6 +1,6 @@
 services:
   db:
-    image: mongo:7@sha256:8bb4442761a63a8dda452744082cdac9644b429807eb977b42324a63cef59ca4
+    image: mongo:7
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
@@ -22,7 +22,7 @@ services:
       retries: 30
       start_period: 20s
   wekan:
-    image: ghcr.io/wekan/wekan:latest@sha256:67bf23a0ccbcb75ddbe768f723d19ead41a74ffbb1e0f82fa0147762eb88c46f
+    image: ghcr.io/wekan/wekan:latest
     restart: unless-stopped
     environment:
       ROOT_URL: ${WEKAN_URL:?Set WEKAN_URL}

@@ -2,7 +2,7 @@ name: ebook2audiobook
 slug: ebook2audiobook
 category: Books & Documents
 type: compose
-image: athomasson2/ebook2audiobook:v26.12.1-cpu@sha256:9e7818033369115de72ead019181e92e72ca07d59121254a6f2c1e4a4339cf15
+image: athomasson2/ebook2audiobook:v26.12.1-cpu
 compose: stacks/ebook2audiobook/docker-compose.yml
 description: >-
   Converts e-books (EPUB, PDF, MOBI and more) into audiobooks with chapters and metadata, using more than

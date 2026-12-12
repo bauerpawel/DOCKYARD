@@ -2,7 +2,7 @@ name: KitchenOwl
 slug: kitchenowl
 category: Productivity
 type: container
-image: tombursch/kitchenowl:v0.7.10@sha256:bd821a41b8cb27fd7fcf429acd1fc67e9f889485a2cd1193d68c2d804a8e1bef
+image: tombursch/kitchenowl:v0.7.10
 description: >-
   Shared shopping lists, recipes and meal planning with web and mobile clients. Uses the official all-in-one
   image containing the frontend and backend, with local SQLite and uploaded images in /data. No external

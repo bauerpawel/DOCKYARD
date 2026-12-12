@@ -2,7 +2,7 @@ name: Palworld Server
 slug: palworld
 category: Gaming
 type: container
-image: thijsvanloef/palworld-server-docker:v2.8.1@sha256:86fc7470949f6fcc931cb6443f61facc79bacc09e3f40d46e628d9e1ef6e56cd
+image: thijsvanloef/palworld-server-docker:v2.8.1
 description: >-
   Dedicated server for Palworld on Linux, installed and updated with SteamCMD on start, with automatic backups,
   scheduled restarts, RCON and REST API administration and Discord notifications. Game ports are published

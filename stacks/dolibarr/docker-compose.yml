@@ -1,6 +1,6 @@
 services:
   dolibarr:
-    image: dolibarr/dolibarr:24.0.1@sha256:638727a1a035515b8f1e9c7694ee25315c4b79d618d4f19878efda977b20d49f
+    image: dolibarr/dolibarr:24.0.1
     restart: unless-stopped
     ports:
       - "${DOLIBARR_PORT:-8084}:80"
@@ -27,7 +27,7 @@ services:
       db:
         condition: service_healthy
   db:
-    image: mariadb:11.4@sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620
+    image: mariadb:11.4
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: dolibarr

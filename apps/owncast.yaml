@@ -2,7 +2,7 @@ name: Owncast
 slug: owncast
 category: Media
 type: compose
-image: owncast/owncast:latest@sha256:39224bb144c13aa84f7cc0028950c4c3f85a860037f9761e872989ba6b400c16
+image: owncast/owncast:latest
 compose: stacks/owncast/docker-compose.yml
 description: >-
   Self-hosted livestreaming server with a browser player and live chat. Includes RTMP ingest and a web/admin

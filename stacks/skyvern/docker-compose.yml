@@ -1,6 +1,6 @@
 services:
   skyvern-ui:
-    image: skyvern/skyvern-ui:v1.0.58@sha256:dff379fa3fd30c832844021db208d9a35c040af717e8b9ae32e102bd87c23050
+    image: skyvern/skyvern-ui:v1.0.58
     restart: unless-stopped
     depends_on:
       skyvern:
@@ -19,7 +19,7 @@ services:
       - har:/data/har
       - config:/app/.skyvern:ro
   skyvern:
-    image: skyvern/skyvern:v1.0.58@sha256:3f01ecea4113f5b7f035f0ecc48bfe30e67e75a316d898455725671d564f94de
+    image: skyvern/skyvern:v1.0.58
     restart: unless-stopped
     depends_on:
       db:
@@ -67,7 +67,7 @@ services:
       retries: 24
       start_period: 180s
   db:
-    image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+    image: postgres:18.6-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_USER: skyvern

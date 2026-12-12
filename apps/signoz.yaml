@@ -2,7 +2,7 @@ name: SigNoz
 slug: signoz
 category: Monitoring
 type: compose
-image: signoz/signoz:v0.153.0@sha256:61dd615805faeb916f71179d8f0d673b92abe1d2b721e2af565a2d69d203015e
+image: signoz/signoz:v0.153.0
 compose: stacks/signoz/docker-compose.yml
 description: >-
   OpenTelemetry-native observability platform with traces, metrics, logs, exceptions, dashboards and alerts

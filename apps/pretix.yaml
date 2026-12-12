@@ -2,7 +2,7 @@ name: pretix
 slug: pretix
 category: Business & Finance
 type: compose
-image: pretix/standalone:2026.9.3@sha256:0d066cd7821efccf805c8eae4ba3e8f918c7341384af071fcbaa1a9a6cc05640
+image: pretix/standalone:2026.9.3
 compose: stacks/pretix/docker-compose.yml
 description: >-
   Ticket shop for conferences, concerts, museums and courses, with seating, vouchers, invoices, check-in apps

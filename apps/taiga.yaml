@@ -2,7 +2,7 @@ name: Taiga
 slug: taiga
 category: Productivity
 type: compose
-image: taigaio/taiga-back:latest@sha256:4beed8f62c9ffbbcea824aa01c48fa72a2c2f713be6732e2ee37d2e777843f51
+image: taigaio/taiga-back:latest
 compose: stacks/taiga/docker-compose.yml
 description: >-
   Agile project management with Scrum, Kanban, sprints and issue tracking. Includes PostgreSQL, asynchronous

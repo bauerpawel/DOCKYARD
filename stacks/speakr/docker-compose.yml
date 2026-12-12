@@ -1,6 +1,6 @@
 services:
   speakr:
-    image: learnedmachine/speakr:0.12.0-lite@sha256:6e2e55c4965a58fcd1de429a3781eb8087709b02fe7c0b992fb658e39045dcde
+    image: learnedmachine/speakr:0.12.0-lite
     restart: unless-stopped
     environment:
       ADMIN_USERNAME: ${SPEAKR_ADMIN_USER:-admin}

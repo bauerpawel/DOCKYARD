@@ -1,7 +1,7 @@
 # Inline configuration requires Docker Compose 2.23.1+.
 services:
   synapse:
-    image: ghcr.io/element-hq/synapse:v1.164.1@sha256:fa4aa980f279bcf26d4e7ecc2a2c9a701c73f2ebe8841da9bdcf3b2fdf693d75
+    image: ghcr.io/element-hq/synapse:v1.164.1
     restart: unless-stopped
     environment:
       SYNAPSE_CONFIG_PATH: /etc/synapse/homeserver.yaml
@@ -18,7 +18,7 @@ services:
       db:
         condition: service_healthy
   init:
-    image: ghcr.io/element-hq/synapse:v1.164.1@sha256:fa4aa980f279bcf26d4e7ecc2a2c9a701c73f2ebe8841da9bdcf3b2fdf693d75
+    image: ghcr.io/element-hq/synapse:v1.164.1
     restart: 'no'
     command: [generate]
     environment:
@@ -27,7 +27,7 @@ services:
     volumes:
       - data:/data
   db:
-    image: postgres:18.6-bookworm@sha256:5c4783a8cc3f0074912164f94dfa1be4e043438f0f707cf968d7af9a0d31a2c8
+    image: postgres:18.6-bookworm
     restart: unless-stopped
     environment:
       POSTGRES_DB: synapse

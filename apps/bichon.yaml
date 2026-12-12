@@ -2,7 +2,7 @@ name: Bichon
 slug: bichon
 category: Communication
 type: container
-image: rustmailer/bichon:2.2.0@sha256:ffa31d3225e084d2859d24b644fdf9b7931fd6e99f037f7abd20d1bd15a0556a
+image: rustmailer/bichon:2.2.0
 description: >-
   Archive IMAP email accounts, preserve attachments and search across archived mail through a web interface
   and API. Stores the archive and search indexes under /data. It archives email rather than acting as

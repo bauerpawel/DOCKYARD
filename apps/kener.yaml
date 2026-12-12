@@ -2,7 +2,7 @@ name: Kener
 slug: kener
 category: Monitoring
 type: compose
-image: rajnandan1/kener:4.2.2@sha256:69352c486147816d5236c42ca55b08747365441f63bbf1a8c13d2941a72a088d
+image: rajnandan1/kener:4.2.2
 compose: stacks/kener/docker-compose.yml
 description: >-
   Status page with HTTP, ping, TCP, DNS and SSL monitors, incident management, maintenance windows, badges

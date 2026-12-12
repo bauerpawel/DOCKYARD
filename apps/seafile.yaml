@@ -2,7 +2,7 @@ name: Seafile CE
 slug: seafile
 category: Cloud & Storage
 type: compose
-image: seafileltd/seafile-mc:14.0-latest@sha256:75d8b88e8bfaa54099082aec0e99ff1a962bd364bfc21da34125fa66998f0861
+image: seafileltd/seafile-mc:14.0-latest
 compose: stacks/seafile/docker-compose.yml
 description: >-
   File synchronization and sharing server with libraries, version history and desktop/mobile clients.

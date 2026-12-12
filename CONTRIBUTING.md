@@ -176,6 +176,11 @@ curl -sI https://hub.docker.com/v2/repositories/<namespace>/<repo>/    # Docker 
 (For GHCR or other registries, checking the project's own install docs for the current image reference
 is more reliable than probing the registry API directly.)
 
+Reference images by tag only, never with an `@sha256:` digest. Docker resolves a reference that
+carries a digest by the digest alone and ignores the tag, so Portainer's re-pull and updaters such as
+Watchtower would keep installing the same build. `tests/test_image_references.py` fails on a digest
+in `apps/`, `stacks/` or `templates.json`.
+
 ## Reporting bugs and suggesting fixes
 
 Found a broken template, a wrong/outdated `website` or `logo` link, a bad description, or anything else

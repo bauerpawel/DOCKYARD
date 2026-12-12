@@ -2,7 +2,7 @@ name: Gramps Web
 slug: gramps-web
 category: Communication
 type: compose
-image: ghcr.io/gramps-project/grampsweb:26.11.3@sha256:bf672745c0428ec37f398f51a89e07a0dabe4f2abc1038fd0952e358ae0228a3
+image: ghcr.io/gramps-project/grampsweb:26.11.3
 compose: stacks/gramps-web/docker-compose.yml
 description: >-
   Collaborative genealogy web app built on the Gramps desktop database, with family trees, charts, maps, media,

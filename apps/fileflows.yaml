@@ -2,7 +2,7 @@ name: FileFlows
 slug: fileflows
 category: Automation
 type: compose
-image: revenz/fileflows:latest@sha256:76500dc4d3084871a31c6cecb191435895d9306c449f6f66f64cea7bad651135
+image: revenz/fileflows:latest
 compose: stacks/fileflows/docker-compose.yml
 description: >-
   Visual file-processing automation for video transcoding, audio, images and other file workflows. Includes

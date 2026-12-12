@@ -2,7 +2,7 @@ name: mistral.rs
 slug: mistral-rs
 category: Development
 type: compose
-image: ghcr.io/ericlbuehler/mistral.rs:cpu-0.9.5@sha256:aec36c75207e094d6ab6a86d35697268141b96ffcbd0fb980440fd3001d8e0e6
+image: ghcr.io/ericlbuehler/mistral.rs:cpu-0.9.5
 compose: stacks/mistral-rs/docker-compose.yml
 description: >-
   Rust inference engine for text, vision and speech models with an OpenAI-compatible and Anthropic-compatible API

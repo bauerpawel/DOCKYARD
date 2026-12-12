@@ -2,7 +2,7 @@ name: Dependency-Track
 slug: dependency-track
 category: Security
 type: compose
-image: ghcr.io/dependencytrack/apiserver:5.2.1@sha256:a7ce7a42928c6c03e94e8255e2ee871f5268f55b638a69729cae7afc47ef43b8
+image: ghcr.io/dependencytrack/apiserver:5.2.1
 compose: stacks/dependency-track/docker-compose.yml
 description: >-
   SBOM and vulnerability analysis for application dependencies. Version 5.2 with the API server, the

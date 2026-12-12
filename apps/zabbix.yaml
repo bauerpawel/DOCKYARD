@@ -2,7 +2,7 @@ name: Zabbix
 slug: zabbix
 category: Monitoring
 type: compose
-image: zabbix/zabbix-server-pgsql:alpine-7.4.16@sha256:546f7cae8f04b287ab4ffd3cc81193f2ea99f2da1d0564217b65d93438f44454
+image: zabbix/zabbix-server-pgsql:alpine-7.4.16
 compose: stacks/zabbix/docker-compose.yml
 description: >-
   Infrastructure monitoring with a Zabbix server, Nginx/PHP web frontend and private PostgreSQL database.

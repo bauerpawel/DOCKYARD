@@ -2,7 +2,7 @@ name: RAGFlow
 slug: ragflow
 category: Books & Documents
 type: compose
-image: infiniflow/ragflow:v1.1.0@sha256:98de5858713e8194747a555876b4eaceb66af961f21926fe510948bcb325e1fc
+image: infiniflow/ragflow:v1.1.0
 compose: stacks/ragflow/docker-compose.yml
 description: >-
   Retrieval-augmented generation engine with deep document understanding: parses PDFs, tables and scans into

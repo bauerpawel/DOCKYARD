@@ -1,6 +1,6 @@
 services:
   db:
-    image: mariadb:11.4@sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620
+    image: mariadb:11.4
     restart: unless-stopped
     environment:
       MARIADB_ROOT_PASSWORD: ${INIT_SEAFILE_MYSQL_ROOT_PASSWORD:?Set INIT_SEAFILE_MYSQL_ROOT_PASSWORD}
@@ -14,13 +14,13 @@ services:
       retries: 20
       start_period: 30s
   redis:
-    image: redis:7.4-alpine@sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f
+    image: redis:7.4-alpine
     restart: unless-stopped
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD}
     command: ['/bin/sh', '-ec', 'exec redis-server --requirepass "$$REDIS_PASSWORD" --save "" --appendonly no']
   seafile:
-    image: seafileltd/seafile-mc:14.0-latest@sha256:75d8b88e8bfaa54099082aec0e99ff1a962bd364bfc21da34125fa66998f0861
+    image: seafileltd/seafile-mc:14.0-latest
     restart: unless-stopped
     ports:
       - ${SEAFILE_PORT:-8080}:80

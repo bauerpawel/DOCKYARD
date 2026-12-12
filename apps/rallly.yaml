@@ -2,7 +2,7 @@ name: Rallly
 slug: rallly
 category: Productivity
 type: compose
-image: lukevella/rallly:4.16.3@sha256:7837f8148cc6db5e3e9a8df199912950adaee66898ebad4949d9dbb2f30aa02b
+image: lukevella/rallly:4.16.3
 compose: stacks/rallly/docker-compose.yml
 description: >-
   Scheduling polls for choosing meeting dates and times, with guest voting and availability comparisons.

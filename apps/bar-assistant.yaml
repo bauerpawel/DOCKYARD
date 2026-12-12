@@ -2,7 +2,7 @@ name: Bar Assistant
 slug: bar-assistant
 category: Productivity
 type: compose
-image: barassistant/server:v6@sha256:19baac04e5b8db79c36797426deaf7f1e817cc081211ab92b23cc9d4a5a8131a
+image: barassistant/server:v6
 compose: stacks/bar-assistant/docker-compose.yml
 description: >-
   Home-bar and cocktail recipe manager with ingredients, collections and shopping lists. Includes the Bar

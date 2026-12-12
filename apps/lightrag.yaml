@@ -2,7 +2,7 @@ name: LightRAG
 slug: lightrag
 category: Books & Documents
 type: compose
-image: ghcr.io/hkuds/lightrag:v1.5.8@sha256:a7c3b98cd3f46a63c339d186b52d2048661b5de0c1297637b414119633d6248c
+image: ghcr.io/hkuds/lightrag:v1.5.8
 compose: stacks/lightrag/docker-compose.yml
 description: >-
   Graph-based retrieval-augmented generation server: extracts entities and relations from uploaded documents into

@@ -1,6 +1,6 @@
 services:
   llama-cpp:
-    image: ghcr.io/ggml-org/llama.cpp:server-b13043@sha256:fd349ea1bebb5b2eb1e31987260d955261d6c9f2d72bf7768d7922e76f0dcb1a
+    image: ghcr.io/ggml-org/llama.cpp:server-b13043
     restart: unless-stopped
     environment:
       LLAMA_ARG_HF_REPO: ${LLAMA_CPP_MODEL:-ggml-org/gemma-3-1b-it-GGUF}

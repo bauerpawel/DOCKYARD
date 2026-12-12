@@ -2,7 +2,7 @@ name: Tududi
 slug: tududi
 category: Productivity
 type: compose
-image: chrisvel/tududi:1.14.0@sha256:d20476b5b5c5327e3bd40c8396f4913eefde768a330e694a39d0d1c331fcc545
+image: chrisvel/tududi:1.14.0
 compose: stacks/tududi/docker-compose.yml
 description: >-
   Personal and small-team task manager with projects, areas, recurring tasks, notes, sharing and CalDAV

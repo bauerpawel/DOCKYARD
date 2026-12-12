@@ -2,7 +2,7 @@ name: Kanidm
 slug: kanidm
 category: Security
 type: compose
-image: kanidm/server:1.12.2@sha256:555618fc71aa5cbbacf0041136f8a5430615ee215d677386594726abcc18dbf0
+image: kanidm/server:1.12.2
 compose: stacks/kanidm/docker-compose.yml
 description: >-
   Identity management server with passkeys, OAuth2/OpenID Connect, RADIUS and a read-only LDAPS gateway. Stores

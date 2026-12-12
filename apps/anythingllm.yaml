@@ -2,7 +2,7 @@ name: AnythingLLM
 slug: anythingllm
 category: Productivity
 type: compose
-image: mintplexlabs/anythingllm:1.19.0@sha256:daf5a6ae9d363ed578e7d41e2d0668c7eaa604bd90b0ff27435f893b0906833e
+image: mintplexlabs/anythingllm:1.19.0
 compose: stacks/anythingllm/docker-compose.yml
 description: >-
   AI workspace for chatting with documents, retrieval-augmented generation and agents, using local or

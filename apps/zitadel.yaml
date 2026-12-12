@@ -2,7 +2,7 @@ name: ZITADEL
 slug: zitadel
 category: Security
 type: compose
-image: ghcr.io/zitadel/zitadel:v4.16.0@sha256:15543f7a80c3e37905fe8c7db56af7ed2a9ece256704322c1449d7e8453afdab
+image: ghcr.io/zitadel/zitadel:v4.16.0
 compose: stacks/zitadel/docker-compose.yml
 description: >-
   Identity and SSO platform with OIDC, OAuth2 and SAML. Includes PostgreSQL 18, the ZITADEL API, Login v2

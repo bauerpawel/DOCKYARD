@@ -1,6 +1,6 @@
 services:
   cross-seed:
-    image: ghcr.io/cross-seed/cross-seed:6@sha256:c310f84e040b82c140424f6377fa36487335261037175ef9cec3aefc92b93076
+    image: ghcr.io/cross-seed/cross-seed:6
     restart: unless-stopped
     user: "${PUID:-1000}:${PGID:-1000}"
     command: daemon

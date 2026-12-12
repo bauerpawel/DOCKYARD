@@ -2,7 +2,7 @@ name: Jitsi Meet
 slug: jitsi
 category: Communication
 type: compose
-image: ghcr.io/jitsi/web:stable-11248-2@sha256:212b46259b7e27625b30d93fa3571deb6b4cae92068d2d1fd820e2fe0bc0b556
+image: ghcr.io/jitsi/web:stable-11248-2
 compose: stacks/jitsi/docker-compose.yml
 description: >-
   Self-hosted browser video meetings using Jitsi web, Prosody, Jicofo and Videobridge. Includes persistent

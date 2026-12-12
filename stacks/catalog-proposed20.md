@@ -1,7 +1,7 @@
 # Setup for 2FAuth through Dispatcharr
 
 These twenty entries add nine container templates and eleven local Compose stacks.
-All application and companion images are pinned by SHA-256 digest. The stacks use
+All application and companion images are referenced by tag. The stacks use
 published images and inline configuration; no source build or external stackfile is
 needed. PostgreSQL stacks reuse the catalog's PostgreSQL 18 image and mount
 `/var/lib/postgresql` with a separate named volume per deployment.

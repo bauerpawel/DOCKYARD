@@ -2,7 +2,7 @@ name: Convex
 slug: convex
 category: Development
 type: compose
-image: ghcr.io/convex/convex-backend:latest@sha256:207cf95def42f01614b6e3af0af5c20d0dcaa5ff2adf258ee7bc9555576644fa
+image: ghcr.io/convex/convex-backend:latest
 compose: stacks/convex/docker-compose.yml
 description: >-
   Reactive application backend with server functions, file storage and a management dashboard. This self-hosted

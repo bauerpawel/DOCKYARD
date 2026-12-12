@@ -1,6 +1,6 @@
 # Garage–Workout.cool setup guide
 
-These twenty templates use published images pinned to reviewed SHA-256 digests.
+These twenty templates use published images referenced by reviewed tags.
 The registry manifests, official website titles and logo content were checked on
 2026-11-03. All twenty application images provide Linux AMD64 and ARM64 variants;
 Shoko describes ARM64 support as limited. No Docker engine was available during
@@ -104,8 +104,8 @@ import described by the upstream
 with immediate failure on migration errors. `NEXT_PUBLIC_*` values in a published
 Next.js image can be compiled into frontend assets at build time; changing runtime
 variables does not rebuild those assets. Use a correctly built upstream image
-when a custom-domain frontend requires it, then review and pin its new digest.
+when a custom-domain frontend requires it, then review it before switching the tag.
 
-Ordinary builds use the checked-in Docker metadata cache and do not move the
-reviewed digests. Updates require reviewing upstream configuration changes and
-verifying the replacement images again.
+Ordinary builds use the checked-in Docker metadata cache and do not change
+image tags. A new release tag requires reviewing upstream configuration changes and
+verifying the replacement image again.

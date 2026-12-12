@@ -2,7 +2,7 @@ name: llama.cpp server
 slug: llama-cpp
 category: Development
 type: compose
-image: ghcr.io/ggml-org/llama.cpp:server-b13043@sha256:fd349ea1bebb5b2eb1e31987260d955261d6c9f2d72bf7768d7922e76f0dcb1a
+image: ghcr.io/ggml-org/llama.cpp:server-b13043
 compose: stacks/llama-cpp/docker-compose.yml
 description: >-
   llama.cpp inference server for GGUF models on CPU, with an OpenAI-compatible and Anthropic-compatible API
