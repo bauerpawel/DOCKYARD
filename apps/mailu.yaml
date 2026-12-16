@@ -1,0 +1,76 @@
+name: Mailu
+slug: mailu
+category: Communication
+type: compose
+image: ghcr.io/mailu/admin:2024.06.79
+compose: stacks/mailu/docker-compose.yml
+description: >-
+  Complete mail server for your own domains: SMTP with Postfix, IMAP and POP3 with Dovecot, Rspamd spam
+  filtering, DKIM, SPF and DMARC, aliases, relays, quotas, autoreplies and filters, with a web admin interface and
+  Roundcube or SnappyMail webmail. Includes its own nginx front end with Let's Encrypt certificates, an Unbound
+  resolver for DNS blocklists, and Valkey. The front end publishes the mail ports 25, 465, 587, 110, 995, 143, 993
+  and 4190 and the web ports 80 and 443 on every host address. The stack uses the fixed network 192.168.203.0/24.
+note: >-
+  Before deployment point an A record for the first name in MAILU_HOSTNAMES at this host, an MX record for
+  MAILU_DOMAIN at that name, and a reverse DNS (PTR) record for the IP at the same name; port 25 must be open
+  in both directions. Generate MAILU_SECRET_KEY with openssl rand -hex 16 and MAILU_ADMIN_PASSWORD with openssl rand
+  -hex 16: use only letters and digits, because Mailu passes it to a shell command. The administrator
+  MAILU_ADMIN_USER@MAILU_DOMAIN is created at first start if missing. With the letsencrypt flavor port 80 must be
+  reachable from the internet, so keep MAILU_HTTP_PORT at 80; with the cert flavor copy cert.pem and key.pem into
+  the certs volume. Sign in at https://MAIL-HOST/admin, generate DKIM keys for the domain and publish the DNS records
+  that the admin interface shows; webmail is at /webmail. If 192.168.203.0/24 is already used on the host, change
+  the subnet and the resolver address in the stack. Back up the data, mail, dkim and certs volumes. Documentation:
+  https://mailu.io/2024.06/compose/setup.html, https://mailu.io/2024.06/configuration.html and
+  https://mailu.io/2024.06/dns.html
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/mailu.png
+website: https://mailu.io/
+env:
+  - name: MAILU_DOMAIN
+    label: Mail domain
+    description: Required. Main domain of the e-mail addresses, such as example.com.
+  - name: MAILU_HOSTNAMES
+    label: Mail server host names
+    description: Required. Comma-separated host names of this server; the first is the main one, such as mail.example.com.
+  - name: MAILU_SECRET_KEY
+    label: Secret key
+    description: Required. Signs sessions; use openssl rand -hex 16.
+  - name: MAILU_ADMIN_USER
+    label: Administrator mailbox
+    description: Local part of the administrator address created at first start.
+    default: admin
+  - name: MAILU_ADMIN_PASSWORD
+    label: Administrator password
+    description: Required. Letters and digits only; use openssl rand -hex 16. Applies when the account is created.
+  - name: MAILU_TLS_FLAVOR
+    label: TLS certificates
+    description: letsencrypt obtains certificates for the web and mail ports; cert uses cert.pem and key.pem from the certs volume.
+    default: letsencrypt
+    select:
+      - text: Let's Encrypt
+        value: letsencrypt
+        default: true
+      - text: Let's Encrypt for mail only
+        value: mail-letsencrypt
+      - text: Own certificate
+        value: cert
+  - name: MAILU_WEBMAIL
+    label: Webmail
+    description: Webmail served at /webmail.
+    default: roundcube
+    select:
+      - text: Roundcube
+        value: roundcube
+        default: true
+      - text: SnappyMail
+        value: snappymail
+  - name: MAILU_RELAYHOST
+    label: Outgoing relay
+    description: Optional smarthost for outgoing mail, such as [smtp.example.net]:587; empty sends directly.
+  - name: MAILU_HTTP_PORT
+    label: Public HTTP port
+    description: Host TCP port for HTTP; Let's Encrypt needs 80.
+    default: '80'
+  - name: MAILU_HTTPS_PORT
+    label: Public HTTPS port
+    description: Host TCP port for the admin interface and webmail over HTTPS.
+    default: '443'

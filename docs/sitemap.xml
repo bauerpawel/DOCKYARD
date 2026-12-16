@@ -42,6 +42,9 @@
     <loc>https://dockyard.kim1.ovh/apps/actual/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/addy/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/adguard/</loc>
   </url>
   <url>
@@ -1435,6 +1438,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/mailpit/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/mailu/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/maintainerr/</loc>

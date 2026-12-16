@@ -120,6 +120,11 @@ one-shot schema migrations, administrators created by the first visitor or from 
 variables, a login-free read-only Datasette, and the Superset image that ships without
 database drivers.
 
+The [Mailu–addy.io setup guide](stacks/catalog-mail6.md) covers a complete mail server and
+an anonymous e-mail forwarding service, with the DNS records and open port 25 they need,
+administrators created from template variables or by the first registration, DKIM keys,
+and why SimpleLogin, Postal, Mox and Maddy were left out.
+
 The feed is served through [jsDelivr](https://www.jsdelivr.com/)'s CDN rather than raw.githubusercontent.com directly, for faster, more reliable loading worldwide. The scheduled workflows (below) purge jsDelivr's cache after every rebuild, so Portainer always sees the latest `templates.json` within seconds of a change landing on `main`.
 
 ## The website

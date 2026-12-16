@@ -1,0 +1,181 @@
+x-mailu-environment: &mailu-environment
+  SECRET_KEY: ${MAILU_SECRET_KEY:?Set MAILU_SECRET_KEY}
+  SUBNET: 192.168.203.0/24
+  DOMAIN: ${MAILU_DOMAIN:?Set MAILU_DOMAIN}
+  HOSTNAMES: ${MAILU_HOSTNAMES:?Set MAILU_HOSTNAMES}
+  POSTMASTER: admin
+  TLS_FLAVOR: ${MAILU_TLS_FLAVOR:-letsencrypt}
+  DISABLE_STATISTICS: 'True'
+  ADMIN: 'true'
+  WEBMAIL: ${MAILU_WEBMAIL:-roundcube}
+  API: 'false'
+  WEBDAV: none
+  ANTIVIRUS: none
+  SCAN_MACROS: 'false'
+  MESSAGE_SIZE_LIMIT: '50000000'
+  RELAYHOST: ${MAILU_RELAYHOST:-}
+  FETCHMAIL_ENABLED: 'False'
+  RECIPIENT_DELIMITER: '+'
+  DMARC_RUA: admin
+  DMARC_RUF: admin
+  WELCOME: 'false'
+  FULL_TEXT_SEARCH: en
+  WEBROOT_REDIRECT: /webmail
+  WEB_ADMIN: /admin
+  WEB_WEBMAIL: /webmail
+  WEB_API: /api
+  SITENAME: Mailu
+  CREDENTIAL_ROUNDS: '12'
+  LOG_LEVEL: INFO
+  TZ: Etc/UTC
+  DEFAULT_SPAM_THRESHOLD: '80'
+services:
+  front:
+    image: ghcr.io/mailu/nginx:2024.06.79
+    restart: unless-stopped
+    environment: *mailu-environment
+    ports:
+      - ${MAILU_HTTP_PORT:-80}:80
+      - ${MAILU_HTTPS_PORT:-443}:443
+      - '25:25'
+      - '465:465'
+      - '587:587'
+      - '110:110'
+      - '995:995'
+      - '143:143'
+      - '993:993'
+      - '4190:4190'
+    networks:
+      - default
+      - webmail
+    volumes:
+      - certs:/certs
+    depends_on:
+      - resolver
+    dns:
+      - 192.168.203.254
+  resolver:
+    image: ghcr.io/mailu/unbound:2024.06.79
+    restart: unless-stopped
+    environment: *mailu-environment
+    networks:
+      default:
+        ipv4_address: 192.168.203.254
+  admin:
+    image: ghcr.io/mailu/admin:2024.06.79
+    restart: unless-stopped
+    environment:
+      SECRET_KEY: ${MAILU_SECRET_KEY:?Set MAILU_SECRET_KEY}
+      SUBNET: 192.168.203.0/24
+      DOMAIN: ${MAILU_DOMAIN:?Set MAILU_DOMAIN}
+      HOSTNAMES: ${MAILU_HOSTNAMES:?Set MAILU_HOSTNAMES}
+      POSTMASTER: admin
+      TLS_FLAVOR: ${MAILU_TLS_FLAVOR:-letsencrypt}
+      DISABLE_STATISTICS: 'True'
+      ADMIN: 'true'
+      WEBMAIL: ${MAILU_WEBMAIL:-roundcube}
+      API: 'false'
+      WEBDAV: none
+      ANTIVIRUS: none
+      SCAN_MACROS: 'false'
+      MESSAGE_SIZE_LIMIT: '50000000'
+      RELAYHOST: ${MAILU_RELAYHOST:-}
+      FETCHMAIL_ENABLED: 'False'
+      RECIPIENT_DELIMITER: '+'
+      DMARC_RUA: admin
+      DMARC_RUF: admin
+      WELCOME: 'false'
+      FULL_TEXT_SEARCH: en
+      WEBROOT_REDIRECT: /webmail
+      WEB_ADMIN: /admin
+      WEB_WEBMAIL: /webmail
+      WEB_API: /api
+      SITENAME: Mailu
+      CREDENTIAL_ROUNDS: '12'
+      LOG_LEVEL: INFO
+      TZ: Etc/UTC
+      DEFAULT_SPAM_THRESHOLD: '80'
+      INITIAL_ADMIN_ACCOUNT: ${MAILU_ADMIN_USER:-admin}
+      INITIAL_ADMIN_DOMAIN: ${MAILU_DOMAIN:?Set MAILU_DOMAIN}
+      INITIAL_ADMIN_PW: ${MAILU_ADMIN_PASSWORD:?Set MAILU_ADMIN_PASSWORD}
+      INITIAL_ADMIN_MODE: ifmissing
+    volumes:
+      - data:/data
+      - dkim:/dkim
+    depends_on:
+      - redis
+      - resolver
+    dns:
+      - 192.168.203.254
+  imap:
+    image: ghcr.io/mailu/dovecot:2024.06.79
+    restart: unless-stopped
+    environment: *mailu-environment
+    volumes:
+      - mail:/mail
+    depends_on:
+      - front
+      - resolver
+    dns:
+      - 192.168.203.254
+  smtp:
+    image: ghcr.io/mailu/postfix:2024.06.79
+    restart: unless-stopped
+    environment: *mailu-environment
+    volumes:
+      - mailqueue:/queue
+    depends_on:
+      - front
+      - resolver
+    dns:
+      - 192.168.203.254
+  antispam:
+    image: ghcr.io/mailu/rspamd:2024.06.79
+    hostname: antispam
+    restart: unless-stopped
+    environment: *mailu-environment
+    volumes:
+      - filter:/var/lib/rspamd
+    depends_on:
+      - front
+      - redis
+      - resolver
+    dns:
+      - 192.168.203.254
+  webmail:
+    image: ghcr.io/mailu/webmail:2024.06.79
+    restart: unless-stopped
+    environment: *mailu-environment
+    networks:
+      - webmail
+    volumes:
+      - webmail:/data
+    depends_on:
+      - front
+  redis:
+    image: valkey/valkey:9.1.3
+    restart: unless-stopped
+    volumes:
+      - redis:/data
+    depends_on:
+      - resolver
+    dns:
+      - 192.168.203.254
+networks:
+  default:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 192.168.203.0/24
+  webmail:
+    driver: bridge
+volumes:
+  certs: {}
+  data: {}
+  dkim: {}
+  mail: {}
+  mailqueue: {}
+  filter: {}
+  webmail: {}
+  redis: {}
