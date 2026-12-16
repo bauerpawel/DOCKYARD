@@ -1,0 +1,25 @@
+services:
+  remark42:
+    image: ghcr.io/umputun/remark42:v1.19.0
+    restart: unless-stopped
+    environment:
+      REMARK_URL: ${REMARK42_URL:-http://localhost:8080}
+      SECRET: ${REMARK42_SECRET:?Set REMARK42_SECRET}
+      SITE: ${REMARK42_SITE:-remark}
+      ADMIN_SHARED_ID: ${REMARK42_ADMIN_IDS:-}
+      AUTH_ANON: ${REMARK42_AUTH_ANON:-false}
+      AUTH_EMAIL_ENABLE: ${REMARK42_AUTH_EMAIL:-true}
+      AUTH_EMAIL_FROM: ${REMARK42_EMAIL_FROM:-}
+      AUTH_GITHUB_CID: ${REMARK42_GITHUB_CLIENT_ID:-}
+      AUTH_GITHUB_CSEC: ${REMARK42_GITHUB_CLIENT_SECRET:-}
+      SMTP_HOST: ${REMARK42_SMTP_HOST:-}
+      SMTP_PORT: ${REMARK42_SMTP_PORT:-587}
+      SMTP_STARTTLS: ${REMARK42_SMTP_STARTTLS:-true}
+      SMTP_USERNAME: ${REMARK42_SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${REMARK42_SMTP_PASSWORD:-}
+    ports:
+      - 127.0.0.1:${REMARK42_PORT:-8080}:8080
+    volumes:
+      - data:/srv/var
+volumes:
+  data: {}

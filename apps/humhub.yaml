@@ -1,0 +1,36 @@
+name: HumHub
+slug: humhub
+category: Communication
+type: compose
+image: humhub/humhub:1.19.5
+compose: stacks/humhub/docker-compose.yml
+description: >-
+  Open-source social network and intranet for companies, schools and communities: spaces with streams, posts,
+  comments and likes, user profiles and directories, notifications, file sharing and a marketplace of modules
+  such as calendar, wiki, tasks, polls and LDAP or SSO sign-in. The official image bundles the web server, cron,
+  queue workers and live updates. Includes private MariaDB 11.8. HumHub serves plain HTTP on host loopback.
+  AMD64 only: release images before HumHub 1.20 are not published for ARM64.
+note: >-
+  Generate HUMHUB_DB_PASSWORD with openssl rand -hex 32; it applies when the database volume is created. After the
+  first start open http://localhost:8080 straight away and finish the installer: the database is already configured,
+  and the installer creates the administrator account. Until then anyone who reaches the port can run it, so keep
+  the port on loopback or behind an SSH tunnel. For public access put an HTTPS proxy in front of the port, with
+  the Host and X-Forwarded-Proto headers. HUMHUB_TRUSTED_PROXIES must contain the address the proxy connects from
+  as seen by the container; the default covers Docker's usual bridge networks. Configure e-mail under
+  Administration > Settings > Advanced > E-Mail. Modules installed from the marketplace stay in the data volume.
+  Back up the data and database volumes together. Documentation: https://github.com/humhub/docker#readme and
+  https://docs.humhub.org/docs/admin/reverse-proxy
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/humhub.svg
+website: https://www.humhub.com/
+env:
+  - name: HUMHUB_DB_PASSWORD
+    label: Database password
+    description: Required. Use openssl rand -hex 32; applies when the database volume is created.
+  - name: HUMHUB_TRUSTED_PROXIES
+    label: Trusted proxies
+    description: JSON list of addresses or networks whose forwarded headers HumHub accepts, without extra quotes.
+    default: '["172.16.0.0/12","192.168.0.0/16"]'
+  - name: HUMHUB_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for HumHub.
+    default: '8080'
