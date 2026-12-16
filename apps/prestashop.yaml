@@ -1,0 +1,62 @@
+name: PrestaShop
+slug: prestashop
+category: Business & Finance
+type: compose
+image: prestashop/prestashop:9.2.1-apache
+compose: stacks/prestashop/docker-compose.yml
+description: >-
+  Open-source e-commerce platform for online shops: catalog with combinations and stock, orders, customers, carriers,
+  taxes, discounts, multiple languages and currencies, and a large module and theme marketplace. The official image
+  installs the shop automatically on first start, with the administrator from the template and a renamed back-office
+  folder. Includes private MySQL 8.4. The shop listens on host loopback.
+note: >-
+  Generate PRESTASHOP_DB_PASSWORD with openssl rand -hex 32: the installer passes it on a command line, so keep it
+  free of spaces. Choose a hard-to-guess PRESTASHOP_ADMIN_DIR such as admin-7f3k9; the back office is then at
+  http://localhost:8080/PRESTASHOP_ADMIN_DIR. PRESTASHOP_DOMAIN is stored in the database at installation: set it
+  to the host and port customers will use, for example shop.example.com, before the first start. The first start
+  installs PrestaShop into the data volume, which takes a few minutes, and creates the administrator from PRESTASHOP_ADMIN_EMAIL
+  and PRESTASHOP_ADMIN_PASSWORD; later changes to these variables have no effect. Behind an HTTPS proxy set PRESTASHOP_ENABLE_SSL
+  to 1 before installation, or turn on SSL later under Shop Parameters > General. Configure e-mail under Advanced
+  Parameters > E-mail. Back up the data and database volumes together. Documentation: https://devdocs.prestashop-project.org/9/basics/installation/
+  and https://github.com/PrestaShop/docker#readme
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/prestashop.svg
+website: https://www.prestashop.com/
+env:
+  - name: PRESTASHOP_DB_PASSWORD
+    label: Database password
+    description: Required. Use openssl rand -hex 32; applies when the database volume is created.
+  - name: PRESTASHOP_ADMIN_EMAIL
+    label: Administrator email
+    description: Required. Sign-in email of the back-office administrator created at installation.
+  - name: PRESTASHOP_ADMIN_PASSWORD
+    label: Administrator password
+    description: Required. Password of that administrator, used only at installation.
+  - name: PRESTASHOP_ADMIN_DIR
+    label: Back-office folder
+    description: Required. Name of the back-office folder, letters, digits and hyphens, for example admin-7f3k9.
+  - name: PRESTASHOP_DOMAIN
+    label: Shop domain
+    description: Host name and optional port of the shop without scheme, stored at installation.
+    default: localhost:8080
+  - name: PRESTASHOP_LANGUAGE
+    label: Default language
+    description: Two-letter language code installed as default, for example en, pl, de or fr.
+    default: en
+  - name: PRESTASHOP_COUNTRY
+    label: Default country
+    description: Two-letter country code of the shop, for example GB, PL, DE or FR.
+    default: GB
+  - name: PRESTASHOP_ENABLE_SSL
+    label: HTTPS links
+    description: 1 makes the installer generate HTTPS links, for a shop behind an HTTPS proxy.
+    default: '0'
+    select:
+      - text: 'off'
+        value: '0'
+        default: true
+      - text: 'on'
+        value: '1'
+  - name: PRESTASHOP_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the shop and back office.
+    default: '8080'

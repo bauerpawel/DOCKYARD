@@ -1,0 +1,35 @@
+services:
+  evershop:
+    image: evershop/evershop:2.4.0
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: '5432'
+      DB_USER: evershop
+      DB_PASSWORD: ${EVERSHOP_DB_PASSWORD:?Set EVERSHOP_DB_PASSWORD}
+      DB_NAME: evershop
+      DB_SSLMODE: disable
+    ports:
+      - 127.0.0.1:${EVERSHOP_PORT:-3000}:3000
+    volumes:
+      - media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:18.6-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: evershop
+      POSTGRES_USER: evershop
+      POSTGRES_PASSWORD: ${EVERSHOP_DB_PASSWORD:?Set EVERSHOP_DB_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U evershop -d evershop"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  media: {}
+  database: {}
