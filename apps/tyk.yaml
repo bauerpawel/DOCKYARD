@@ -1,0 +1,29 @@
+name: Tyk Gateway
+slug: tyk
+category: Networking
+type: compose
+image: tykio/tyk-gateway:v5.16.0
+compose: stacks/tyk/docker-compose.yml
+description: >-
+  Open-source API gateway for REST, GraphQL, TCP and gRPC APIs: authentication with keys, JWT, OAuth 2.0 and mTLS,
+  rate limits and quotas, policies, request and response transformations, caching and OpenAPI-based API
+  definitions. The open-source gateway has no web UI; manage it through the Gateway API with the secret from the
+  template. API definitions and policies are kept in volumes, keys in private Valkey. Listens on host loopback.
+note: >-
+  Generate TYK_SECRET with openssl rand -hex 32; it authorizes the Gateway API in the x-tyk-authorization header.
+  Check the gateway with curl http://localhost:8080/hello, list APIs with curl -H "x-tyk-authorization:
+  TYK_SECRET" http://localhost:8080/tyk/apis, create an API definition with a POST to /tyk/apis or /tyk/apis/oas
+  and then call /tyk/reload/group to load it. Create API keys with /tyk/keys. A one-shot container gives the
+  gateway's non-root user ownership of the definition and policy volumes. For public traffic put an HTTPS proxy in
+  front of the port. Back up the apps, policies and redis volumes. Documentation:
+  https://tyk.io/docs/tyk-oss-gateway/ and https://tyk.io/docs/tyk-gateway-api/
+logo: https://tyk.io/assets/e642be8a0c-Tyk-site-favicon.svg
+website: https://tyk.io/
+env:
+  - name: TYK_SECRET
+    label: Gateway API secret
+    description: Required. Value of the x-tyk-authorization header for the Gateway API; use openssl rand -hex 32.
+  - name: TYK_PORT
+    label: Local gateway port
+    description: Free host TCP port bound to 127.0.0.1 for proxied APIs and the Gateway API.
+    default: '8080'

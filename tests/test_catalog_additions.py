@@ -68,6 +68,7 @@ SLUGS = [
     "prestashop", "evershop",
     "humhub", "remark42", "isso",
     "bunkerweb", "anubis",
+    "kong", "hasura", "tyk", "novu",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -260,6 +261,7 @@ EXAMPLES = {
     "PRESTASHOP_ADMIN_DIR": "admin-7f3k9",
     "ISSO_WEBSITE_URL": "https://blog.example.com",
     "ANUBIS_TARGET": "http://host.docker.internal:8080",
+    "NOVU_STORE_ENCRYPTION_KEY": "c" * 32,
 }
 
 
@@ -2348,3 +2350,74 @@ def test_waf_batch_shares_internal_credentials_and_configures_the_upstream(tmp_p
     assert anubis["environment"]["BIND"] == ":8923"
     assert [(port["host_ip"], port["published"], port["target"]) for port in anubis["ports"]] == [("127.0.0.1", "8923", 8923)]
     assert anubis["healthcheck"]["test"] == ["CMD", "anubis", "--healthcheck"]
+
+
+GATEWAY_SLUGS = ["kong", "hasura", "tyk", "novu"]
+
+
+def test_gateway_batch_pins_images_keeps_ports_local_and_backends_private(additions):
+    postgres = yaml.safe_load((ROOT / "apps/postgresql.yaml").read_text(encoding="utf-8"))["image"]
+    valkey = yaml.safe_load((ROOT / "apps/valkey.yaml").read_text(encoding="utf-8"))["image"]
+    stacks = {slug: yaml.safe_load((ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))["services"]
+              for slug in GATEWAY_SLUGS}
+    for slug, services in stacks.items():
+        for name, service in services.items():
+            assert ":" in service["image"] and not service["image"].endswith(":latest"), (slug, name)
+            for key in ["build", "privileged", "cap_add", "devices", "network_mode", "ipc", "pid", "user"]:
+                assert key not in service, (slug, name, key)
+            assert all(isinstance(volume, str) and not volume.startswith(("/", ".", "~", "$"))
+                       for volume in service.get("volumes", [])), (slug, name)
+            assert all(port.startswith("127.0.0.1:") for port in service.get("ports", [])), (slug, name)
+    for slug, name in [("kong", "db"), ("hasura", "db"), ("tyk", "redis"), ("novu", "mongodb"), ("novu", "redis"),
+                       ("novu", "worker")]:
+        assert not stacks[slug][name].get("ports"), (slug, name)
+    # Kong 3.9 is not listed as tested with PostgreSQL 18, whose image also moved the data directory.
+    assert stacks["kong"]["db"]["image"].startswith("postgres:16.") and stacks["kong"]["db"]["volumes"] == ["database:/var/lib/postgresql/data"]
+    assert stacks["hasura"]["db"]["image"] == postgres
+    assert stacks["tyk"]["redis"]["image"] == stacks["novu"]["redis"]["image"] == valkey
+    for slug, name in [("kong", "migrations"), ("tyk", "permissions")]:
+        assert stacks[slug][name]["restart"] == "no", slug
+    assert stacks["kong"]["kong"]["depends_on"]["migrations"]["condition"] == "service_completed_successfully"
+    assert stacks["tyk"]["tyk"]["depends_on"]["permissions"]["condition"] == "service_completed_successfully"
+    assert stacks["tyk"]["permissions"]["command"] == ["chown", "-R", "65532:65532", "/apps", "/policies"]
+    assert "no authentication" in additions["kong"]["description"]
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_gateway_batch_shares_credentials_and_wires_browser_addresses(tmp_path, additions):
+    values = {slug: env_for(additions[slug]) for slug in GATEWAY_SLUGS}
+    kong = resolved_stack(tmp_path, additions, "kong")["services"]
+    password = values["kong"]["KONG_DB_PASSWORD"]
+    assert kong["db"]["environment"]["POSTGRES_PASSWORD"] == password
+    for name in ["kong", "migrations"]:
+        assert kong[name]["environment"]["KONG_PG_PASSWORD"] == password, name
+        assert kong[name]["environment"]["KONG_PG_HOST"] == "db" and kong[name]["environment"]["KONG_DATABASE"] == "postgres"
+    assert kong["migrations"]["command"] == ["sh", "-c", "kong migrations bootstrap && kong migrations up && kong migrations finish"]
+    assert kong["kong"]["environment"]["KONG_ADMIN_GUI_API_URL"] == "http://localhost:8001"
+    assert kong["kong"]["environment"]["KONG_ANONYMOUS_REPORTS"] == "off"
+    hasura = resolved_stack(tmp_path, additions, "hasura")["services"]
+    environment = hasura["hasura"]["environment"]
+    database = f"postgres://hasura:{values['hasura']['HASURA_DB_PASSWORD']}@db:5432/hasura"
+    assert environment["HASURA_GRAPHQL_METADATA_DATABASE_URL"] == environment["PG_DATABASE_URL"] == database
+    assert environment["HASURA_GRAPHQL_ADMIN_SECRET"] == values["hasura"]["HASURA_ADMIN_SECRET"]
+    assert (environment["HASURA_GRAPHQL_DEV_MODE"], environment["HASURA_GRAPHQL_ENABLE_TELEMETRY"]) == ("false", "false")
+    tyk = resolved_stack(tmp_path, additions, "tyk")["services"]
+    environment = tyk["tyk"]["environment"]
+    assert environment["TYK_GW_SECRET"] == values["tyk"]["TYK_SECRET"] and environment["TYK_GW_STORAGE_HOST"] in tyk
+    targets = {volume["source"]: volume["target"] for volume in tyk["tyk"]["volumes"]}
+    assert (targets["apps"], targets["policies"]) == (environment["TYK_GW_APPPATH"], environment["TYK_GW_POLICIES_POLICYPATH"])
+    assert not any(target.startswith("/opt/tyk-gateway") for target in targets.values())
+    novu = resolved_stack(tmp_path, additions, "novu")["services"]
+    mongo = f"mongodb://novu:{values['novu']['NOVU_MONGO_PASSWORD']}@mongodb:27017/novu-db?authSource=admin"
+    assert novu["mongodb"]["environment"]["MONGO_INITDB_ROOT_PASSWORD"] == values["novu"]["NOVU_MONGO_PASSWORD"]
+    for name in ["api", "worker", "ws"]:
+        assert novu[name]["environment"]["MONGO_URL"] == mongo, name
+        assert novu[name]["environment"]["REDIS_HOST"] in novu, name
+    for name in ["api", "ws"]:
+        assert novu[name]["environment"]["JWT_SECRET"] == values["novu"]["NOVU_JWT_SECRET"], name
+    for name in ["api", "worker"]:
+        assert novu[name]["environment"]["STORE_ENCRYPTION_KEY"] == "c" * 32, name
+    api = novu["api"]["environment"]
+    assert (api["FRONT_BASE_URL"], api["DISABLE_USER_REGISTRATION"], api["IS_SELF_HOSTED"]) == ("http://localhost:4000", "false", "true")
+    assert novu["dashboard"]["environment"] == {"VITE_API_HOSTNAME": "http://localhost:3000",
+                                                "VITE_WEBSOCKET_HOSTNAME": "http://localhost:3002"}
