@@ -1014,6 +1014,9 @@
     <loc>https://dockyard.kim1.ovh/apps/homelab-monitor/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/homelable/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/homepage-container/</loc>
   </url>
   <url>
@@ -1884,6 +1887,9 @@
     <loc>https://dockyard.kim1.ovh/apps/peertube/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/pegaprox/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/pelican-panel/</loc>
   </url>
   <url>
@@ -2031,7 +2037,25 @@
     <loc>https://dockyard.kim1.ovh/apps/prowlarr/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/proxcenter/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/proxitok/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/proxlb/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/pbs-client/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/proxmox-backup-server/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/pbs-exporter/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/proxmox-datacenter-manager/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/pve-exporter/</loc>
@@ -2047,6 +2071,15 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/pure-ftp-server/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/pve-panel/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/pvepilot/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/pvmss/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/pwndrop/</loc>

@@ -1,0 +1,77 @@
+name: Proxmox Backup Client
+slug: pbs-client
+category: Cloud & Storage
+type: compose
+image: aterfax/pbs-client:latest
+compose: stacks/pbs-client/docker-compose.yml
+description: >-
+  Scheduled, client-side encrypted backups of a host directory to a Proxmox Backup Server, using the official proxmox-backup-client
+  in a community container by Aterfax: incremental and deduplicated archives on a cron schedule, API token login,
+  datastore namespaces, restore and listing helpers inside the container, and optional email or Healthchecks
+  notifications. It mounts a selected host directory read-only; this host bind requires separate MCP host-access
+  approval. The image publishes only date tags per architecture, so the template uses the multi-architecture latest
+  tag. No port is published.
+note: >-
+  On the backup server create a user and an API token and give both the DatastoreBackup and DatastoreReader roles on
+  /datastore/NAME, because a token gets only the roles its user also holds. Set PBS_CLIENT_AUTH_ID to the full token
+  id, for example backup@pbs!docker. Set PBS_CLIENT_FINGERPRINT to the server
+  fingerprint when it uses a self-signed certificate. PBS_CLIENT_SOURCE_DIR must be an existing host directory; it
+  is not created. Deploy once with PBS_CLIENT_ENCRYPTION_PASSWORD empty: the first start creates the encryption key
+  in the config volume and prints its password once in the container log. Copy that password, set it as PBS_CLIENT_ENCRYPTION_PASSWORD,
+  redeploy, run docker exec CONTAINER backupnow and check the log. Treat the first log as secret, and copy encryption-key.json
+  from the config volume with its password to storage outside this host: without both, encrypted backups cannot
+  be restored. PBS_CLIENT_HOSTNAME names the backup group (host/NAME). Backups then run on PBS_CLIENT_SCHEDULE only;
+  restore-backup, list-all-backups and lastbackup run inside the container, and restoring into the directory requires
+  a writable mount. Documentation: https://github.com/Aterfax/pbs-client-docker#readme
+logo: https://opengraph.githubassets.com/1/Aterfax/pbs-client-docker
+website: https://github.com/Aterfax/pbs-client-docker
+env:
+  - name: PBS_CLIENT_ENDPOINT
+    label: Backup server
+    description: Required. Host name or IP address of the Proxmox Backup Server, without scheme.
+  - name: PBS_CLIENT_DATASTORE
+    label: Datastore
+    description: Name of the target datastore on the backup server.
+    default: data
+  - name: PBS_CLIENT_NAMESPACE
+    label: Datastore namespace
+    description: Optional namespace inside the datastore; leave empty for the root namespace.
+  - name: PBS_CLIENT_AUTH_ID
+    label: API token id
+    description: Required. Full token id in user@realm!name form, for example backup@pbs!docker.
+  - name: PBS_CLIENT_API_SECRET
+    label: API token secret
+    description: Required. Secret of the API token.
+  - name: PBS_CLIENT_FINGERPRINT
+    label: Server fingerprint
+    description: Optional. Certificate fingerprint of a self-signed backup server, from Dashboard > Show Fingerprint.
+  - name: PBS_CLIENT_ENCRYPTION_PASSWORD
+    label: Encryption key password
+    description: Leave empty on the first deployment; then set the password the first start printed in the log.
+  - name: PBS_CLIENT_MASTER_KEYPAIR
+    label: RSA master key
+    description: On also generates an RSA master key pair whose private key can recover the encryption key; move
+      it offline if you use it.
+    default: 'off'
+    select:
+      - text: 'off'
+        value: 'off'
+        default: true
+      - text: 'on'
+        value: 'on'
+  - name: PBS_CLIENT_SCHEDULE
+    label: Backup schedule
+    description: Cron expression with five fields, in the container time zone.
+    default: 0 3 * * *
+  - name: PBS_CLIENT_SOURCE_DIR
+    label: Directory to back up
+    description: Required. Existing absolute host directory, mounted read-only at /backups/data. It is not created
+      automatically.
+  - name: PBS_CLIENT_HOSTNAME
+    label: Backup group name
+    description: Container host name, used as the backup group host/NAME on the server.
+    default: docker-host
+  - name: TZ
+    label: Time zone
+    description: IANA time zone for the schedule, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

@@ -1,0 +1,32 @@
+services:
+  pve-panel:
+    image: ghcr.io/sebastianflint/pve-panel:1.16.0
+    init: true
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: '3000'
+      ADMIN_HOST: 0.0.0.0
+      ADMIN_PORT: '3001'
+      DB_PATH: /app/data/panel.db
+      JWT_SECRET: ${PVE_PANEL_JWT_SECRET:?Set PVE_PANEL_JWT_SECRET}
+      COOKIE_SECURE: ${PVE_PANEL_COOKIE_SECURE:-true}
+      PANEL_PUBLIC_URL: ${PVE_PANEL_PUBLIC_URL:-http://localhost:3000}
+      ADMIN_PUBLIC_URL: ${PVE_PANEL_ADMIN_URL:-http://localhost:3001}
+      INITIAL_ADMIN_EMAIL: ${PVE_PANEL_ADMIN_EMAIL:?Set PVE_PANEL_ADMIN_EMAIL}
+      INITIAL_ADMIN_PASSWORD: ${PVE_PANEL_ADMIN_PASSWORD:?Set PVE_PANEL_ADMIN_PASSWORD}
+      PVE_URL: ${PVE_PANEL_PROXMOX_URL:?Set PVE_PANEL_PROXMOX_URL}
+      PVE_TOKEN_ID: ${PVE_PANEL_TOKEN_ID:?Set PVE_PANEL_TOKEN_ID}
+      PVE_TOKEN_SECRET: ${PVE_PANEL_TOKEN_SECRET:?Set PVE_PANEL_TOKEN_SECRET}
+      PVE_VERIFY_TLS: ${PVE_PANEL_VERIFY_TLS:-true}
+      PVE_CA_FILE: ${PVE_PANEL_CA_FILE:-}
+      PVE_POOL: ${PVE_PANEL_POOL:-customers}
+    ports:
+      - 127.0.0.1:${PVE_PANEL_PORT:-3000}:3000
+      - 127.0.0.1:${PVE_PANEL_ADMIN_PORT:-3001}:3001
+    volumes:
+      - data:/app/data
+      - ca:/app/certs:ro
+volumes:
+  data: {}
+  ca: {}

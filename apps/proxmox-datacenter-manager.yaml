@@ -1,0 +1,35 @@
+name: Proxmox Datacenter Manager
+slug: proxmox-datacenter-manager
+category: Utilities
+type: compose
+image: dockurr/proxmox-dm:1.1.11
+compose: stacks/proxmox-datacenter-manager/docker-compose.yml
+description: >-
+  Proxmox Datacenter Manager, the official Proxmox interface for several Proxmox VE clusters and Proxmox Backup
+  Servers, in a community Docker container by dockur: resource overview, metrics, guest power actions, remote migration
+  between clusters and update status. The container is not affiliated with Proxmox Server Solutions. Its entrypoint
+  refuses to start without privileged mode, which grants broad access to the host, so deployment through the MCP
+  plan needs MCP approval. The HTTPS web UI listens on host loopback.
+note: >-
+  Set PDM_ROOT_PASSWORD to a long unique password; the container applies it to root at every start, so changing
+  the variable and redeploying changes the password. Open https://localhost:8443, accept the self-signed certificate
+  and sign in as root with realm Linux PAM. Add each Proxmox VE cluster or Backup Server under Remotes with a node
+  address, its certificate fingerprint and an administrator login or API token; Datacenter Manager only connects
+  out to ports 8006 and 8007. Run it only on a host you trust with privileged containers, use an SSH tunnel or an
+  HTTPS proxy for remote access, and back up the config and data volumes. Documentation: https://pdm.proxmox.com/docs/
+  and https://github.com/dockur/proxmox-dm
+logo: https://raw.githubusercontent.com/dockur/proxmox/master/.github/logo.png
+website: https://github.com/dockur/proxmox-dm
+env:
+  - name: PDM_ROOT_PASSWORD
+    label: Root password
+    description: Required. Password of root@pam for the web UI, applied at every start. Generate with openssl rand
+      -hex 24.
+  - name: PDM_PORT
+    label: Local HTTPS port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '8443'
+  - name: TZ
+    label: Time zone
+    description: IANA time zone, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

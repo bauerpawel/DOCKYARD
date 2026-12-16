@@ -1,0 +1,38 @@
+services:
+  proxcenter:
+    image: ghcr.io/adminsyspro/proxcenter-frontend:1.6.0
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://proxcenter:${PROXCENTER_DB_PASSWORD:?Set PROXCENTER_DB_PASSWORD}@db:5432/proxcenter?schema=public
+      APP_SECRET: ${PROXCENTER_APP_SECRET:?Set PROXCENTER_APP_SECRET}
+      NEXTAUTH_SECRET: ${PROXCENTER_AUTH_SECRET:?Set PROXCENTER_AUTH_SECRET}
+      NEXTAUTH_URL: ${PROXCENTER_URL:-http://localhost:3000}
+      APP_URL: ${PROXCENTER_URL:-http://localhost:3000}
+      TLS_ENABLED: 'false'
+      PROXCENTER_INSTANCE_ID: proxcenter-frontend
+    ports:
+      - 127.0.0.1:${PROXCENTER_PORT:-3000}:3000
+    volumes:
+      - data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:18.6-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: proxcenter
+      POSTGRES_USER: proxcenter
+      POSTGRES_PASSWORD: ${PROXCENTER_DB_PASSWORD:?Set PROXCENTER_DB_PASSWORD}
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U proxcenter -d proxcenter"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  data: {}
+  database: {}

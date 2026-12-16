@@ -1,0 +1,75 @@
+name: Homelable
+slug: homelable
+category: Monitoring
+type: compose
+image: ghcr.io/pouzor/homelable-backend:3.8.0
+compose: stacks/homelable/docker-compose.yml
+description: >-
+  Homelab infrastructure visualizer: an interactive network diagram with live status checks, network scans, rack
+  canvases with port-to-port patching, floor plans and a Markdown documentation space. It imports Proxmox VE hosts,
+  virtual machines and containers through the API with a read-only token and can keep them in sync, alongside
+  Unraid, UniFi, Zigbee and Z-Wave imports. Login uses a bcrypt hash set in the template, with no default password.
+  Keeps its data in SQLite. The web UI listens on host loopback.
+note: >-
+  Generate HOMELABLE_SECRET_KEY with openssl rand -hex 32 and the password hash with docker run --rm
+  ghcr.io/pouzor/homelable-backend:3.8.0 python -c 'import bcrypt; print(bcrypt.hashpw(b"PASSWORD",
+  bcrypt.gensalt()).decode())'. Treat the hash as a secret; in Portainer/MCP environment inputs use ordinary dollar
+  signs, and double them only when embedding the hash directly in Compose YAML. To change the login later, change the variables
+  and redeploy. Open http://localhost:3000; keep HOMELABLE_URL equal to the address in the browser. For Proxmox VE
+  create a user and token with read-only rights: pveum user add homelable@pve; pveum acl modify / --users homelable@pve
+  --roles PVEAuditor; pveum user token add homelable@pve homelable --privsep 1; pveum acl modify / --tokens
+  'homelable@pve!homelable' --roles PVEAuditor. Paste it into the Proxmox
+  Import dialog for a one-off import, or set the HOMELABLE_PROXMOX variables and turn on auto-sync in Settings;
+  set HOMELABLE_PROXMOX_VERIFY_TLS false only for a self-signed certificate on a trusted network. Guest IP addresses
+  need the QEMU guest agent. Network scans run from the Docker bridge, so they find hosts in HOMELABLE_SCAN_RANGES
+  but not their MAC addresses. The MCP sidecar of the upstream Compose file is not part of this template. For remote
+  access use an SSH tunnel or an HTTPS proxy. Back up the data volume. Documentation: https://github.com/Pouzor/homelable/blob/main/docs/proxmox-import.md
+logo: https://raw.githubusercontent.com/Pouzor/homelable/v3.8.0/docs/logo/icon.svg
+website: https://homelable.net/
+env:
+  - name: HOMELABLE_SECRET_KEY
+    label: Session signing key
+    description: Required. Signs login sessions; generate with openssl rand -hex 32.
+  - name: HOMELABLE_USERNAME
+    label: Login name
+    description: User name for the web UI.
+    default: admin
+  - name: HOMELABLE_PASSWORD_HASH
+    label: Password bcrypt hash
+    description: Required. Bcrypt hash of the web UI password, made with the command in the setup note.
+  - name: HOMELABLE_URL
+    label: Browser URL
+    description: Full address used in the browser, including scheme and port; requests from other origins are refused.
+    default: http://localhost:3000
+  - name: HOMELABLE_SCAN_RANGES
+    label: Scan ranges
+    description: JSON array of CIDR ranges offered for network scans, for example ["192.168.1.0/24","10.0.0.0/24"].
+    default: '["192.168.1.0/24"]'
+  - name: HOMELABLE_PROXMOX_HOST
+    label: Proxmox host
+    description: Optional. Host name or IP address of a Proxmox VE node for auto-sync; one node returns the whole
+      cluster.
+  - name: HOMELABLE_PROXMOX_PORT
+    label: Proxmox API port
+    description: Proxmox VE API port.
+    default: '8006'
+  - name: HOMELABLE_PROXMOX_TOKEN_ID
+    label: Proxmox token id
+    description: Optional. Full token id for auto-sync, for example homelable@pve!homelable.
+  - name: HOMELABLE_PROXMOX_TOKEN_SECRET
+    label: Proxmox token secret
+    description: Optional. Secret of the read-only token; required for auto-sync.
+  - name: HOMELABLE_PROXMOX_VERIFY_TLS
+    label: Verify Proxmox certificate
+    description: Keep true for a trusted certificate. False accepts any certificate.
+    default: 'true'
+    select:
+      - text: 'true'
+        value: 'true'
+        default: true
+      - text: 'false'
+        value: 'false'
+  - name: HOMELABLE_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '3000'

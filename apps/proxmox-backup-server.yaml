@@ -1,0 +1,36 @@
+name: Proxmox Backup Server
+slug: proxmox-backup-server
+category: Cloud & Storage
+type: compose
+image: dockurr/proxmox-backup:4.2.15
+compose: stacks/proxmox-backup-server/docker-compose.yml
+description: >-
+  Proxmox Backup Server 4 in a community Docker container by dockur: deduplicated, compressed and optionally
+  client-side encrypted backups of Proxmox VE virtual machines and containers and of hosts with the backup client,
+  with verification, pruning, garbage collection, sync jobs and file-level restore. The container is not affiliated
+  with Proxmox Server Solutions and runs without privileged mode. The HTTPS port is published on all host interfaces,
+  because Proxmox VE nodes and backup clients connect to it.
+note: >-
+  Set PBS_ROOT_PASSWORD to a long unique password; the container applies it to root at every start. Open https://HOST:8007,
+  accept the self-signed certificate and sign in as root with realm Linux PAM. The first start creates the datastore
+  data inside the data volume; to keep backups on another disk, mount it into the stack and add a datastore on it.
+  Copy the fingerprint from Dashboard > Show Fingerprint, create a user or API token with the DatastoreBackup role
+  on the datastore, and add the server in Proxmox VE under Datacenter > Storage > Add > Proxmox Backup Server. Port
+  8007 accepts root logins: allow it only from your Proxmox nodes and backup clients. On a Raspberry Pi 5, boot the
+  4k page-size kernel or backups fail. Back up the config volume and keep the datastore on reliable storage. Documentation:
+  https://pbs.proxmox.com/docs/ and https://github.com/dockur/proxmox-backup
+logo: https://raw.githubusercontent.com/dockur/proxmox/master/.github/logo.png
+website: https://github.com/dockur/proxmox-backup
+env:
+  - name: PBS_ROOT_PASSWORD
+    label: Root password
+    description: Required. Password of root@pam for the web UI and API, applied at every start. Generate with openssl
+      rand -hex 24.
+  - name: PBS_PORT
+    label: HTTPS port
+    description: Free host TCP port published on all interfaces for the web UI, API and backup traffic.
+    default: '8007'
+  - name: TZ
+    label: Time zone
+    description: IANA time zone for schedules, for example Europe/Warsaw or Etc/UTC.
+    default: Etc/UTC

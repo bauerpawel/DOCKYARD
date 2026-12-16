@@ -1,0 +1,33 @@
+services:
+  pvepilot:
+    image: ghcr.io/bauerpawel/pvepilot:1.0.0
+    restart: unless-stopped
+    environment:
+      MCP_AUTH_TOKEN: ${PVEPILOT_AUTH_TOKEN:?Set PVEPILOT_AUTH_TOKEN}
+      MCP_PUBLIC_URL: ${PVEPILOT_PUBLIC_URL:-}
+      MCP_ALLOWED_HOSTS: ${PVEPILOT_ALLOWED_HOSTS:-127.0.0.1:*,localhost:*}
+      MCP_ALLOWED_ORIGINS: ${PVEPILOT_ALLOWED_ORIGINS:-http://127.0.0.1:*,http://localhost:*}
+      PROXMOX_HOST: ${PVEPILOT_PROXMOX_HOST:?Set PVEPILOT_PROXMOX_HOST}
+      PROXMOX_PORT: ${PVEPILOT_PROXMOX_PORT:-8006}
+      PROXMOX_USER: ${PVEPILOT_PROXMOX_USER:-mcp@pve}
+      PROXMOX_TOKEN_NAME: ${PVEPILOT_TOKEN_NAME:?Set PVEPILOT_TOKEN_NAME}
+      PROXMOX_TOKEN_SECRET: ${PVEPILOT_TOKEN_SECRET:?Set PVEPILOT_TOKEN_SECRET}
+      PROXMOX_VERIFY_SSL: ${PVEPILOT_VERIFY_SSL:-true}
+      PROXMOX_CA_FILE: ${PVEPILOT_CA_FILE:-}
+      PROXMOX_ENABLE_WRITE: ${PVEPILOT_ENABLE_WRITE:-false}
+      PROXMOX_WRITE_USER: ${PVEPILOT_WRITE_USER:-mcp-write@pve}
+      PROXMOX_WRITE_TOKEN_NAME: ${PVEPILOT_WRITE_TOKEN_NAME:-}
+      PROXMOX_WRITE_TOKEN_SECRET: ${PVEPILOT_WRITE_TOKEN_SECRET:-}
+    ports:
+      - 127.0.0.1:${PVEPILOT_PORT:-8000}:8000
+    volumes:
+      - ca:/etc/pvepilot/ca:ro
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+volumes:
+  ca: {}

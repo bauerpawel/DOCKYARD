@@ -1,0 +1,91 @@
+name: ProxLB
+slug: proxlb
+category: Automation
+type: compose
+image: ghcr.io/credativ/proxlb:v2.4.0
+compose: stacks/proxlb/docker-compose.yml
+description: >-
+  Resource scheduler and load balancer for Proxmox VE clusters, maintained by credativ: it reads node and guest
+  usage through the Proxmox API and live-migrates virtual machines and containers until memory, CPU or disk use
+  is even, honouring affinity, anti-affinity, pinning and ignore rules set as Proxmox tags. This template runs it as
+  a daemon from an inline configuration and starts with migrations off, so it only calculates the balance until
+  they are turned on. No port is published and nothing is stored. Needs Docker Compose 2.23.1 or newer.
+note: >-
+  On a node create a user with the privileges ProxLB needs and a token that inherits them: pveum role add proxlb
+  --privs Datastore.Audit,Sys.Audit,VM.Audit,VM.Migrate; pveum user add proxlb@pve; pveum acl modify / --roles proxlb
+  --users proxlb@pve; pveum user token add proxlb@pve proxlb --privsep 0. Set PROXLB_TOKEN_ID to proxlb and PROXLB_TOKEN_SECRET
+  to the printed secret, and list one or more node addresses, comma-separated, in PROXLB_PROXMOX_HOSTS. The cluster
+  needs at least two nodes, shared or replicated storage for live migration and HA groups that allow the moves. Watch
+  the log for a few runs, then set PROXLB_MIGRATE to true and redeploy. PROXLB_VERIFY_SSL false accepts a self-signed
+  node certificate and belongs only on a trusted network. Tag guests plb_affinity_NAME, plb_anti_affinity_NAME,
+  plb_pin_NODE or plb_ignore_NAME in Proxmox to steer placement. Run only one ProxLB per cluster. For maintenance windows,
+  pools, thresholds and the solver, edit the inline configuration. Documentation: https://github.com/credativ/ProxLB/blob/main/docs/03_configuration.md
+logo: https://cdn.gyptazy.com/img/ProxLB.jpg
+website: https://proxlb.de/
+env:
+  - name: PROXLB_PROXMOX_HOSTS
+    label: Proxmox nodes
+    description: Required. Comma-separated host names or IPv4 addresses of cluster nodes; the first reachable one
+      is used.
+  - name: PROXLB_PROXMOX_USER
+    label: Proxmox user
+    description: User in user@realm form that owns the API token.
+    default: proxlb@pve
+  - name: PROXLB_TOKEN_ID
+    label: API token id
+    description: Required. Token name without the user part, for example proxlb.
+  - name: PROXLB_TOKEN_SECRET
+    label: API token secret
+    description: Required. Secret printed by pveum user token add.
+  - name: PROXLB_VERIFY_SSL
+    label: Verify node certificate
+    description: Keep true for trusted certificates. False accepts any certificate.
+    default: 'true'
+    select:
+      - text: 'true'
+        value: 'true'
+        default: true
+      - text: 'false'
+        value: 'false'
+  - name: PROXLB_MIGRATE
+    label: Migrate guests
+    description: False only calculates the balance. True lets ProxLB live-migrate guests.
+    default: 'false'
+    select:
+      - text: 'false'
+        value: 'false'
+        default: true
+      - text: 'true'
+        value: 'true'
+  - name: PROXLB_METHOD
+    label: Balancing resource
+    description: Resource to even out across nodes.
+    default: memory
+    select:
+      - text: memory
+        value: memory
+        default: true
+      - text: cpu
+        value: cpu
+      - text: disk
+        value: disk
+  - name: PROXLB_MODE
+    label: Balancing mode
+    description: Used measures real usage; assigned counts the resources configured for each guest. The beta psi
+      mode needs thresholds in the inline configuration.
+    default: used
+    select:
+      - text: used
+        value: used
+        default: true
+      - text: assigned
+        value: assigned
+  - name: PROXLB_BALANCINESS
+    label: Balanciness
+    description: Maximum difference in percentage points between the busiest and the least busy node before ProxLB
+      acts.
+    default: '5'
+  - name: PROXLB_INTERVAL_HOURS
+    label: Run interval in hours
+    description: Hours between balancing runs.
+    default: '12'

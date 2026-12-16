@@ -1,0 +1,24 @@
+services:
+  pvmss:
+    image: jhmmt/pvmss:1.0.0
+    restart: unless-stopped
+    environment:
+      PVMSS_CLUSTER_SOURCE: proxmox
+      PROXMOX_URL: ${PVMSS_PROXMOX_URL:?Set PVMSS_PROXMOX_URL}
+      PROXMOX_API_TOKEN_NAME: ${PVMSS_TOKEN_ID:?Set PVMSS_TOKEN_ID}
+      PROXMOX_API_TOKEN_VALUE: ${PVMSS_TOKEN_SECRET:?Set PVMSS_TOKEN_SECRET}
+      SESSION_SECRET: ${PVMSS_SESSION_SECRET:?Set PVMSS_SESSION_SECRET}
+      ADMIN_PASSWORD_HASH: ${PVMSS_ADMIN_PASSWORD_HASH:?Set PVMSS_ADMIN_PASSWORD_HASH}
+      PVMSS_COOKIE_SECURE: ${PVMSS_COOKIE_SECURE:-false}
+      PVMSS_PORT: '50000'
+      PVMSS_DB_PATH: /data/pvmss.db
+      LOG_LEVEL: info
+      LOG_FORMAT: console
+      LOG_OUTPUT: stdout
+      TZ: ${TZ:-Etc/UTC}
+    ports:
+      - 127.0.0.1:${PVMSS_WEB_PORT:-50000}:50000
+    volumes:
+      - data:/data
+volumes:
+  data: {}

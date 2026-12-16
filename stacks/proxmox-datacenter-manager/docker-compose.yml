@@ -1,0 +1,18 @@
+services:
+  pdm:
+    image: dockurr/proxmox-dm:1.1.11
+    hostname: pdm
+    restart: unless-stopped
+    privileged: true
+    stop_grace_period: 2m
+    environment:
+      PASSWORD: ${PDM_ROOT_PASSWORD:?Set PDM_ROOT_PASSWORD}
+      TZ: ${TZ:-Etc/UTC}
+    ports:
+      - 127.0.0.1:${PDM_PORT:-8443}:8443
+    volumes:
+      - config:/etc/proxmox-datacenter-manager
+      - data:/var/lib/proxmox-datacenter-manager
+volumes:
+  config: {}
+  data: {}

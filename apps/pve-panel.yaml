@@ -1,0 +1,89 @@
+name: PVE Panel
+slug: pve-panel
+category: Utilities
+type: compose
+image: ghcr.io/sebastianflint/pve-panel:1.16.0
+compose: stacks/pve-panel/docker-compose.yml
+description: >-
+  Self-service customer portal for Proxmox VE 8 and 9: customers manage only the servers assigned to them, with power
+  actions, browser consoles, usage graphs, snapshots, backups and, when enabled, new servers from approved templates,
+  while a separate admin portal controls customers, templates, quotas, networks and sign-in methods. The Proxmox token
+  is limited to a customer pool. Stores its data in SQLite. Both the customer portal and the admin portal listen on
+  host loopback.
+note: >-
+  On a node create the service account and pool: pveum user add panel@pve; pveum role add PanelCustomer --privs
+  "VM.Audit VM.PowerMgmt VM.Console VM.Snapshot VM.Snapshot.Rollback VM.GuestAgent.Audit" (on Proxmox VE 8 use VM.Monitor
+  instead of VM.GuestAgent.Audit); pveum pool add customers; pveum acl modify /pool/customers --users panel@pve --roles
+  PanelCustomer; pveum user token add panel@pve panel --privsep 0. Self-service creation, networks, VPN and backups
+  need more rights; the admin Setup check lists the missing ones with commands. Generate PVE_PANEL_JWT_SECRET with
+  openssl rand -hex 48. The admin account from PVE_PANEL_ADMIN_EMAIL and PVE_PANEL_ADMIN_PASSWORD is created at the
+  first start only if no account exists; sign in at http://localhost:3001 and add customers there, then assign servers
+  from the pool. To verify a self-signed cluster certificate, copy /etc/pve/pve-root-ca.pem into the ca volume and
+  set PVE_PANEL_CA_FILE to /app/certs/pve-root-ca.pem. Publish the customer portal through an HTTPS proxy with WebSocket
+  support and set PVE_PANEL_PUBLIC_URL to its address; keep the admin portal reachable only through an SSH tunnel
+  or VPN. Set PVE_PANEL_COOKIE_SECURE false only for plain HTTP on another host name than localhost. Back up the data
+  volume. Documentation: https://sebastianflint.github.io/pve-panel/
+logo: https://raw.githubusercontent.com/sebastianflint/pve-panel/v1.16.0/web/shared/apple-touch-icon.png
+website: https://sebastianflint.github.io/pve-panel/
+env:
+  - name: PVE_PANEL_PROXMOX_URL
+    label: Proxmox URL
+    description: Required. Address of a Proxmox VE node with port, for example https://pve.example.com:8006.
+  - name: PVE_PANEL_TOKEN_ID
+    label: API token id
+    description: Required. Full token id, for example panel@pve!panel.
+  - name: PVE_PANEL_TOKEN_SECRET
+    label: API token secret
+    description: Required. Secret printed by pveum user token add.
+  - name: PVE_PANEL_POOL
+    label: Customer pool
+    description: Proxmox pool holding customer servers; new servers are added to it.
+    default: customers
+  - name: PVE_PANEL_VERIFY_TLS
+    label: Verify Proxmox certificate
+    description: Keep true. False disables TLS verification of the Proxmox API.
+    default: 'true'
+    select:
+      - text: 'true'
+        value: 'true'
+        default: true
+      - text: 'false'
+        value: 'false'
+  - name: PVE_PANEL_CA_FILE
+    label: Cluster CA file
+    description: Optional. /app/certs/pve-root-ca.pem after copying the cluster CA into the ca volume.
+  - name: PVE_PANEL_JWT_SECRET
+    label: Session signing secret
+    description: Required. Long random string; generate with openssl rand -hex 48.
+  - name: PVE_PANEL_ADMIN_EMAIL
+    label: First admin email
+    description: Required. Email of the administrator created at the first start.
+  - name: PVE_PANEL_ADMIN_PASSWORD
+    label: First admin password
+    description: Required. Password of that administrator; used only while no account exists.
+  - name: PVE_PANEL_PUBLIC_URL
+    label: Customer portal URL
+    description: Address customers use in the browser, used for passkeys and single sign-on.
+    default: http://localhost:3000
+  - name: PVE_PANEL_ADMIN_URL
+    label: Admin portal URL
+    description: Address administrators use in the browser.
+    default: http://localhost:3001
+  - name: PVE_PANEL_COOKIE_SECURE
+    label: Secure cookies
+    description: Keep true for HTTPS and localhost. False only for plain HTTP on another host name.
+    default: 'true'
+    select:
+      - text: 'true'
+        value: 'true'
+        default: true
+      - text: 'false'
+        value: 'false'
+  - name: PVE_PANEL_PORT
+    label: Local customer port
+    description: Free host TCP port bound to 127.0.0.1 for the customer portal.
+    default: '3000'
+  - name: PVE_PANEL_ADMIN_PORT
+    label: Local admin port
+    description: Free host TCP port bound to 127.0.0.1 for the admin portal.
+    default: '3001'

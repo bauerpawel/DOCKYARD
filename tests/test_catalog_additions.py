@@ -62,6 +62,8 @@ SLUGS = [
     "ragflow", "kotaemon", "crawl4ai", "mcpo",
     "lightrag", "gpustack", "sglang", "mistral-rs", "unsloth", "txtai", "surfsense", "speakr", "presenton",
     "openchamber", "text-generation-webui", "local-deep-research", "sim",
+    "pvepilot", "proxcenter", "pegaprox", "proxmox-datacenter-manager", "proxmox-backup-server",
+    "pbs-client", "pbs-exporter", "proxlb", "pvmss", "pve-panel", "homelable",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -239,6 +241,17 @@ EXAMPLES = {
     "LINGARR_MOVIES_DIR": "/srv/movies",
     "LINGARR_TV_DIR": "/srv/tv",
     "SPEAKR_ADMIN_EMAIL": "admin@example.com",
+    "PVEPILOT_PROXMOX_HOST": "pve.example.com",
+    "PBS_CLIENT_ENDPOINT": "pbs.example.com",
+    "PBS_CLIENT_AUTH_ID": "backup@pbs!docker",
+    "PBS_CLIENT_SOURCE_DIR": "/srv/backup-source",
+    "PBS_EXPORTER_ENDPOINT": "https://pbs.example.com:8007",
+    "PROXLB_PROXMOX_HOSTS": "pve1.example.com,192.0.2.21",
+    "PVMSS_PROXMOX_URL": "https://pve.example.com:8006/api2/json",
+    "PVMSS_ADMIN_PASSWORD_HASH": "$2a$10$UdLYoJ5lgPsC0RKqYH/jMua7zIn0g9kPqWmhYayJYLaZQ/FTmH2/u",
+    "PVE_PANEL_PROXMOX_URL": "https://pve.example.com:8006",
+    "PVE_PANEL_ADMIN_EMAIL": "admin@example.com",
+    "HOMELABLE_PASSWORD_HASH": "$2b$12$RtMbyw17l4N5UGzeXMNAWuzCaVV.XFBY7ZetWheQhxcBDcxahapkG",
 }
 
 
@@ -344,12 +357,12 @@ def test_new_apps_keep_descriptions_setup_notes_and_secrets_in_mcp(additions, mc
     assert plan["description"] == app["description"]
     assert plan["note"] == app["note"]
     assert plan["ready"] is True, plan["blockers"]
-    if slug not in {"komodo", "windmill", "anythingllm", "librenms", "dockhand", "phpipam", "music-assistant", "borgmatic", "shoko-server", "lyrion", "scrypted", "zigbee2mqtt", "zwave-js-ui", "diun", "ntopng", "wud", "photoview", "docker-mailserver", "wg-easy", "crowdsec", "coder", "gluetun", "pigallery2", "portainer-agent", "ersatztv", "keystone", "vllm", "subgen", "lingarr", "sglang", "unsloth"}:
+    if slug not in {"komodo", "windmill", "anythingllm", "librenms", "dockhand", "phpipam", "music-assistant", "borgmatic", "shoko-server", "lyrion", "scrypted", "zigbee2mqtt", "zwave-js-ui", "diun", "ntopng", "wud", "photoview", "docker-mailserver", "wg-easy", "crowdsec", "coder", "gluetun", "pigallery2", "portainer-agent", "ersatztv", "keystone", "vllm", "subgen", "lingarr", "sglang", "unsloth", "proxmox-datacenter-manager", "pbs-client"}:
         assert result["plan"]["ready"] is True, result["plan"]["blockers"]
     if source["type"] == "compose":
-        assert bool(plan["published_ports"]) is (slug not in {"borgmatic", "recyclarr", "scrypted", "keystone"}), slug
+        assert bool(plan["published_ports"]) is (slug not in {"borgmatic", "recyclarr", "scrypted", "keystone", "proxlb", "pbs-client"}), slug
         assert not any("${" in port for port in plan["published_ports"])
-    if slug in {"valkey", "borgmatic", "recyclarr", "scrypted", "keystone"}:
+    if slug in {"valkey", "borgmatic", "recyclarr", "scrypted", "keystone", "proxlb", "pbs-client"}:
         assert plan["suggested_url"] is None
     if slug == "paperless-gpt":
         assert plan["suggested_url"] == "http://localhost:8087"
@@ -1216,7 +1229,7 @@ def test_required_compose_values_cannot_be_silently_omitted(tmp_path, additions)
         text = (ROOT / app["compose"]).read_text(encoding="utf-8")
         # Escaped $${...} belongs to embedded scripts executed inside containers.
         required = set(re.findall(r"(?<!\$)\$\{([A-Z_0-9]+):\?", text))
-        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane", "multi-scrobbler", "kokoro-fastapi", "chroma", "bolt-diy", "big-agi", "scriberr", "ebook2audiobook", "moneyprinterturbo", "mistral-rs", "local-deep-research"}, slug
+        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane", "multi-scrobbler", "kokoro-fastapi", "chroma", "bolt-diy", "big-agi", "scriberr", "ebook2audiobook", "moneyprinterturbo", "mistral-rs", "local-deep-research", "pegaprox"}, slug
         declared = {spec["name"] for spec in app["env"]}
         assert required <= declared, (slug, required - declared)
         for missing in required:
@@ -2081,3 +2094,111 @@ def test_local_llm_stacks_share_credentials_with_their_bundled_services(tmp_path
     assert presenton["environment"]["AUTH_USERNAME"] == "admin"
     speakr = resolved_stack(tmp_path, additions, "speakr")["services"]["speakr"]["environment"]
     assert speakr["ALLOW_REGISTRATION"] == "false" and speakr["ADMIN_EMAIL"] == EXAMPLES["SPEAKR_ADMIN_EMAIL"]
+
+
+PROXMOX_SLUGS = ["pvepilot", "proxcenter", "pegaprox", "proxmox-datacenter-manager",
+                 "proxmox-backup-server", "pbs-client", "pbs-exporter", "proxlb", "pvmss", "pve-panel", "homelable"]
+
+
+@pytest.mark.parametrize("slug,warning", [("proxmox-datacenter-manager", "privileged"),
+                                          ("pbs-client", "PBS_CLIENT_SOURCE_DIR")])
+def test_proxmox_batch_host_access_requires_approval(mcp_results, slug, warning):
+    result = mcp_results[slug]
+    assert result["plan"]["ready"] is False
+    assert result["approved"]["ready"] is True
+    assert any(warning in item for item in result["plan"]["warnings"])
+    assert "MCP" in result["app"]["description"] and "approval" in result["app"]["description"]
+
+
+def test_proxmox_batch_reuses_catalog_postgres_and_keeps_ports_local(additions):
+    postgres = yaml.safe_load((ROOT / "apps/postgresql.yaml").read_text(encoding="utf-8"))["image"]
+    stacks = {slug: yaml.safe_load((ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))["services"]
+              for slug in PROXMOX_SLUGS}
+    for slug in ["proxcenter"]:
+        assert stacks[slug]["db"]["image"] == postgres, slug
+        assert not stacks[slug]["db"].get("ports"), slug
+        assert "pg_isready" in stacks[slug]["db"]["healthcheck"]["test"][1], slug
+        assert "AMD64 only" in additions[slug]["description"], slug
+    local_exceptions = {("proxmox-backup-server", "${PBS_PORT:-8007}:8007"),
+                        ("pbs-exporter", "${PBS_EXPORTER_BIND_IP:-127.0.0.1}:${PBS_EXPORTER_PORT:-10019}:10019")}
+    for slug, services in stacks.items():
+        for name, service in services.items():
+            for key in ["build", "cap_add", "devices", "network_mode", "ipc", "pid"]:
+                assert key not in service, (slug, name, key)
+            assert service.get("privileged", False) is (slug == "proxmox-datacenter-manager"), (slug, name)
+            assert "docker.sock" not in str(service.get("volumes", [])), (slug, name)
+            for volume in service.get("volumes", []):
+                if isinstance(volume, str):
+                    assert not volume.startswith(("/", ".", "~", "$")), (slug, name, volume)
+                else:
+                    assert (slug, volume["source"]) == ("pbs-client", "${PBS_CLIENT_SOURCE_DIR:?Set PBS_CLIENT_SOURCE_DIR}")
+            for port in service.get("ports", []):
+                assert port.startswith("127.0.0.1:") or (slug, port) in local_exceptions, (slug, port)
+            assert not service["image"].endswith(":latest") or slug == "pbs-client", (slug, name)
+    assert "all host interfaces" in additions["proxmox-backup-server"]["description"]
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_proxmox_batch_passes_credentials_and_hardening_to_the_apps(tmp_path, additions):
+    values = {slug: env_for(additions[slug]) for slug in PROXMOX_SLUGS}
+    pvepilot = resolved_stack(tmp_path, additions, "pvepilot")["services"]["pvepilot"]
+    assert pvepilot["environment"]["MCP_AUTH_TOKEN"] == values["pvepilot"]["PVEPILOT_AUTH_TOKEN"]
+    assert pvepilot["environment"]["PROXMOX_TOKEN_SECRET"] == values["pvepilot"]["PVEPILOT_TOKEN_SECRET"]
+    assert pvepilot["environment"]["PROXMOX_ENABLE_WRITE"] == "false"
+    assert pvepilot["read_only"] is True and pvepilot["cap_drop"] == ["ALL"]
+    assert pvepilot["security_opt"] == ["no-new-privileges:true"]
+    assert [volume["read_only"] for volume in pvepilot["volumes"]] == [True]
+    proxcenter = resolved_stack(tmp_path, additions, "proxcenter")["services"]
+    password = proxcenter["db"]["environment"]["POSTGRES_PASSWORD"]
+    app = proxcenter["proxcenter"]["environment"]
+    assert app["DATABASE_URL"] == f"postgresql://proxcenter:{password}@db:5432/proxcenter?schema=public"
+    assert app["APP_SECRET"] == values["proxcenter"]["PROXCENTER_APP_SECRET"]
+    assert app["NEXTAUTH_SECRET"] == values["proxcenter"]["PROXCENTER_AUTH_SECRET"]
+    assert app["NEXTAUTH_URL"] == app["APP_URL"] == "http://localhost:3000"
+    pdm = resolved_stack(tmp_path, additions, "proxmox-datacenter-manager")["services"]["pdm"]
+    assert pdm["environment"]["PASSWORD"] == values["proxmox-datacenter-manager"]["PDM_ROOT_PASSWORD"]
+    pbs = resolved_stack(tmp_path, additions, "proxmox-backup-server")["services"]["pbs"]
+    assert pbs["environment"]["PASSWORD"] == values["proxmox-backup-server"]["PBS_ROOT_PASSWORD"]
+    assert [(port.get("host_ip", ""), port["published"]) for port in pbs["ports"]] == [("", "8007")]
+    assert "/run" in pbs["tmpfs"]
+    client = resolved_stack(tmp_path, additions, "pbs-client")["services"]["pbs-client"]
+    assert client["environment"]["PBS_API_KEY_NAME"] == "backup@pbs!docker"
+    assert client["environment"]["PBS_MASTER_KEY"] == "off" and client["environment"]["UNENCRYPTED"] == "0"
+    source = next(volume for volume in client["volumes"] if volume["type"] == "bind")
+    assert source["source"] == "/srv/backup-source" and source["target"] == "/backups/data" and source["read_only"] is True
+    assert_bind_refuses_to_create_host_path(source, (ROOT / additions["pbs-client"]["compose"]).read_text(encoding="utf-8"))
+    exporter = resolved_stack(tmp_path, additions, "pbs-exporter")["services"]["pbs-exporter"]
+    assert exporter["environment"]["PBS_API_TOKEN"] == values["pbs-exporter"]["PBS_EXPORTER_TOKEN_SECRET"]
+    assert [(port["host_ip"], port["published"]) for port in exporter["ports"]] == [("127.0.0.1", "10019")]
+    pvmss = resolved_stack(tmp_path, additions, "pvmss")["services"]["pvmss"]["environment"]
+    assert pvmss["ADMIN_PASSWORD_HASH"].replace("$$", "$") == EXAMPLES["PVMSS_ADMIN_PASSWORD_HASH"]
+    assert pvmss["PVMSS_CLUSTER_SOURCE"] == "proxmox" and pvmss["PVMSS_DB_PATH"] == "/data/pvmss.db"
+    panel = resolved_stack(tmp_path, additions, "pve-panel")["services"]["pve-panel"]
+    assert panel["environment"]["INITIAL_ADMIN_PASSWORD"] == values["pve-panel"]["PVE_PANEL_ADMIN_PASSWORD"]
+    assert panel["environment"]["COOKIE_SECURE"] == "true" and panel["init"] is True
+    assert {(port["host_ip"], port["target"]) for port in panel["ports"]} == {("127.0.0.1", 3000), ("127.0.0.1", 3001)}
+    homelable = resolved_stack(tmp_path, additions, "homelable")["services"]
+    backend = homelable["backend"]["environment"]
+    assert backend["AUTH_PASSWORD_HASH"].replace("$$", "$") == EXAMPLES["HOMELABLE_PASSWORD_HASH"]
+    assert backend["SECRET_KEY"] == values["homelable"]["HOMELABLE_SECRET_KEY"] and backend["AUTH_MODE"] == "local"
+    assert json.loads(backend["CORS_ORIGINS"]) == ["http://localhost:3000"]
+    assert json.loads(backend["SCANNER_RANGES"]) == ["192.168.1.0/24"]
+    assert backend["PROXMOX_PORT"] == "8006" and backend["PROXMOX_VERIFY_TLS"] == "true"
+    assert "mcp" not in homelable and "cap_add" not in homelable["backend"] and not homelable["backend"].get("ports")
+    assert [(port["host_ip"], port["published"], port["target"]) for port in homelable["frontend"]["ports"]] == [("127.0.0.1", "3000", 80)]
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_proxlb_inline_configuration_starts_without_migrations(tmp_path, additions):
+    values = env_for(additions["proxlb"])
+    stack = resolved_stack(tmp_path, additions, "proxlb")
+    assert stack["services"]["proxlb"]["configs"][0]["target"] == "/etc/proxlb/proxlb.yaml"
+    config = yaml.safe_load(stack["configs"]["proxlb-config"]["content"])
+    assert config["proxmox_api"] == {"hosts": ["pve1.example.com", "192.0.2.21"], "user": "proxlb@pve",
+                                     "token_id": values["PROXLB_TOKEN_ID"], "token_secret": values["PROXLB_TOKEN_SECRET"],
+                                     "ssl_verification": True, "timeout": 10, "retries": 3, "wait_time": 10}
+    assert config["balancing"]["enable"] is False
+    assert config["balancing"]["method"] == "memory" and config["balancing"]["mode"] == "used"
+    assert config["balancing"]["balanciness"] == 5
+    assert config["service"]["daemon"] is True and config["service"]["enable_ha"] is False
+    assert config["service"]["schedule"] == {"interval": 12, "format": "hours"}

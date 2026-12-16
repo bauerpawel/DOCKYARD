@@ -1,0 +1,31 @@
+services:
+  pbs-client:
+    image: aterfax/pbs-client:latest
+    hostname: ${PBS_CLIENT_HOSTNAME:-docker-host}
+    restart: unless-stopped
+    environment:
+      PBS_ENDPOINT: ${PBS_CLIENT_ENDPOINT:?Set PBS_CLIENT_ENDPOINT}
+      PBS_DATASTORE: ${PBS_CLIENT_DATASTORE:-data}
+      PBS_DATASTORE_NS: ${PBS_CLIENT_NAMESPACE:-}
+      PBS_API_KEY_NAME: ${PBS_CLIENT_AUTH_ID:?Set PBS_CLIENT_AUTH_ID}
+      PBS_API_KEY_SECRET: ${PBS_CLIENT_API_SECRET:?Set PBS_CLIENT_API_SECRET}
+      PBS_FINGERPRINT: ${PBS_CLIENT_FINGERPRINT:-}
+      PBS_ENCRYPTION_PASSWORD: ${PBS_CLIENT_ENCRYPTION_PASSWORD:-}
+      PBS_MASTER_KEY: ${PBS_CLIENT_MASTER_KEYPAIR:-off}
+      CRON_SCHEDULE: ${PBS_CLIENT_SCHEDULE:-0 3 * * *}
+      CRON_BACKUP_ONLY: '1'
+      UNENCRYPTED: '0'
+      TZ: ${TZ:-Etc/UTC}
+    tmpfs:
+      - /run:exec
+      - /tmp:size=1g
+    volumes:
+      - config:/root/.config/proxmox-backup
+      - type: bind
+        source: ${PBS_CLIENT_SOURCE_DIR:?Set PBS_CLIENT_SOURCE_DIR}
+        target: /backups/data
+        read_only: true
+        bind:
+          create_host_path: false
+volumes:
+  config: {}
