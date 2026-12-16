@@ -69,6 +69,7 @@ SLUGS = [
     "humhub", "remark42", "isso",
     "bunkerweb", "anubis",
     "kong", "hasura", "tyk", "novu",
+    "redash", "mathesar", "datasette", "airflow",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -1239,7 +1240,7 @@ def test_required_compose_values_cannot_be_silently_omitted(tmp_path, additions)
         text = (ROOT / app["compose"]).read_text(encoding="utf-8")
         # Escaped $${...} belongs to embedded scripts executed inside containers.
         required = set(re.findall(r"(?<!\$)\$\{([A-Z_0-9]+):\?", text))
-        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane", "multi-scrobbler", "kokoro-fastapi", "chroma", "bolt-diy", "big-agi", "scriberr", "ebook2audiobook", "moneyprinterturbo", "mistral-rs", "local-deep-research", "pegaprox"}, slug
+        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane", "multi-scrobbler", "kokoro-fastapi", "chroma", "bolt-diy", "big-agi", "scriberr", "ebook2audiobook", "moneyprinterturbo", "mistral-rs", "local-deep-research", "pegaprox", "datasette"}, slug
         declared = {spec["name"] for spec in app["env"]}
         assert required <= declared, (slug, required - declared)
         for missing in required:
@@ -2421,3 +2422,93 @@ def test_gateway_batch_shares_credentials_and_wires_browser_addresses(tmp_path, 
     assert (api["FRONT_BASE_URL"], api["DISABLE_USER_REGISTRATION"], api["IS_SELF_HOSTED"]) == ("http://localhost:4000", "false", "true")
     assert novu["dashboard"]["environment"] == {"VITE_API_HOSTNAME": "http://localhost:3000",
                                                 "VITE_WEBSOCKET_HOSTNAME": "http://localhost:3002"}
+
+
+BI_SLUGS = ["redash", "mathesar", "datasette", "airflow"]
+
+
+def test_bi_batch_pins_images_keeps_ports_local_and_backends_private(additions):
+    postgres = yaml.safe_load((ROOT / "apps/postgresql.yaml").read_text(encoding="utf-8"))["image"]
+    valkey = yaml.safe_load((ROOT / "apps/valkey.yaml").read_text(encoding="utf-8"))["image"]
+    stacks = {slug: yaml.safe_load((ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))["services"]
+              for slug in BI_SLUGS}
+    for slug, services in stacks.items():
+        for name, service in services.items():
+            assert ":" in service["image"] and not service["image"].endswith(":latest"), (slug, name)
+            for key in ["build", "privileged", "cap_add", "devices", "network_mode", "ipc", "pid"]:
+                assert key not in service, (slug, name, key)
+            assert all(isinstance(volume, str) and not volume.startswith(("/", ".", "~", "$"))
+                       for volume in service.get("volumes", [])), (slug, name)
+            assert all(port.startswith("127.0.0.1:") for port in service.get("ports", [])), (slug, name)
+            if name == "db":
+                assert service["image"] == postgres and service["volumes"] == ["database:/var/lib/postgresql"], slug
+            if name == "redis":
+                assert service["image"] == valkey, slug
+    published = {slug: [name for name, service in services.items() if service.get("ports")]
+                 for slug, services in stacks.items()}
+    assert published == {"redash": ["server"], "mathesar": ["mathesar"], "datasette": ["datasette"],
+                         "airflow": ["apiserver"]}
+    # Only the Airflow one-shot runs as root, to hand the shared volumes to the image's airflow user.
+    assert [(slug, name) for slug, services in stacks.items() for name, service in services.items()
+            if "user" in service] == [("airflow", "init")]
+    assert stacks["airflow"]["init"]["user"] == "0:0"
+    for slug, name in [("redash", "migrations"), ("airflow", "init")]:
+        assert stacks[slug][name]["restart"] == "no", slug
+        for other, service in stacks[slug].items():
+            if other not in {name, "db", "redis"}:
+                assert service["depends_on"][name]["condition"] == "service_completed_successfully", (slug, other)
+    airflow_images = {service["image"] for name, service in stacks["airflow"].items() if name != "db"}
+    assert airflow_images == {additions["airflow"]["image"]}
+    assert {service["image"] for name, service in stacks["redash"].items() if name not in {"db", "redis"}} == {
+        additions["redash"]["image"]}
+    assert "no login" in additions["datasette"]["description"]
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_bi_batch_shares_credentials_between_services(tmp_path, additions):
+    values = {slug: env_for(additions[slug]) for slug in BI_SLUGS}
+    redash = resolved_stack(tmp_path, additions, "redash")["services"]
+    database = f"postgresql://redash:{values['redash']['REDASH_DB_PASSWORD']}@db/redash"
+    assert redash["db"]["environment"]["POSTGRES_PASSWORD"] == values["redash"]["REDASH_DB_PASSWORD"]
+    for name in ["server", "scheduler", "worker", "migrations"]:
+        environment = redash[name]["environment"]
+        assert environment["REDASH_DATABASE_URL"] == database, name
+        assert environment["REDASH_COOKIE_SECRET"] == values["redash"]["REDASH_COOKIE_SECRET"], name
+        assert environment["REDASH_SECRET_KEY"] == values["redash"]["REDASH_SECRET_KEY"], name
+        assert environment["REDASH_REDIS_URL"] == "redis://redis:6379/0", name
+    assert redash["migrations"]["entrypoint"] == ["/bin/sh", "-c"]
+    assert redash["migrations"]["command"] == ["/app/manage.py database create_tables && /app/manage.py db upgrade"]
+    assert redash["server"]["environment"]["REDASH_GUNICORN_BIND"] == "0.0.0.0:5000"
+    assert set(redash["worker"]["environment"]["QUEUES"].split(",")) == {
+        "queries", "scheduled_queries", "schemas", "periodic", "emails", "default"}
+    mathesar = resolved_stack(tmp_path, additions, "mathesar")["services"]
+    environment = mathesar["mathesar"]["environment"]
+    assert environment["POSTGRES_PASSWORD"] == mathesar["db"]["environment"]["POSTGRES_PASSWORD"] == values[
+        "mathesar"]["MATHESAR_DB_PASSWORD"]
+    assert (environment["POSTGRES_HOST"], environment["POSTGRES_DB"], environment["POSTGRES_USER"]) == (
+        "db", mathesar["db"]["environment"]["POSTGRES_DB"], mathesar["db"]["environment"]["POSTGRES_USER"])
+    assert environment["ALLOWED_HOSTS"] == ".localhost, 127.0.0.1, [::1]"
+    assert environment["SECRET_KEY"] == values["mathesar"]["MATHESAR_SECRET_KEY"]
+    datasette = resolved_stack(tmp_path, additions, "datasette")["services"]["datasette"]
+    assert datasette["command"] == ["datasette", "serve", "/data", "--host", "0.0.0.0", "--port", "8001"]
+    airflow = resolved_stack(tmp_path, additions, "airflow")["services"]
+    shared = {key: value for key, value in airflow["init"]["environment"].items() if not key.startswith("_AIRFLOW")}
+    for name in ["apiserver", "scheduler", "dag-processor", "triggerer"]:
+        assert airflow[name]["environment"] == shared, name
+        assert {volume["source"] for volume in airflow[name]["volumes"]} == {"dags", "logs", "plugins"}, name
+    assert shared["AIRFLOW__DATABASE__SQL_ALCHEMY_CONN"] == (
+        f"postgresql+psycopg://airflow:{values['airflow']['AIRFLOW_DB_PASSWORD']}@db/airflow")
+    assert shared["AIRFLOW__CORE__EXECUTION_API_SERVER_URL"] == "http://apiserver:8080/execution/"
+    assert (shared["AIRFLOW__CORE__EXECUTOR"], shared["AIRFLOW__CORE__LOAD_EXAMPLES"]) == ("LocalExecutor", "false")
+    assert shared["AIRFLOW__CORE__AUTH_MANAGER"].endswith(".FabAuthManager")
+    for key, name in [("AIRFLOW__CORE__FERNET_KEY", "AIRFLOW_FERNET_KEY"), ("AIRFLOW__API__SECRET_KEY", "AIRFLOW_SECRET_KEY"),
+                      ("AIRFLOW__API_AUTH__JWT_SECRET", "AIRFLOW_JWT_SECRET")]:
+        assert shared[key] == values["airflow"][name], key
+    init = airflow["init"]["environment"]
+    assert (init["_AIRFLOW_DB_MIGRATE"], init["_AIRFLOW_WWW_USER_CREATE"], init["_AIRFLOW_WWW_USER_USERNAME"]) == (
+        "true", "true", "admin")
+    assert init["_AIRFLOW_WWW_USER_PASSWORD"] == values["airflow"]["AIRFLOW_ADMIN_PASSWORD"]
+    assert "/entrypoint airflow version" in airflow["init"]["command"][0]
+    assert "chown -R 50000:0" in airflow["init"]["command"][0]
+    check = airflow["scheduler"]["healthcheck"]["test"][1].replace("$$", "$")
+    assert check == 'airflow jobs check --job-type SchedulerJob --hostname "${HOSTNAME}"'

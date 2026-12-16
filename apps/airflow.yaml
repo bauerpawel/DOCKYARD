@@ -1,0 +1,59 @@
+name: Apache Airflow
+slug: airflow
+category: Automation
+type: compose
+image: apache/airflow:3.4.1
+compose: stacks/airflow/docker-compose.yml
+description: >-
+  Platform for authoring, scheduling and monitoring workflows written as Python DAGs: dependencies, retries,
+  backfills, sensors, deferrable tasks, asset-driven scheduling, and hundreds of provider operators for databases,
+  clouds and APIs, monitored in a web UI. This template runs Airflow 3 with the LocalExecutor: API server,
+  scheduler, DAG processor and triggerer, private PostgreSQL 18, and a one-shot container that migrates the
+  database and creates the administrator. Listens on host loopback. Needs at least 4 GB of RAM.
+note: >-
+  Generate AIRFLOW_DB_PASSWORD, AIRFLOW_SECRET_KEY, AIRFLOW_JWT_SECRET and AIRFLOW_ADMIN_PASSWORD with openssl rand
+  -hex 32, and AIRFLOW_FERNET_KEY with openssl rand -base64 32 | tr '+/' '-_'. Keep the Fernet key: it encrypts
+  saved connections and variables. The administrator is created from AIRFLOW_ADMIN_USERNAME and
+  AIRFLOW_ADMIN_PASSWORD at first start; later changes to those variables have no effect. Open
+  http://localhost:8080 and sign in. Put DAG files into the dags volume, for example with docker cp my_dag.py
+  CONTAINER:/opt/airflow/dags/; new DAGs start paused. Tasks run inside the scheduler container, so extra Python
+  packages need a custom image. Set AIRFLOW_LOAD_EXAMPLES to true to load the example DAGs. For public access put
+  an HTTPS proxy in front of the port. Back up the database and dags volumes. Documentation:
+  https://airflow.apache.org/docs/apache-airflow/3.4.1/howto/docker-compose/index.html and
+  https://airflow.apache.org/docs/apache-airflow/3.4.1/security/secrets/fernet.html
+logo: https://raw.githubusercontent.com/apache/airflow/3.4.1/airflow-core/src/airflow/ui/public/pin_100.png
+website: https://airflow.apache.org/
+env:
+  - name: AIRFLOW_ADMIN_USERNAME
+    label: Administrator username
+    description: User name of the administrator created at first start.
+    default: admin
+  - name: AIRFLOW_ADMIN_PASSWORD
+    label: Administrator password
+    description: Required. Password of the administrator created at first start; use openssl rand -hex 32.
+  - name: AIRFLOW_FERNET_KEY
+    label: Fernet key
+    description: Required. Encrypts connections and variables, keep it; use openssl rand -base64 32 | tr '+/' '-_'.
+  - name: AIRFLOW_SECRET_KEY
+    label: API server secret key
+    description: Required. Signs web sessions; use openssl rand -hex 32.
+  - name: AIRFLOW_JWT_SECRET
+    label: JWT secret
+    description: Required. Signs tokens between Airflow components; use openssl rand -hex 32.
+  - name: AIRFLOW_DB_PASSWORD
+    label: Database password
+    description: Required. Use openssl rand -hex 32; applies when the database volume is created.
+  - name: AIRFLOW_LOAD_EXAMPLES
+    label: Load example DAGs
+    description: Load Airflow's example DAGs.
+    default: 'false'
+    select:
+      - text: 'no'
+        value: 'false'
+        default: true
+      - text: 'yes'
+        value: 'true'
+  - name: AIRFLOW_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web interface and API.
+    default: '8080'

@@ -1,0 +1,37 @@
+name: Mathesar
+slug: mathesar
+category: Database
+type: compose
+image: mathesar/mathesar:0.12.0
+compose: stacks/mathesar/docker-compose.yml
+description: >-
+  Spreadsheet-like web interface for PostgreSQL: browse and edit tables, build relationships, filters, groupings
+  and saved explorations, import CSV files, design forms and manage users and permissions on top of native
+  PostgreSQL roles. Works with the bundled PostgreSQL 18 or with existing PostgreSQL 14–18 servers. Listens on
+  host loopback.
+note: >-
+  Generate MATHESAR_SECRET_KEY and MATHESAR_DB_PASSWORD with openssl rand -hex 32; the database password applies
+  when the volume is created. Keep MATHESAR_SECRET_KEY: it also encrypts saved database credentials. There is no
+  default account: open http://localhost:8000 right after deployment and create the administrator, because the
+  first visitor gets that page. The usage statistics checkbox on that page is optional. Then create a new
+  database on the bundled server (host db) or connect an existing PostgreSQL server. To use another address, for
+  example behind an HTTPS proxy, add its host name to MATHESAR_ALLOWED_HOSTS. Back up the database and media
+  volumes. Documentation: https://docs.mathesar.org/latest/administration/install-via-docker-compose/ and
+  https://docs.mathesar.org/latest/configuration/env-variables/
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/mathesar.svg
+website: https://mathesar.org/
+env:
+  - name: MATHESAR_SECRET_KEY
+    label: Secret key
+    description: Required. Signs sessions and encrypts saved credentials, keep it; use openssl rand -hex 32.
+  - name: MATHESAR_DB_PASSWORD
+    label: Database password
+    description: Required. Use openssl rand -hex 32; applies when the database volume is created.
+  - name: MATHESAR_ALLOWED_HOSTS
+    label: Allowed host names
+    description: Comma-separated host names that may serve Mathesar, such as .localhost or data.example.com.
+    default: .localhost, 127.0.0.1, [::1]
+  - name: MATHESAR_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web interface.
+    default: '8000'
