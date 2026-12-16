@@ -87,6 +87,9 @@
     <loc>https://dockyard.kim1.ovh/apps/ansible-semaphore/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/anubis/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/anythingllm/</loc>
   </url>
   <url>
@@ -259,6 +262,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/bugsink/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/bunkerweb/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/bytebase/</loc>

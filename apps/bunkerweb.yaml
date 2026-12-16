@@ -1,0 +1,56 @@
+name: BunkerWeb
+slug: bunkerweb
+category: Security
+type: compose
+image: bunkerity/bunkerweb:1.6.20
+compose: stacks/bunkerweb/docker-compose.yml
+description: >-
+  Open-source web application firewall built on NGINX that sits in front of your web services as a reverse proxy:
+  ModSecurity with the OWASP Core Rule Set, automatic bans of suspicious behaviour, bot challenges such as
+  JavaScript or captcha, external IP blacklists and DNSBL, rate limits, security headers and HTTPS with Let's
+  Encrypt. Services are added and tuned in a web UI. Includes the scheduler, private PostgreSQL and Valkey for bans
+  and reports. The proxy publishes HTTP and HTTPS on all host interfaces, because it must receive public traffic;
+  the web UI listens on host loopback.
+note: >-
+  Generate BUNKERWEB_DB_PASSWORD and BUNKERWEB_API_TOKEN with openssl rand -hex 32. BUNKERWEB_ADMIN_PASSWORD must
+  have at least 8 characters with an uppercase letter, a lowercase letter, a digit and one of #@?!$%^&*-, for example
+  the output of openssl rand -hex 16 followed by Aa1-. If it does not meet the policy no account is created and
+  the UI shows its setup wizard instead. Open the UI at http://localhost:7000 through an SSH tunnel and sign in.
+  Add each website under Services with its domain and the upstream address in the reverse proxy settings: use
+  http://host.docker.internal:PORT for an app published on the Docker host, or attach the app's containers to
+  this stack's bw-services network and use the container name. Point the domains' DNS to this host and turn on
+  Let's Encrypt for the service. BUNKERWEB_API_SUBNET must be a free private subnet; the scheduler pushes
+  configuration to the proxy from it. Ports 80 and 443 must be free on the host. Back up the database volume.
+  Documentation: https://docs.bunkerweb.io/1.6.20/quickstart-guide/ and https://docs.bunkerweb.io/1.6.20/web-ui/
+logo: https://raw.githubusercontent.com/bunkerity/bunkerweb/v1.6.20/misc/logo.png
+website: https://www.bunkerweb.io/
+env:
+  - name: BUNKERWEB_ADMIN_PASSWORD
+    label: Administrator password
+    description: Required. At least 8 characters with upper and lower case letters, a digit and one of #@?!$%^&*-.
+  - name: BUNKERWEB_DB_PASSWORD
+    label: Database password
+    description: Required. Use openssl rand -hex 32; applies when the database volume is created.
+  - name: BUNKERWEB_API_TOKEN
+    label: Internal API token
+    description: Required. Shared by the proxy, scheduler and UI; use openssl rand -hex 32.
+  - name: BUNKERWEB_ADMIN_USERNAME
+    label: Administrator username
+    description: Username of the web UI administrator created on first start.
+    default: admin
+  - name: BUNKERWEB_HTTP_PORT
+    label: Public HTTP port
+    description: Free host TCP port on all interfaces for HTTP traffic and Let's Encrypt validation.
+    default: '80'
+  - name: BUNKERWEB_HTTPS_PORT
+    label: Public HTTPS port
+    description: Free host TCP and UDP port on all interfaces for HTTPS and HTTP/3 traffic.
+    default: '443'
+  - name: BUNKERWEB_UI_PORT
+    label: Local UI port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '7000'
+  - name: BUNKERWEB_API_SUBNET
+    label: Internal API subnet
+    description: Free private subnet for the network between the proxy and the scheduler.
+    default: 10.20.30.0/24
