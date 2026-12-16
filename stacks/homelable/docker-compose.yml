@@ -1,0 +1,29 @@
+services:
+  backend:
+    image: ghcr.io/pouzor/homelable-backend:3.8.0
+    restart: unless-stopped
+    environment:
+      SECRET_KEY: ${HOMELABLE_SECRET_KEY:?Set HOMELABLE_SECRET_KEY}
+      SQLITE_PATH: /app/data/homelab.db
+      CORS_ORIGINS: '["${HOMELABLE_URL:-http://localhost:3000}"]'
+      AUTH_MODE: local
+      AUTH_USERNAME: ${HOMELABLE_USERNAME:-admin}
+      AUTH_PASSWORD_HASH: ${HOMELABLE_PASSWORD_HASH:?Set HOMELABLE_PASSWORD_HASH}
+      SCANNER_RANGES: '${HOMELABLE_SCAN_RANGES:-["192.168.1.0/24"]}'
+      STATUS_CHECKER_INTERVAL: '60'
+      PROXMOX_HOST: ${HOMELABLE_PROXMOX_HOST:-}
+      PROXMOX_PORT: ${HOMELABLE_PROXMOX_PORT:-8006}
+      PROXMOX_TOKEN_ID: ${HOMELABLE_PROXMOX_TOKEN_ID:-}
+      PROXMOX_TOKEN_SECRET: ${HOMELABLE_PROXMOX_TOKEN_SECRET:-}
+      PROXMOX_VERIFY_TLS: ${HOMELABLE_PROXMOX_VERIFY_TLS:-true}
+    volumes:
+      - data:/app/data
+  frontend:
+    image: ghcr.io/pouzor/homelable-frontend:3.8.0
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:${HOMELABLE_PORT:-3000}:80
+    depends_on:
+      - backend
+volumes:
+  data: {}

@@ -1,0 +1,13 @@
+services:
+  pbs-exporter:
+    image: ghcr.io/natrontech/pbs-exporter:v0.11.0
+    restart: unless-stopped
+    user: '65534'
+    environment:
+      PBS_ENDPOINT: ${PBS_EXPORTER_ENDPOINT:?Set PBS_EXPORTER_ENDPOINT}
+      PBS_USERNAME: ${PBS_EXPORTER_USER:-exporter@pbs}
+      PBS_API_TOKEN_NAME: ${PBS_EXPORTER_TOKEN_NAME:?Set PBS_EXPORTER_TOKEN_NAME}
+      PBS_API_TOKEN: ${PBS_EXPORTER_TOKEN_SECRET:?Set PBS_EXPORTER_TOKEN_SECRET}
+      PBS_INSECURE: ${PBS_EXPORTER_INSECURE:-false}
+    ports:
+      - ${PBS_EXPORTER_BIND_IP:-127.0.0.1}:${PBS_EXPORTER_PORT:-10019}:10019

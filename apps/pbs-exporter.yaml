@@ -1,0 +1,56 @@
+name: Proxmox Backup Server Exporter
+slug: pbs-exporter
+category: Monitoring
+type: compose
+image: ghcr.io/natrontech/pbs-exporter:v0.11.0
+compose: stacks/pbs-exporter/docker-compose.yml
+description: >-
+  Prometheus exporter for Proxmox Backup Server: datastore capacity and usage, snapshot counts and the time and verify
+  state of the last backup of each guest, verify, sync, prune and garbage collection job results, subscription status
+  and host CPU, memory, disk and load, read through the backup server API with a token. Runs as an unprivileged
+  user without a database. The metrics port listens on host loopback unless another bind address is chosen.
+note: >-
+  On the backup server create a user and token with read access: proxmox-backup-manager user create exporter@pbs;
+  proxmox-backup-manager user generate-token exporter@pbs pbs-exporter; proxmox-backup-manager acl update / Audit
+  --auth-id exporter@pbs; proxmox-backup-manager acl update / Audit --auth-id 'exporter@pbs!pbs-exporter'. A token
+  gets only the roles held by both itself and its user. Sync jobs with a remote also need RemoteAudit on /remote for
+  both. Set PBS_EXPORTER_TOKEN_NAME
+  to pbs-exporter, the token secret and PBS_EXPORTER_ENDPOINT to https://HOST:8007. PBS_EXPORTER_INSECURE true skips
+  certificate checks for a self-signed server and belongs only on a trusted network. Scrape http://HOST:10019/metrics;
+  for Prometheus on another machine set PBS_EXPORTER_BIND_IP to this host's LAN address and allow the port only
+  from Prometheus, because the metrics have no authentication and name every backed-up guest. A Grafana dashboard
+  and alert rules are in the repository. Documentation: https://github.com/natrontech/pbs-exporter#readme
+logo: https://opengraph.githubassets.com/1/natrontech/pbs-exporter
+website: https://github.com/natrontech/pbs-exporter
+env:
+  - name: PBS_EXPORTER_ENDPOINT
+    label: Backup server URL
+    description: Required. HTTPS address of the Proxmox Backup Server API, for example https://pbs.example.com:8007.
+  - name: PBS_EXPORTER_USER
+    label: Backup server user
+    description: User in user@realm form that owns the API token.
+    default: exporter@pbs
+  - name: PBS_EXPORTER_TOKEN_NAME
+    label: API token name
+    description: Required. Token name without the user part, for example pbs-exporter.
+  - name: PBS_EXPORTER_TOKEN_SECRET
+    label: API token secret
+    description: Required. Secret printed by proxmox-backup-manager user generate-token.
+  - name: PBS_EXPORTER_INSECURE
+    label: Skip certificate check
+    description: True disables TLS verification of the backup server. Use only on a trusted network.
+    default: 'false'
+    select:
+      - text: 'false'
+        value: 'false'
+        default: true
+      - text: 'true'
+        value: 'true'
+  - name: PBS_EXPORTER_BIND_IP
+    label: Bind address
+    description: Host address for the metrics port. Keep 127.0.0.1, or set the LAN address for a remote Prometheus.
+    default: 127.0.0.1
+  - name: PBS_EXPORTER_PORT
+    label: Metrics port
+    description: Free host TCP port for /metrics.
+    default: '10019'

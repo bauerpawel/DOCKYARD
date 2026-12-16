@@ -1,0 +1,42 @@
+name: ProxCenter
+slug: proxcenter
+category: Utilities
+type: compose
+image: ghcr.io/adminsyspro/proxcenter-frontend:1.6.0
+compose: stacks/proxcenter/docker-compose.yml
+description: >-
+  vCenter-style management for Proxmox VE 8 and 9 and Proxmox Backup Server: several clusters and backup servers
+  in one interface, with a drag-and-drop dashboard, VM inventory, storage and Ceph views, noVNC and SPICE consoles,
+  a network topology map, Cloud-Init templates, IPAM, firewall rules and audit logs. This is the free Community
+  Edition; migration, DRS and other Enterprise features need a commercial license. Includes private PostgreSQL
+  using the same pinned image as the PostgreSQL catalog entry. AMD64 only; the web UI listens on host loopback.
+note: >-
+  Generate PROXCENTER_DB_PASSWORD, PROXCENTER_APP_SECRET and PROXCENTER_AUTH_SECRET with openssl rand -hex 32 and
+  keep them with backups. Keep PROXCENTER_URL equal to the address in the browser. Open http://localhost:3000 and
+  create the first administrator: until an account exists the setup page answers anyone who reaches the port,
+  so do it right after the start. Then add each Proxmox VE cluster and Proxmox Backup Server under the connection
+  settings with an API token; ProxCenter needs outbound access to port 8006 (VE) and 8007 (PBS) and installs nothing
+  on the nodes. For remote access use an SSH tunnel or an HTTPS proxy and turn on Behind reverse proxy in the connection
+  settings. Metrics history grows the database by about 90 MB per node. Back up both volumes. Documentation:
+  https://docs.proxcenter.io/
+logo: https://raw.githubusercontent.com/adminsyspro/proxcenter-ui/v1.6.0/frontend/public/images/proxcenter-logo.svg
+website: https://www.proxcenter.io/
+env:
+  - name: PROXCENTER_DB_PASSWORD
+    label: Database password
+    description: Required. Use openssl rand -hex 32; it is inserted in the PostgreSQL connection URL, so keep it
+      URL-safe. Applies when the database volume is created.
+  - name: PROXCENTER_APP_SECRET
+    label: Application secret
+    description: Required. Encrypts stored Proxmox credentials; generate with openssl rand -hex 32 and keep it.
+  - name: PROXCENTER_AUTH_SECRET
+    label: Session signing secret
+    description: Required. Signs sign-in sessions; generate with openssl rand -hex 32.
+  - name: PROXCENTER_URL
+    label: Public URL
+    description: Full address used in the browser, including scheme and port.
+    default: http://localhost:3000
+  - name: PROXCENTER_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI.
+    default: '3000'

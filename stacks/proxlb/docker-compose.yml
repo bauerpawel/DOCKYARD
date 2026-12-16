@@ -1,0 +1,47 @@
+services:
+  proxlb:
+    image: ghcr.io/credativ/proxlb:v2.4.0
+    restart: unless-stopped
+    configs:
+      - source: proxlb-config
+        target: /etc/proxlb/proxlb.yaml
+configs:
+  proxlb-config:
+    content: |
+      proxmox_api:
+        hosts: [${PROXLB_PROXMOX_HOSTS:?Set PROXLB_PROXMOX_HOSTS}]
+        user: '${PROXLB_PROXMOX_USER:-proxlb@pve}'
+        token_id: '${PROXLB_TOKEN_ID:?Set PROXLB_TOKEN_ID}'
+        token_secret: '${PROXLB_TOKEN_SECRET:?Set PROXLB_TOKEN_SECRET}'
+        ssl_verification: ${PROXLB_VERIFY_SSL:-true}
+        timeout: 10
+        retries: 3
+        wait_time: 10
+      proxmox_cluster:
+        maintenance_nodes: []
+        ignore_nodes: []
+        overprovisioning: true
+      balancing:
+        enable: ${PROXLB_MIGRATE:-false}
+        enforce_affinity: false
+        enforce_pinning: false
+        parallel: false
+        live: true
+        with_local_disks: true
+        with_conntrack_state: true
+        balance_types: ['vm', 'ct']
+        max_job_validation: 1800
+        balanciness: ${PROXLB_BALANCINESS:-5}
+        method: ${PROXLB_METHOD:-memory}
+        mode: ${PROXLB_MODE:-used}
+      service:
+        daemon: true
+        enable_ha: false
+        schedule:
+          interval: ${PROXLB_INTERVAL_HOURS:-12}
+          format: hours
+        delay:
+          enable: false
+          time: 1
+          format: hours
+        log_level: INFO

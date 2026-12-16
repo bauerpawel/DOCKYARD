@@ -87,6 +87,13 @@ workspaces, a presentation generator, a coding-agent UI and an AI workflow build
 template-supplied logins and keys, GPU reservations, a LAN-published control server and
 AMD64-only images.
 
+The [PVEPilot–PVE Panel setup guide](stacks/catalog-proxmox11.md) covers an MCP server for
+Proxmox VE, multi-cluster management interfaces, Proxmox Datacenter Manager and Proxmox
+Backup Server in community containers, a backup client, a Prometheus exporter, a load
+balancer, self-service portals and a homelab map, with Proxmox API tokens, an inline
+load-balancer configuration, a LAN-published backup server, host-access approvals and an
+AMD64-only image.
+
 The feed is served through [jsDelivr](https://www.jsdelivr.com/)'s CDN rather than raw.githubusercontent.com directly, for faster, more reliable loading worldwide. The scheduled workflows (below) purge jsDelivr's cache after every rebuild, so Portainer always sees the latest `templates.json` within seconds of a change landing on `main`.
 
 ## The website

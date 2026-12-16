@@ -1,0 +1,99 @@
+name: PVEPilot
+slug: pvepilot
+category: Automation
+type: compose
+image: ghcr.io/bauerpawel/pvepilot:1.0.0
+compose: stacks/pvepilot/docker-compose.yml
+description: >-
+  MCP server for Proxmox VE 9: AI agents and MCP clients read nodes, guests, storage, snapshots and tasks of a cluster
+  or a standalone node over Streamable HTTP at /mcp, with a bearer token. Guest start, shutdown, stop, reboot and
+  snapshot tools appear only when write access is turned on, with a separate Proxmox token and a confirmation string
+  for each call; nothing is created, deleted or migrated. The container runs read-only without capabilities, and the
+  endpoint listens on host loopback.
+note: >-
+  On a Proxmox node create a read-only user and token: pveum user add mcp@pve; pveum acl modify / --users mcp@pve
+  --roles PVEAuditor; pveum user token add mcp@pve mcp-readonly --privsep 1; pveum acl modify / --tokens
+  'mcp@pve!mcp-readonly' --roles PVEAuditor. Put the token id (mcp-readonly) and its secret in the template,
+  and generate PVEPILOT_AUTH_TOKEN with openssl rand -hex 32. For write tools create a second user and token with
+  a role holding VM.PowerMgmt and VM.Snapshot on /vms, set PVEPILOT_ENABLE_WRITE to true and fill the write token.
+  To verify a self-signed cluster certificate, copy /etc/pve/pve-root-ca.pem into the ca volume, for example docker
+  run --rm -v PROJECT_ca:/ca -v "$PWD":/in:ro busybox cp /in/pve-root-ca.pem /ca/, and set PVEPILOT_CA_FILE to
+  /etc/pvepilot/ca/pve-root-ca.pem; PVEPILOT_VERIFY_SSL false turns verification off and belongs only on a trusted
+  network. Check http://localhost:8000/healthz, then connect clients to http://localhost:8000/mcp with the header
+  Authorization: Bearer PVEPILOT_AUTH_TOKEN. Behind an HTTPS proxy, set PVEPILOT_PUBLIC_URL to the public address
+  and add its host and origin to the allowed hosts and origins. Documentation: https://github.com/bauerpawel/pvepilot#readme
+logo: https://opengraph.githubassets.com/1/bauerpawel/pvepilot
+website: https://github.com/bauerpawel/pvepilot
+env:
+  - name: PVEPILOT_AUTH_TOKEN
+    label: MCP bearer token
+    description: Required. Clients send it as Authorization Bearer. Generate with openssl rand -hex 32.
+  - name: PVEPILOT_PROXMOX_HOST
+    label: Proxmox host
+    description: Required. Host name or IPv4 address of one node of the cluster or the standalone node, without
+      scheme or path; an IPv6 address goes in brackets.
+  - name: PVEPILOT_PROXMOX_PORT
+    label: Proxmox API port
+    description: Proxmox VE API port.
+    default: '8006'
+  - name: PVEPILOT_PROXMOX_USER
+    label: Proxmox read user
+    description: Read-only Proxmox user in user@realm form, holding PVEAuditor on /.
+    default: mcp@pve
+  - name: PVEPILOT_TOKEN_NAME
+    label: Read token id
+    description: Required. Token id of the read user, for example mcp-readonly, without the user part.
+  - name: PVEPILOT_TOKEN_SECRET
+    label: Read token secret
+    description: Required. Secret shown once by pveum user token add for the read token.
+  - name: PVEPILOT_VERIFY_SSL
+    label: Verify Proxmox certificate
+    description: Keep true. False disables TLS verification of the Proxmox API.
+    default: 'true'
+    select:
+      - text: 'true'
+        value: 'true'
+        default: true
+      - text: 'false'
+        value: 'false'
+  - name: PVEPILOT_CA_FILE
+    label: Cluster CA file
+    description: Optional. /etc/pvepilot/ca/pve-root-ca.pem after copying the cluster CA into the ca volume; leave
+      empty for a publicly trusted certificate.
+  - name: PVEPILOT_ENABLE_WRITE
+    label: Write tools
+    description: True registers the start, shutdown, stop, reboot and snapshot tools and requires the write token.
+    default: 'false'
+    select:
+      - text: 'false'
+        value: 'false'
+        default: true
+      - text: 'true'
+        value: 'true'
+  - name: PVEPILOT_WRITE_USER
+    label: Proxmox write user
+    description: Write user in user@realm form, with VM.PowerMgmt and VM.Snapshot on /vms. Ignored while write
+      tools are off.
+    default: mcp-write@pve
+  - name: PVEPILOT_WRITE_TOKEN_NAME
+    label: Write token id
+    description: Optional. Token id of the write user, for example mcp-write; required when write tools are on.
+  - name: PVEPILOT_WRITE_TOKEN_SECRET
+    label: Write token secret
+    description: Optional. Secret of the write token; required when write tools are on.
+  - name: PVEPILOT_PUBLIC_URL
+    label: Public URL
+    description: Optional. Address clients use, http or https plus host and optional port, without path. Leave
+      empty for clients on this host.
+  - name: PVEPILOT_ALLOWED_HOSTS
+    label: Allowed Host headers
+    description: Comma-separated Host values accepted on /mcp. Add the proxy host name when serving through HTTPS.
+    default: 127.0.0.1:*,localhost:*
+  - name: PVEPILOT_ALLOWED_ORIGINS
+    label: Allowed origins
+    description: Comma-separated Origin values accepted on /mcp. Set together with the allowed hosts.
+    default: http://127.0.0.1:*,http://localhost:*
+  - name: PVEPILOT_PORT
+    label: Local MCP port
+    description: Free host TCP port bound to 127.0.0.1 for the MCP endpoint.
+    default: '8000'

@@ -1,0 +1,28 @@
+name: PegaProx
+slug: pegaprox
+category: Utilities
+type: compose
+image: pegaprox/pegaprox:1.6.0
+compose: stacks/pegaprox/docker-compose.yml
+description: >-
+  Datacenter manager for Proxmox VE clusters and XCP-ng pools: one interface for several clusters, with cross-cluster
+  migration, ProxLB-based load balancing, high availability with fencing, rolling updates, VNC and shell consoles,
+  role-based access, WebAuthn, audit search, compliance and cost reports, and a self-service client portal. It reaches
+  clusters through the Proxmox API and SSH and does not run on a node. The database is encrypted with a key kept
+  in the config volume. The HTTPS web UI listens on host loopback.
+note: >-
+  Open https://localhost:5000 and accept the generated self-signed certificate; the first visit runs the setup
+  wizard that creates the administrator, and the wizard answers anyone who reaches the port until then, so finish
+  it right after the start. Add clusters with their node address and credentials after the first login; PegaProx
+  stores cluster passwords and SSH keys encrypted. The config volume holds the database, its encryption key,
+  certificates and plugins: back it up and keep the copy private. For remote access use an SSH tunnel or an HTTPS
+  proxy; behind a proxy set PEGAPROX_BEHIND_PROXY, PEGAPROX_TRUSTED_PROXIES and PEGAPROX_ALLOWED_ORIGINS in the
+  stack as described in the documentation. The QDevice sidecar and the HA witness of the upstream Compose file are
+  not part of this template. Documentation: https://github.com/PegaProx/project-pegaprox#readme
+logo: https://raw.githubusercontent.com/PegaProx/project-pegaprox/v1.6.0/images/apple-touch-icon.png
+website: https://pegaprox.com/
+env:
+  - name: PEGAPROX_PORT
+    label: Local HTTPS port
+    description: Free host TCP port bound to 127.0.0.1 for the web UI, API and consoles.
+    default: '5000'
