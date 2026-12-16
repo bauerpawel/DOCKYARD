@@ -64,6 +64,7 @@ SLUGS = [
     "openchamber", "text-generation-webui", "local-deep-research", "sim",
     "pvepilot", "proxcenter", "pegaprox", "proxmox-datacenter-manager", "proxmox-backup-server",
     "pbs-client", "pbs-exporter", "proxlb", "pvmss", "pve-panel", "homelable",
+    "prestashop", "evershop",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -252,6 +253,8 @@ EXAMPLES = {
     "PVE_PANEL_PROXMOX_URL": "https://pve.example.com:8006",
     "PVE_PANEL_ADMIN_EMAIL": "admin@example.com",
     "HOMELABLE_PASSWORD_HASH": "$2b$12$RtMbyw17l4N5UGzeXMNAWuzCaVV.XFBY7ZetWheQhxcBDcxahapkG",
+    "PRESTASHOP_ADMIN_EMAIL": "admin@example.com",
+    "PRESTASHOP_ADMIN_DIR": "admin-7f3k9",
 }
 
 
@@ -2202,3 +2205,40 @@ def test_proxlb_inline_configuration_starts_without_migrations(tmp_path, additio
     assert config["balancing"]["balanciness"] == 5
     assert config["service"]["daemon"] is True and config["service"]["enable_ha"] is False
     assert config["service"]["schedule"] == {"interval": 12, "format": "hours"}
+
+
+COMMERCE_SLUGS = ["prestashop", "evershop"]
+
+
+def test_commerce_batch_pins_images_reuses_catalog_services_and_keeps_ports_local(additions):
+    postgres = yaml.safe_load((ROOT / "apps/postgresql.yaml").read_text(encoding="utf-8"))["image"]
+    stacks = {slug: yaml.safe_load((ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))["services"]
+              for slug in COMMERCE_SLUGS}
+    assert stacks["evershop"]["db"]["image"] == postgres
+    assert stacks["prestashop"]["db"]["image"] == "mysql:8.4"
+    for slug, services in stacks.items():
+        for name, service in services.items():
+            assert ":" in service["image"] and not service["image"].endswith(":latest"), (slug, name)
+            for key in ["build", "privileged", "cap_add", "devices", "network_mode", "ipc", "pid"]:
+                assert key not in service, (slug, name, key)
+            assert all(isinstance(volume, str) and not volume.startswith(("/", ".", "~", "$"))
+                       for volume in service.get("volumes", [])), (slug, name)
+            assert all(port.startswith("127.0.0.1:") for port in service.get("ports", [])), (slug, name)
+    for slug, name in [("prestashop", "db"), ("evershop", "db")]:
+        assert not stacks[slug][name].get("ports"), (slug, name)
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_commerce_batch_shares_credentials_with_bundled_databases(tmp_path, additions):
+    values = {slug: env_for(additions[slug]) for slug in COMMERCE_SLUGS}
+    presta = resolved_stack(tmp_path, additions, "prestashop")["services"]
+    shop = presta["prestashop"]["environment"]
+    assert shop["DB_PASSWD"] == presta["db"]["environment"]["MYSQL_PASSWORD"] == values["prestashop"]["PRESTASHOP_DB_PASSWORD"]
+    assert shop["DB_USER"] == presta["db"]["environment"]["MYSQL_USER"] and shop["DB_NAME"] == presta["db"]["environment"]["MYSQL_DATABASE"]
+    assert shop["PS_INSTALL_AUTO"] == "1" and shop["PS_FOLDER_ADMIN"] == "admin-7f3k9"
+    assert shop["ADMIN_PASSWD"] == values["prestashop"]["PRESTASHOP_ADMIN_PASSWORD"] and shop["ADMIN_MAIL"] == "admin@example.com"
+    assert "MYSQL_ROOT_PASSWORD" not in presta["db"]["environment"]
+    assert presta["prestashop"]["depends_on"]["db"]["condition"] == "service_healthy"
+    evershop = resolved_stack(tmp_path, additions, "evershop")["services"]
+    assert evershop["evershop"]["environment"]["DB_PASSWORD"] == evershop["db"]["environment"]["POSTGRES_PASSWORD"]
+    assert evershop["evershop"]["environment"]["DB_SSLMODE"] == "disable"

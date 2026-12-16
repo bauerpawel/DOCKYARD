@@ -1,0 +1,45 @@
+services:
+  prestashop:
+    image: prestashop/prestashop:9.2.1-apache
+    restart: unless-stopped
+    environment:
+      DB_SERVER: db
+      DB_PORT: '3306'
+      DB_NAME: prestashop
+      DB_USER: prestashop
+      DB_PASSWD: ${PRESTASHOP_DB_PASSWORD:?Set PRESTASHOP_DB_PASSWORD}
+      DB_PREFIX: ps_
+      PS_INSTALL_AUTO: '1'
+      PS_DOMAIN: ${PRESTASHOP_DOMAIN:-localhost:8080}
+      PS_FOLDER_ADMIN: ${PRESTASHOP_ADMIN_DIR:?Set PRESTASHOP_ADMIN_DIR}
+      PS_FOLDER_INSTALL: install
+      PS_LANGUAGE: ${PRESTASHOP_LANGUAGE:-en}
+      PS_COUNTRY: ${PRESTASHOP_COUNTRY:-GB}
+      PS_ENABLE_SSL: ${PRESTASHOP_ENABLE_SSL:-0}
+      ADMIN_MAIL: ${PRESTASHOP_ADMIN_EMAIL:?Set PRESTASHOP_ADMIN_EMAIL}
+      ADMIN_PASSWD: ${PRESTASHOP_ADMIN_PASSWORD:?Set PRESTASHOP_ADMIN_PASSWORD}
+    ports:
+      - 127.0.0.1:${PRESTASHOP_PORT:-8080}:80
+    volumes:
+      - data:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: prestashop
+      MYSQL_USER: prestashop
+      MYSQL_PASSWORD: ${PRESTASHOP_DB_PASSWORD:?Set PRESTASHOP_DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: [CMD-SHELL, "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  data: {}
+  database: {}

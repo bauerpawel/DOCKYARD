@@ -94,6 +94,11 @@ balancer, self-service portals and a homelab map, with Proxmox API tokens, an in
 load-balancer configuration, a LAN-published backup server, host-access approvals and an
 AMD64-only image.
 
+The [PrestaShop–EverShop setup guide](stacks/catalog-commerce2.md) covers complete online
+shops with a storefront and an administration panel, with an automatic PrestaShop
+installation, a renamed back office, an EverShop administrator created on demand and
+bundled MySQL and PostgreSQL databases.
+
 The feed is served through [jsDelivr](https://www.jsdelivr.com/)'s CDN rather than raw.githubusercontent.com directly, for faster, more reliable loading worldwide. The scheduled workflows (below) purge jsDelivr's cache after every rebuild, so Portainer always sees the latest `templates.json` within seconds of a change landing on `main`.
 
 ## The website

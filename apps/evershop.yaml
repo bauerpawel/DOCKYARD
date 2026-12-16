@@ -1,0 +1,29 @@
+name: EverShop
+slug: evershop
+category: Business & Finance
+type: compose
+image: evershop/evershop:2.4.0
+compose: stacks/evershop/docker-compose.yml
+description: >-
+  Node.js e-commerce platform with a React storefront and admin panel: products with variants and attributes,
+  categories and collections, orders, customers, coupons, taxes, shipping zones, CMS pages, a page builder, a blog,
+  product import, webhooks, themes and extensions, plus Stripe, PayPal and cash-on-delivery payments. Database migrations run at every start. Includes
+  private PostgreSQL using the same pinned image as the PostgreSQL catalog entry. The shop listens on host loopback.
+note: >-
+  Generate EVERSHOP_DB_PASSWORD with openssl rand -hex 32; it applies when the database volume is created. After
+  the first start create the administrator: docker compose exec evershop npm run user:create -- --name "Admin" --email
+  "admin@example.com" --password "PASSWORD" (at least 8 characters). Until then nobody can sign in to the admin
+  panel at http://localhost:3000/admin. Set the store name, URL, currency and payment methods under Settings, and
+  configure e-mail through an extension before taking orders. Uploaded images stay in the media volume. For public
+  access put an HTTPS proxy in front of the port. Back up the media and database volumes together. Documentation:
+  https://evershop.io/docs/development/getting-started/installation-guide
+logo: https://raw.githubusercontent.com/evershopcommerce/evershop/v2.4.0/.github/images/evershop-logo.svg
+website: https://evershop.io/
+env:
+  - name: EVERSHOP_DB_PASSWORD
+    label: Database password
+    description: Required. Use openssl rand -hex 32; applies when the database volume is created.
+  - name: EVERSHOP_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the storefront and admin panel.
+    default: '3000'

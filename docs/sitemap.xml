@@ -696,6 +696,9 @@
     <loc>https://dockyard.kim1.ovh/apps/evcc/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/evershop/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/excalidraw/</loc>
   </url>
   <url>
@@ -2011,6 +2014,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/presenton/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/prestashop/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/pretix/</loc>
