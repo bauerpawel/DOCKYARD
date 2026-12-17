@@ -1,0 +1,94 @@
+name: Remark42
+slug: remark42
+category: Communication
+type: compose
+image: ghcr.io/umputun/remark42:v1.19.0
+compose: stacks/remark42/docker-compose.yml
+description: >-
+  Privacy-focused comment engine embedded in websites and static blogs with a script tag: threads with Markdown,
+  votes, pinning, moderation, image uploads, RSS and email or Telegram notifications, with no tracking. Readers
+  sign in by e-mail link, GitHub or anonymously, as enabled in the template. A single Go container keeps comments in
+  an embedded database with automatic JSON backups. Listens on host loopback.
+note: >-
+  Generate REMARK42_SECRET with openssl rand -hex 32. REMARK42_URL is the public address of Remark42 itself,
+  for example https://comments.example.com behind an HTTPS proxy; widgets and links use it. E-mail sign-in is on by
+  default and needs REMARK42_EMAIL_FROM and the SMTP settings; alternatively register a GitHub OAuth app with the
+  callback REMARK42_URL/auth/github/callback. Do not use anonymous sign-in for administrators: anyone can take
+  the same name. To become an administrator, sign in, copy your user ID from the comment widget (click your name),
+  put it in REMARK42_ADMIN_IDS and redeploy. Embed the widget on your site with the snippet from the
+  documentation, using REMARK42_URL as host and REMARK42_SITE as site_id. Back up the data volume; it also holds the
+  automatic backups. Documentation: https://remark42.com/docs/getting-started/installation/ and
+  https://remark42.com/docs/configuration/parameters/
+logo: https://raw.githubusercontent.com/umputun/remark42/v1.19.0/site/static/apple-touch-icon.png
+website: https://remark42.com/
+env:
+  - name: REMARK42_SECRET
+    label: Signing secret
+    description: Required. Use openssl rand -hex 32; changing it signs everyone out.
+  - name: REMARK42_URL
+    label: Remark42 URL
+    description: Public address of Remark42 itself, without trailing slash.
+    default: http://localhost:8080
+  - name: REMARK42_SITE
+    label: Site ID
+    description: Site identifier used as site_id in the embed snippet.
+    default: remark
+  - name: REMARK42_ADMIN_IDS
+    label: Administrator user IDs
+    description: Comma-separated user IDs shown in the widget after sign-in, for example email_0123abcd.
+  - name: REMARK42_AUTH_EMAIL
+    label: E-mail sign-in
+    description: Sign-in with a link sent by e-mail; needs the sender address and SMTP settings.
+    default: 'true'
+    select:
+      - text: 'on'
+        value: 'true'
+        default: true
+      - text: 'off'
+        value: 'false'
+  - name: REMARK42_AUTH_ANON
+    label: Anonymous sign-in
+    description: Lets readers comment under any name without an account.
+    default: 'false'
+    select:
+      - text: 'off'
+        value: 'false'
+        default: true
+      - text: 'on'
+        value: 'true'
+  - name: REMARK42_EMAIL_FROM
+    label: Sender address
+    description: From address of sign-in e-mails, for example comments@example.com.
+  - name: REMARK42_SMTP_HOST
+    label: SMTP host
+    description: SMTP server used for sign-in e-mails.
+  - name: REMARK42_SMTP_PORT
+    label: SMTP port
+    description: SMTP server port.
+    default: '587'
+  - name: REMARK42_SMTP_STARTTLS
+    label: SMTP STARTTLS
+    description: Use STARTTLS on the SMTP connection.
+    default: 'true'
+    select:
+      - text: 'on'
+        value: 'true'
+        default: true
+      - text: 'off'
+        value: 'false'
+  - name: REMARK42_SMTP_USERNAME
+    label: SMTP username
+    description: SMTP account name, if the server requires sign-in.
+  - name: REMARK42_SMTP_PASSWORD
+    label: SMTP password
+    description: SMTP account password, if the server requires sign-in.
+  - name: REMARK42_GITHUB_CLIENT_ID
+    label: GitHub OAuth client ID
+    description: Optional. Client ID of a GitHub OAuth app for GitHub sign-in.
+  - name: REMARK42_GITHUB_CLIENT_SECRET
+    label: GitHub OAuth client secret
+    description: Optional. Client secret of that GitHub OAuth app.
+  - name: REMARK42_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for Remark42.
+    default: '8080'

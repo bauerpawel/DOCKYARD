@@ -99,6 +99,10 @@ shops with a storefront and an administration panel, with an automatic PrestaSho
 installation, a renamed back office, an EverShop administrator created on demand and
 bundled MySQL and PostgreSQL databases.
 
+The [HumHub–Isso setup guide](stacks/catalog-forums3.md) covers a social network and
+intranet and two comment servers for websites, with a bundled MariaDB database, a
+first-visit HumHub installer, generated Isso configuration and an AMD64-only image.
+
 The feed is served through [jsDelivr](https://www.jsdelivr.com/)'s CDN rather than raw.githubusercontent.com directly, for faster, more reliable loading worldwide. The scheduled workflows (below) purge jsDelivr's cache after every rebuild, so Portainer always sees the latest `templates.json` within seconds of a change landing on `main`.
 
 ## The website

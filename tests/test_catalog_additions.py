@@ -1,4 +1,5 @@
 """Exercise catalog additions through the real feed, PHP MCP and Compose CLI."""
+import configparser
 import json
 import os
 from pathlib import Path
@@ -65,6 +66,7 @@ SLUGS = [
     "pvepilot", "proxcenter", "pegaprox", "proxmox-datacenter-manager", "proxmox-backup-server",
     "pbs-client", "pbs-exporter", "proxlb", "pvmss", "pve-panel", "homelable",
     "prestashop", "evershop",
+    "humhub", "remark42", "isso",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -255,6 +257,7 @@ EXAMPLES = {
     "HOMELABLE_PASSWORD_HASH": "$2b$12$RtMbyw17l4N5UGzeXMNAWuzCaVV.XFBY7ZetWheQhxcBDcxahapkG",
     "PRESTASHOP_ADMIN_EMAIL": "admin@example.com",
     "PRESTASHOP_ADMIN_DIR": "admin-7f3k9",
+    "ISSO_WEBSITE_URL": "https://blog.example.com",
 }
 
 
@@ -2242,3 +2245,47 @@ def test_commerce_batch_shares_credentials_with_bundled_databases(tmp_path, addi
     evershop = resolved_stack(tmp_path, additions, "evershop")["services"]
     assert evershop["evershop"]["environment"]["DB_PASSWORD"] == evershop["db"]["environment"]["POSTGRES_PASSWORD"]
     assert evershop["evershop"]["environment"]["DB_SSLMODE"] == "disable"
+
+
+FORUM_SLUGS = ["humhub", "remark42", "isso"]
+
+
+def test_forum_batch_pins_images_keeps_ports_local_and_database_private(additions):
+    stacks = {slug: yaml.safe_load((ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))["services"]
+              for slug in FORUM_SLUGS}
+    for slug, services in stacks.items():
+        for name, service in services.items():
+            assert ":" in service["image"] and not service["image"].endswith(":latest"), (slug, name)
+            for key in ["build", "privileged", "cap_add", "devices", "network_mode", "ipc", "pid"]:
+                assert key not in service, (slug, name, key)
+            assert all(isinstance(volume, str) and not volume.startswith(("/", ".", "~", "$"))
+                       for volume in service.get("volumes", [])), (slug, name)
+            assert all(port.startswith("127.0.0.1:") for port in service.get("ports", [])), (slug, name)
+    humhub = stacks["humhub"]
+    assert humhub["db"]["image"] == "mariadb:11.8" and not humhub["db"].get("ports")
+    assert humhub["db"]["environment"]["MARIADB_RANDOM_ROOT_PASSWORD"] == "1"
+    assert humhub["humhub"]["depends_on"]["db"]["condition"] == "service_healthy"
+    assert "AMD64 only" in additions["humhub"]["description"]
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_forum_batch_shares_credentials_and_generates_comment_server_configuration(tmp_path, additions):
+    values = {slug: env_for(additions[slug]) for slug in FORUM_SLUGS}
+    humhub = resolved_stack(tmp_path, additions, "humhub")["services"]
+    environment = humhub["humhub"]["environment"]
+    assert environment["HUMHUB_CONFIG__COMPONENTS__DB__PASSWORD"] == humhub["db"]["environment"]["MARIADB_PASSWORD"]
+    assert environment["HUMHUB_CONFIG__COMPONENTS__DB__DSN"] == "mysql:host=db;dbname=humhub"
+    assert environment["SERVER_NAME"] == ":80"
+    assert json.loads(environment["HUMHUB_WEB_CONFIG__COMPONENTS__REQUEST__TRUSTED_HOSTS"]) == ["172.16.0.0/12", "192.168.0.0/16"]
+    remark = resolved_stack(tmp_path, additions, "remark42")["services"]["remark42"]["environment"]
+    assert remark["SECRET"] == values["remark42"]["REMARK42_SECRET"]
+    assert (remark["AUTH_EMAIL_ENABLE"], remark["AUTH_ANON"]) == ("true", "false")
+    isso = resolved_stack(tmp_path, additions, "isso")
+    config = configparser.ConfigParser(interpolation=None)
+    config.read_string(isso["configs"]["isso"]["content"].replace("$$", "$"))
+    assert config["general"]["host"] == "https://blog.example.com"
+    assert config["general"]["dbpath"] == "/db/comments.db"
+    assert config["admin"]["enabled"] == "true" and config["admin"]["password"] == values["isso"]["ISSO_ADMIN_PASSWORD"]
+    assert config["hash"]["salt"] == values["isso"]["ISSO_HASH_SALT"] and config["moderation"]["enabled"] == "true"
+    assert isso["services"]["isso"]["environment"]["ISSO_SETTINGS"] == "/etc/isso/isso.cfg"
+    assert isso["services"]["isso"]["configs"][0]["target"] == "/etc/isso/isso.cfg"

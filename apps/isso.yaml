@@ -1,0 +1,95 @@
+name: Isso
+slug: isso
+category: Communication
+type: compose
+image: ghcr.io/isso-comments/isso:0.14.0
+compose: stacks/isso/docker-compose.yml
+description: >-
+  Lightweight comment server, an alternative to Disqus, embedded in websites and static blogs with a script tag:
+  threaded comments in Markdown, votes, editing for a limited time, optional moderation and e-mail notifications,
+  and a web administration for moderators. Comments are kept in SQLite. The template generates the configuration
+  with moderation and the administration enabled. Listens on host loopback.
+note: >-
+  ISSO_WEBSITE_URL is the address of the website that embeds the comments, for example https://blog.example.com;
+  Isso accepts comments only from it. Generate ISSO_ADMIN_PASSWORD and ISSO_HASH_SALT with openssl rand -hex 32.
+  The administration is at http://localhost:8080/admin. With moderation on, new comments wait there for approval.
+  Set ISSO_NOTIFY to smtp and fill in the SMTP settings to receive each new comment by e-mail with approve and
+  delete links. Behind an HTTPS proxy set ISSO_PUBLIC_URL to the public address of Isso without trailing slash.
+  The rate limit of two comments a minute applies per client address: set ISSO_TRUSTED_PROXY to the address the
+  proxy connects from, as seen by the container, so Isso reads X-Forwarded-For. Embed the script from ISSO_PUBLIC_URL/js/embed.min.js
+  as shown in the documentation. Back up the db volume. Documentation: https://isso-comments.de/docs/reference/installation/
+  and https://isso-comments.de/docs/reference/server-config/
+logo: https://raw.githubusercontent.com/isso-comments/isso/0.14.0/isso/img/isso.svg
+website: https://isso-comments.de/
+env:
+  - name: ISSO_WEBSITE_URL
+    label: Website URL
+    description: Required. Address of the website that embeds the comments, for example https://blog.example.com.
+  - name: ISSO_ADMIN_PASSWORD
+    label: Administration password
+    description: Required. Password of the /admin page; use openssl rand -hex 32.
+  - name: ISSO_HASH_SALT
+    label: Hash salt
+    description: Required. Salt for hashing commenter e-mail addresses; use openssl rand -hex 32.
+  - name: ISSO_PUBLIC_URL
+    label: Public Isso URL
+    description: Public address of Isso without trailing slash; empty detects it from requests.
+  - name: ISSO_MODERATION
+    label: Moderation
+    description: Hold new comments until approved in the administration.
+    default: 'true'
+    select:
+      - text: 'on'
+        value: 'true'
+        default: true
+      - text: 'off'
+        value: 'false'
+  - name: ISSO_NOTIFY
+    label: Notifications
+    description: smtp sends each new comment to ISSO_SMTP_TO.
+    default: stdout
+    select:
+      - text: 'off'
+        value: stdout
+        default: true
+      - text: e-mail
+        value: smtp
+  - name: ISSO_SMTP_HOST
+    label: SMTP host
+    description: SMTP server for notifications.
+    default: localhost
+  - name: ISSO_SMTP_PORT
+    label: SMTP port
+    description: SMTP server port.
+    default: '587'
+  - name: ISSO_SMTP_SECURITY
+    label: SMTP security
+    description: Connection security of the SMTP server.
+    default: starttls
+    select:
+      - text: STARTTLS
+        value: starttls
+        default: true
+      - text: SSL/TLS
+        value: ssl
+      - text: none
+        value: none
+  - name: ISSO_SMTP_USERNAME
+    label: SMTP username
+    description: SMTP account name, if the server requires sign-in.
+  - name: ISSO_SMTP_PASSWORD
+    label: SMTP password
+    description: SMTP account password, if the server requires sign-in.
+  - name: ISSO_SMTP_TO
+    label: Notification recipient
+    description: Address that receives new-comment notifications.
+  - name: ISSO_SMTP_FROM
+    label: Sender address
+    description: From address of notifications.
+  - name: ISSO_TRUSTED_PROXY
+    label: Trusted proxy address
+    description: Optional. IP address of the reverse proxy as seen by the container, for example 172.18.0.1.
+  - name: ISSO_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for Isso.
+    default: '8080'

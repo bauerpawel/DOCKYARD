@@ -1038,6 +1038,9 @@
     <loc>https://dockyard.kim1.ovh/apps/huginn/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/humhub/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/hydra2/</loc>
   </url>
   <url>
@@ -1099,6 +1102,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/ironfunctions-ui/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/isso/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/it-tools/</loc>
@@ -2176,6 +2182,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/registry/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/remark42/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/remmina/</loc>

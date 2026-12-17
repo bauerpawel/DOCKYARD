@@ -1,0 +1,42 @@
+services:
+  humhub:
+    image: humhub/humhub:1.19.5
+    restart: unless-stopped
+    environment:
+      SERVER_NAME: ':80'
+      HUMHUB_CONFIG__COMPONENTS__DB__DSN: mysql:host=db;dbname=humhub
+      HUMHUB_CONFIG__COMPONENTS__DB__USERNAME: humhub
+      HUMHUB_CONFIG__COMPONENTS__DB__PASSWORD: ${HUMHUB_DB_PASSWORD:?Set HUMHUB_DB_PASSWORD}
+      HUMHUB_WEB_CONFIG__COMPONENTS__REQUEST__TRUSTED_HOSTS: '${HUMHUB_TRUSTED_PROXIES:-["172.16.0.0/12","192.168.0.0/16"]}'
+    ports:
+      - 127.0.0.1:${HUMHUB_PORT:-8080}:80
+    volumes:
+      - data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MARIADB_DATABASE: humhub
+      MARIADB_USER: humhub
+      MARIADB_PASSWORD: ${HUMHUB_DB_PASSWORD:?Set HUMHUB_DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD
+        - healthcheck.sh
+        - --connect
+        - --innodb_initialized
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  data: {}
+  database: {}

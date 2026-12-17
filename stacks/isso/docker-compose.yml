@@ -1,0 +1,58 @@
+services:
+  isso:
+    image: ghcr.io/isso-comments/isso:0.14.0
+    restart: unless-stopped
+    environment:
+      ISSO_SETTINGS: /etc/isso/isso.cfg
+    ports:
+      - 127.0.0.1:${ISSO_PORT:-8080}:8080
+    volumes:
+      - db:/db
+    configs:
+      - source: isso
+        target: /etc/isso/isso.cfg
+configs:
+  isso:
+    content: |
+      [general]
+      dbpath = /db/comments.db
+      host = ${ISSO_WEBSITE_URL:?Set ISSO_WEBSITE_URL}
+      max-age = 15m
+      notify = ${ISSO_NOTIFY:-stdout}
+      reply-notifications = false
+      gravatar = false
+
+      [moderation]
+      enabled = ${ISSO_MODERATION:-true}
+      purge-after = 30d
+
+      [server]
+      public-endpoint = ${ISSO_PUBLIC_URL:-}
+      trusted-proxies = ${ISSO_TRUSTED_PROXY:-}
+
+      [smtp]
+      host = ${ISSO_SMTP_HOST:-localhost}
+      port = ${ISSO_SMTP_PORT:-587}
+      security = ${ISSO_SMTP_SECURITY:-starttls}
+      username = ${ISSO_SMTP_USERNAME:-}
+      password = ${ISSO_SMTP_PASSWORD:-}
+      to = ${ISSO_SMTP_TO:-}
+      from = ${ISSO_SMTP_FROM:-}
+
+      [guard]
+      enabled = true
+      ratelimit = 2
+      direct-reply = 3
+      reply-to-self = false
+      require-author = false
+      require-email = false
+
+      [admin]
+      enabled = true
+      password = ${ISSO_ADMIN_PASSWORD:?Set ISSO_ADMIN_PASSWORD}
+
+      [hash]
+      salt = ${ISSO_HASH_SALT:?Set ISSO_HASH_SALT}
+      algorithm = pbkdf2
+volumes:
+  db: {}
