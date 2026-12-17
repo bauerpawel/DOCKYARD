@@ -1,0 +1,62 @@
+name: addy.io
+slug: addy
+category: Communication
+type: compose
+image: anonaddy/anonaddy:1.7.4
+compose: stacks/addy/docker-compose.yml
+description: >-
+  Anonymous e-mail forwarding, formerly AnonAddy: create unlimited aliases on your own domain, forward them to your
+  real mailbox, reply and send from an alias without revealing your address, and turn aliases off when they attract
+  spam. Supports custom domains, usernames, recipients with GPG encryption, and a browser extension and API. Runs
+  the web app, Postfix and Rspamd in one container with private MariaDB and Valkey. Publishes SMTP port 25 on every
+  host address; the web interface listens on host loopback.
+note: >-
+  Generate ADDY_APP_KEY with echo "base64:$(openssl rand -base64 32)", and ADDY_SECRET and ADDY_DB_PASSWORD with
+  openssl rand -hex 32; the database password applies when the volume is created. Before deployment point an MX
+  record for ADDY_DOMAIN and for *.ADDY_DOMAIN at ADDY_HOSTNAME, an A record for ADDY_HOSTNAME at this host and a
+  PTR record back to it, and add an SPF record; port 25 must be open in both directions. Open the web interface
+  and register the ADDY_ADMIN_USERNAME account first, then set ADDY_ENABLE_REGISTRATION to false and redeploy unless
+  others should sign up. For DKIM signing and anonymous replies run docker exec CONTAINER gen-dkim, publish the TXT
+  record from /data/dkim/ADDY_DOMAIN.txt and restart: Rspamd starts once the key exists. Incoming SMTP offers no
+  STARTTLS until you add certificate files and the POSTFIX_SMTPD_TLS settings. Set ADDY_URL to the address in the
+  browser, for example behind an HTTPS proxy. Back up the data and database volumes. Documentation:
+  https://github.com/anonaddy/docker and https://addy.io/self-hosting/
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/anonaddy.svg
+website: https://addy.io/
+env:
+  - name: ADDY_DOMAIN
+    label: Alias domain
+    description: Required. Root domain of the aliases, such as example.com.
+  - name: ADDY_HOSTNAME
+    label: Mail host name
+    description: Required. Fully qualified name of this server in the MX records, such as mail.example.com.
+  - name: ADDY_ADMIN_USERNAME
+    label: Administrator username
+    description: Required. Register this username first; it becomes the administrator.
+  - name: ADDY_APP_KEY
+    label: Application key
+    description: Required. Use echo "base64:$(openssl rand -base64 32)".
+  - name: ADDY_SECRET
+    label: Reply hashing secret
+    description: Required. Used for anonymous replies, keep it; use openssl rand -hex 32.
+  - name: ADDY_DB_PASSWORD
+    label: Database password
+    description: Required. Use openssl rand -hex 32; applies when the database volume is created.
+  - name: ADDY_ENABLE_REGISTRATION
+    label: Allow sign-up
+    description: Set to false after registering the administrator unless others should sign up.
+    default: 'true'
+    select:
+      - text: 'yes'
+        value: 'true'
+        default: true
+      - text: 'no'
+        value: 'false'
+  - name: ADDY_URL
+    label: Public URL
+    description: Address of the web interface in the browser.
+    default: http://localhost:8000
+  - name: ADDY_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web interface.
+    default: '8000'

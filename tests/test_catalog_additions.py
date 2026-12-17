@@ -1,5 +1,6 @@
 """Exercise catalog additions through the real feed, PHP MCP and Compose CLI."""
 import configparser
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -70,6 +71,7 @@ SLUGS = [
     "bunkerweb", "anubis",
     "kong", "hasura", "tyk", "novu",
     "redash", "mathesar", "datasette", "airflow",
+    "mailu", "addy",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -263,6 +265,11 @@ EXAMPLES = {
     "ISSO_WEBSITE_URL": "https://blog.example.com",
     "ANUBIS_TARGET": "http://host.docker.internal:8080",
     "NOVU_STORE_ENCRYPTION_KEY": "c" * 32,
+    "MAILU_DOMAIN": "example.com",
+    "MAILU_HOSTNAMES": "mail.example.com",
+    "ADDY_DOMAIN": "example.org",
+    "ADDY_HOSTNAME": "mail.example.org",
+    "ADDY_ADMIN_USERNAME": "owner",
 }
 
 
@@ -2512,3 +2519,76 @@ def test_bi_batch_shares_credentials_between_services(tmp_path, additions):
     assert "chown -R 50000:0" in airflow["init"]["command"][0]
     check = airflow["scheduler"]["healthcheck"]["test"][1].replace("$$", "$")
     assert check == 'airflow jobs check --job-type SchedulerJob --hostname "${HOSTNAME}"'
+
+
+MAIL_SLUGS = ["mailu", "addy"]
+
+
+def test_mail_batch_pins_images_and_publishes_only_mail_ports(additions):
+    valkey = yaml.safe_load((ROOT / "apps/valkey.yaml").read_text(encoding="utf-8"))["image"]
+    mariadb = yaml.safe_load((ROOT / "stacks/humhub/docker-compose.yml").read_text(encoding="utf-8"))["services"]["db"]["image"]
+    stacks = {slug: yaml.safe_load((ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))
+              for slug in MAIL_SLUGS}
+    for slug, stack in stacks.items():
+        for name, service in stack["services"].items():
+            assert ":" in service["image"] and not service["image"].endswith(":latest"), (slug, name)
+            for key in ["build", "privileged", "cap_add", "devices", "network_mode", "ipc", "pid", "user"]:
+                assert key not in service, (slug, name, key)
+            assert all(isinstance(volume, str) and not volume.startswith(("/", ".", "~", "$"))
+                       for volume in service.get("volumes", [])), (slug, name)
+        assert stack["services"]["redis"]["image"] == valkey, slug
+    mailu = stacks["mailu"]["services"]
+    assert {service["image"].rsplit(":", 1)[1] for name, service in mailu.items() if name != "redis"} == {
+        additions["mailu"]["image"].rsplit(":", 1)[1]}
+    assert [name for name, service in mailu.items() if service.get("ports")] == ["front"]
+    assert mailu["front"]["ports"][:2] == ["${MAILU_HTTP_PORT:-80}:80", "${MAILU_HTTPS_PORT:-443}:443"]
+    assert {port.split(":")[0] for port in mailu["front"]["ports"][2:]} == {
+        "25", "465", "587", "110", "995", "143", "993", "4190"}
+    # The resolver's fixed address must sit in the subnet that Mailu trusts and that every service uses for DNS.
+    subnet = stacks["mailu"]["networks"]["default"]["ipam"]["config"][0]["subnet"]
+    resolver = mailu["resolver"]["networks"]["default"]["ipv4_address"]
+    assert ipaddress.ip_address(resolver) in ipaddress.ip_network(subnet)
+    shared = stacks["mailu"]["x-mailu-environment"]
+    assert shared["SUBNET"] == subnet and shared["DISABLE_STATISTICS"] == "True"
+    for name, service in mailu.items():
+        if name in {"front", "admin", "imap", "smtp", "antispam", "redis"}:
+            assert service.get("dns") == [resolver], name
+        if name != "redis":
+            assert {key: service["environment"][key] for key in shared} == shared, name
+    assert mailu["webmail"]["networks"] == ["webmail"] and "webmail" in mailu["front"]["networks"]
+    assert set(mailu["admin"]["environment"]) - set(shared) == {
+        "INITIAL_ADMIN_ACCOUNT", "INITIAL_ADMIN_DOMAIN", "INITIAL_ADMIN_PW", "INITIAL_ADMIN_MODE"}
+    assert all("INITIAL_ADMIN_PW" not in service["environment"] for name, service in mailu.items()
+               if name not in {"admin", "redis"})
+    addy = stacks["addy"]["services"]
+    assert addy["db"]["image"] == mariadb
+    assert addy["addy"]["ports"] == ["127.0.0.1:${ADDY_PORT:-8000}:8000", "25:25"]
+    assert not addy["db"].get("ports") and not addy["redis"].get("ports")
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_mail_batch_wires_domains_credentials_and_resolvers(tmp_path, additions):
+    values = {slug: env_for(additions[slug]) for slug in MAIL_SLUGS}
+    mailu = resolved_stack(tmp_path, additions, "mailu")["services"]
+    for name in ["front", "resolver", "admin", "imap", "smtp", "antispam", "webmail"]:
+        environment = mailu[name]["environment"]
+        assert (environment["DOMAIN"], environment["HOSTNAMES"]) == ("example.com", "mail.example.com"), name
+        assert environment["SECRET_KEY"] == values["mailu"]["MAILU_SECRET_KEY"], name
+        assert (environment["TLS_FLAVOR"], environment["WEBMAIL"]) == ("letsencrypt", "roundcube"), name
+    admin = mailu["admin"]["environment"]
+    assert (admin["INITIAL_ADMIN_ACCOUNT"], admin["INITIAL_ADMIN_DOMAIN"], admin["INITIAL_ADMIN_MODE"]) == (
+        "admin", "example.com", "ifmissing")
+    assert admin["INITIAL_ADMIN_PW"] == values["mailu"]["MAILU_ADMIN_PASSWORD"]
+    assert mailu["antispam"]["hostname"] == "antispam"
+    addy = resolved_stack(tmp_path, additions, "addy")["services"]
+    environment = addy["addy"]["environment"]
+    assert environment["DB_PASSWORD"] == addy["db"]["environment"]["MARIADB_PASSWORD"] == values["addy"]["ADDY_DB_PASSWORD"]
+    assert (environment["DB_HOST"], environment["DB_DATABASE"], environment["DB_USERNAME"]) == (
+        "db", addy["db"]["environment"]["MARIADB_DATABASE"], addy["db"]["environment"]["MARIADB_USER"])
+    assert (environment["ANONADDY_DOMAIN"], environment["ANONADDY_HOSTNAME"], environment["ANONADDY_ADMIN_USERNAME"]) == (
+        "example.org", "mail.example.org", "owner")
+    # Docker's embedded DNS server; the image default 127.0.0.1 has no resolver inside the container.
+    assert environment["ANONADDY_DNS_RESOLVER"] == "127.0.0.11"
+    assert (environment["ANONADDY_ENABLE_REGISTRATION"], environment["RSPAMD_ENABLE"], environment["APP_DEBUG"]) == (
+        "true", "true", "false")
+    assert environment["REDIS_HOST"] in addy
