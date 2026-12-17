@@ -130,6 +130,12 @@ build their graphs from an OpenStreetMap extract, a self-hosted weather API and 
 tile servers, with the memory a graph build needs, the data licences that require
 attribution, loading data into PostGIS, and why Nominatim and GraphHopper were left out.
 
+The [Viseron–TasmoAdmin setup guide](stacks/catalog-nvr-iot8.md) covers two video
+recorders, an IoT device platform, a home automation server and a panel for Tasmota
+devices, with how each one creates its first login, the ports OpenRemote publishes,
+protecting FHEMWEB with a password, and why ZoneMinder, motionEye, Shinobi, ThingsBoard
+and ChirpStack were left out.
+
 The feed is served through [jsDelivr](https://www.jsdelivr.com/)'s CDN rather than raw.githubusercontent.com directly, for faster, more reliable loading worldwide. The scheduled workflows (below) purge jsDelivr's cache after every rebuild, so Portainer always sees the latest `templates.json` within seconds of a change landing on `main`.
 
 ## The website

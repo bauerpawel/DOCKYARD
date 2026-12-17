@@ -1,0 +1,49 @@
+services:
+  viseron:
+    image: roflcoopter/viseron:3.7.0
+    restart: unless-stopped
+    shm_size: 1024mb
+    environment:
+      TZ: ${VISERON_TZ:-Etc/UTC}
+    ports:
+      - 127.0.0.1:${VISERON_PORT:-8888}:8888
+    volumes:
+      - config:/config
+      - segments:/segments
+      - snapshots:/snapshots
+      - thumbnails:/thumbnails
+      - event_clips:/event_clips
+      - timelapse:/timelapse
+    depends_on:
+      init:
+        condition: service_completed_successfully
+
+  # Writes a starting configuration with the login turned on, only when none exists.
+  init:
+    image: alpine:3.23.4
+    restart: "no"
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        if [ -f /config/config.yaml ]; then exit 0; fi
+        cat > /config/config.yaml <<'EOF'
+        # Starting configuration written by the Dockyard template.
+        # The login is on: the first visit opens an onboarding page that creates the admin account.
+        # Add cameras (ffmpeg), detectors and the nvr component here or in the web interface
+        # under Settings > Configuration, then restart Viseron.
+        # Documentation: https://viseron.netlify.app/docs/documentation/configuration
+        webserver:
+          auth:
+        EOF
+    volumes:
+      - config:/config
+
+volumes:
+  config: {}
+  segments: {}
+  snapshots: {}
+  thumbnails: {}
+  event_clips: {}
+  timelapse: {}

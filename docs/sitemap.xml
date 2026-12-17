@@ -753,6 +753,9 @@
     <loc>https://dockyard.kim1.ovh/apps/ffmpeg/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/fhem/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/fider/</loc>
   </url>
   <url>
@@ -1204,6 +1207,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/kener/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/kerberos-agent/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/kestra/</loc>
@@ -1828,6 +1834,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/openproject/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/openremote/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/opensearch/</loc>
@@ -2523,6 +2532,9 @@
     <loc>https://dockyard.kim1.ovh/apps/tandoor/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/tasmoadmin/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/tautulli/</loc>
   </url>
   <url>
@@ -2716,6 +2728,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/vikunja/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/viseron/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/vivaldi/</loc>

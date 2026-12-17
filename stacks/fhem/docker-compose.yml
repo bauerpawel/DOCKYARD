@@ -1,0 +1,13 @@
+services:
+  fhem:
+    image: ghcr.io/fhem/fhem-minimal-docker:5.6.1-bookworm
+    restart: unless-stopped
+    environment:
+      TZ: ${FHEM_TZ:-Etc/UTC}
+    ports:
+      - 127.0.0.1:${FHEM_PORT:-8083}:8083
+    volumes:
+      - data:/opt/fhem
+
+volumes:
+  data: {}

@@ -1,0 +1,38 @@
+name: OpenRemote
+slug: openremote
+category: Automation
+type: compose
+image: openremote/manager:1.36.0
+compose: stacks/openremote/docker-compose.yml
+description: >-
+  Open-source IoT device management platform: connects devices and services through MQTT, HTTP, WebSocket, KNX,
+  Z-Wave and other protocol agents, stores attribute history, and offers When-Then, Flow and Groovy rules, Insights
+  dashboards, maps and multi-tenant realms. The stack runs the manager with Keycloak, PostgreSQL and
+  an HAProxy proxy that publishes ports 80, 443 and 8883 on all interfaces. The admin password comes from
+  OPENREMOTE_ADMIN_PASSWORD instead of the upstream default.
+note: >-
+  Set OPENREMOTE_HOSTNAME to the address you will open, a domain name, host name or IP address, then go to
+  https://OPENREMOTE_HOSTNAME and sign in as admin with OPENREMOTE_ADMIN_PASSWORD; another address breaks the
+  login redirect. An IP address or a name without a dot gets a self-signed certificate that the browser asks you to
+  accept. A public domain name pointing at this host gets a Let's Encrypt certificate, which needs port 80 reachable
+  from the internet; OPENREMOTE_LE_EMAIL is optional. Ports 80 and 443 must be free on the host, and devices connect
+  to MQTT over TLS on port 8883. The first start takes a few minutes while Keycloak and the manager set up the
+  database. Both passwords are stored when the volumes are created: changing the variables later does not change
+  them, so change the admin password in the manager. Documentation: https://docs.openremote.io/docs/quick-start,
+  https://docs.openremote.io/docs/user-guide/manager-ui and
+  https://github.com/openremote/proxy/blob/3.2.19.0/README.md
+logo: https://raw.githubusercontent.com/openremote/openremote/1.36.0/ui/app/manager/images/Icon-512.png
+website: https://openremote.io/
+env:
+  - name: OPENREMOTE_HOSTNAME
+    label: Host name
+    description: Required. Domain name, host name or IP address used to open OpenRemote, for example iot.example.com.
+  - name: OPENREMOTE_ADMIN_PASSWORD
+    label: Admin password
+    description: Required. Password of the admin account; use openssl rand -base64 24. Applies at first start.
+  - name: OPENREMOTE_DB_PASSWORD
+    label: Database password
+    description: Required. Internal PostgreSQL password; use openssl rand -hex 32. Applies when the database volume is created.
+  - name: OPENREMOTE_LE_EMAIL
+    label: Let's Encrypt email
+    description: Optional address for certificate expiry notices; leave empty to register without one.
