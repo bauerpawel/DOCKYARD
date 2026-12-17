@@ -108,6 +108,12 @@ firewall and a bot filter for websites, with a public proxy and a loopback-only 
 administrator password policy, an internal API token, bundled PostgreSQL and Valkey, and a
 signing key for challenge cookies.
 
+The [Kong–Novu setup guide](stacks/catalog-apis4.md) covers two API gateways, a GraphQL
+engine over PostgreSQL and a notification platform, with one-shot schema migrations and
+volume ownership fixes, admin secrets, a loopback-only unauthenticated Kong Admin API,
+sign-up that closes after the first Novu account, and bundled PostgreSQL, MongoDB and
+Valkey.
+
 The feed is served through [jsDelivr](https://www.jsdelivr.com/)'s CDN rather than raw.githubusercontent.com directly, for faster, more reliable loading worldwide. The scheduled workflows (below) purge jsDelivr's cache after every rebuild, so Portainer always sees the latest `templates.json` within seconds of a change landing on `main`.
 
 ## The website

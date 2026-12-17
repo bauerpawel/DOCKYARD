@@ -1,0 +1,71 @@
+name: Novu
+slug: novu
+category: Development
+type: compose
+image: ghcr.io/novuhq/novu/api:3.21.0
+compose: stacks/novu/docker-compose.yml
+description: >-
+  Open-source notification infrastructure: workflows that send through e-mail, SMS, push, chat and an in-app inbox
+  from one API call, with digests, delays, subscriber preferences, templates and provider integrations, designed in
+  a web dashboard. This template runs the community self-hosted edition with the API, worker, WebSocket service and
+  dashboard, private MongoDB 8.0 and Valkey. All listeners stay on host loopback. MongoDB 8 needs an x86-64 CPU
+  with AVX or an ARMv8.2-A CPU.
+note: >-
+  Generate NOVU_JWT_SECRET, NOVU_SECRET_KEY and NOVU_MONGO_PASSWORD with openssl rand -hex 32, and
+  NOVU_STORE_ENCRYPTION_KEY, which must be exactly 32 characters, with openssl rand -hex 16. Open the dashboard at
+  http://localhost:4000 and sign up: the first account creates your organization. Then set
+  NOVU_DISABLE_REGISTRATION to true and redeploy so nobody else can sign up. The browser also talks to the API on port
+  3000 and the WebSocket service on port 3002, so forward all three ports through the SSH tunnel. For other
+  addresses set NOVU_DASHBOARD_URL, NOVU_API_URL and NOVU_WS_URL to the addresses in the browser, for example behind
+  an HTTPS proxy. Add delivery providers such as SMTP under Integrations. Back up the mongodb volume.
+  Documentation: https://docs.novu.co/community/self-hosting-novu/overview and
+  https://docs.novu.co/community/self-hosting-novu/deploy-with-docker
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/novu.svg
+website: https://novu.co/
+env:
+  - name: NOVU_JWT_SECRET
+    label: JWT secret
+    description: Required. Signs sessions and widget tokens; use openssl rand -hex 32.
+  - name: NOVU_SECRET_KEY
+    label: Novu secret key
+    description: Required. Internal secret key; use openssl rand -hex 32.
+  - name: NOVU_STORE_ENCRYPTION_KEY
+    label: Credentials encryption key
+    description: Required. Exactly 32 characters, encrypts provider credentials; use openssl rand -hex 16.
+  - name: NOVU_MONGO_PASSWORD
+    label: MongoDB password
+    description: Required. Use openssl rand -hex 32; applies when the mongodb volume is created.
+  - name: NOVU_DISABLE_REGISTRATION
+    label: Disable sign-up
+    description: Set to true after creating your account so nobody else can sign up.
+    default: 'false'
+    select:
+      - text: 'no'
+        value: 'false'
+        default: true
+      - text: 'yes'
+        value: 'true'
+  - name: NOVU_DASHBOARD_URL
+    label: Dashboard URL
+    description: Address of the dashboard in the browser, allowed by the API's CORS policy.
+    default: http://localhost:4000
+  - name: NOVU_API_URL
+    label: API URL
+    description: Address of the API in the browser.
+    default: http://localhost:3000
+  - name: NOVU_WS_URL
+    label: WebSocket URL
+    description: Address of the WebSocket service in the browser.
+    default: http://localhost:3002
+  - name: NOVU_DASHBOARD_PORT
+    label: Local dashboard port
+    description: Free host TCP port bound to 127.0.0.1 for the dashboard.
+    default: '4000'
+  - name: NOVU_API_PORT
+    label: Local API port
+    description: Free host TCP port bound to 127.0.0.1 for the API.
+    default: '3000'
+  - name: NOVU_WS_PORT
+    label: Local WebSocket port
+    description: Free host TCP port bound to 127.0.0.1 for the WebSocket service.
+    default: '3002'

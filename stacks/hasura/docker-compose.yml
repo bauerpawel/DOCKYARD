@@ -1,0 +1,34 @@
+services:
+  hasura:
+    image: hasura/graphql-engine:v2.51.10
+    restart: unless-stopped
+    environment:
+      HASURA_GRAPHQL_METADATA_DATABASE_URL: postgres://hasura:${HASURA_DB_PASSWORD:?Set HASURA_DB_PASSWORD}@db:5432/hasura
+      PG_DATABASE_URL: postgres://hasura:${HASURA_DB_PASSWORD:?Set HASURA_DB_PASSWORD}@db:5432/hasura
+      HASURA_GRAPHQL_ADMIN_SECRET: ${HASURA_ADMIN_SECRET:?Set HASURA_ADMIN_SECRET}
+      HASURA_GRAPHQL_ENABLE_CONSOLE: 'true'
+      HASURA_GRAPHQL_CONSOLE_ASSETS_DIR: /srv/console-assets
+      HASURA_GRAPHQL_DEV_MODE: 'false'
+      HASURA_GRAPHQL_ENABLE_TELEMETRY: 'false'
+      HASURA_GRAPHQL_ENABLED_LOG_TYPES: startup, http-log, webhook-log, websocket-log
+    ports:
+      - 127.0.0.1:${HASURA_PORT:-8080}:8080
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:18.6-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hasura
+      POSTGRES_USER: hasura
+      POSTGRES_PASSWORD: ${HASURA_DB_PASSWORD:?Set HASURA_DB_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U hasura -d hasura"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  database: {}

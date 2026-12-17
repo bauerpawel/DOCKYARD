@@ -1,0 +1,33 @@
+name: Hasura GraphQL Engine
+slug: hasura
+category: Development
+type: compose
+image: hasura/graphql-engine:v2.51.10
+compose: stacks/hasura/docker-compose.yml
+description: >-
+  Instant GraphQL and REST APIs over PostgreSQL: queries, mutations and real-time subscriptions generated from your
+  tables, role-based permissions down to rows and columns, relationships, actions, event triggers and scheduled
+  triggers calling webhooks, and remote schemas. Managed in the Hasura Console, served offline from the image.
+  Includes private PostgreSQL that stores Hasura metadata and can serve as the first data source. The engine
+  listens on host loopback and requires the admin secret for the console and admin access.
+note: >-
+  Generate HASURA_ADMIN_SECRET and HASURA_DB_PASSWORD with openssl rand -hex 32; the database password applies when
+  the volume is created. Open the console at http://localhost:8080/console and enter the admin secret. To use the
+  bundled database as a data source, connect a database in Data > Connect Database and choose the environment
+  variable PG_DATABASE_URL. Clients send the admin secret only from trusted servers; configure permissions and a JWT
+  or webhook authentication mode for end users. For public access put an HTTPS proxy in front of the port. Back up
+  the database volume; it holds both your data and the metadata. Documentation:
+  https://hasura.io/docs/2.0/deployment/deployment-guides/docker/ and https://hasura.io/docs/2.0/deployment/securing-graphql-endpoint/
+logo: https://raw.githubusercontent.com/hasura/graphql-engine/v2.51.10/docs/static/img/favicon.png
+website: https://hasura.io/
+env:
+  - name: HASURA_ADMIN_SECRET
+    label: Admin secret
+    description: Required. Grants full access to the console and the API; use openssl rand -hex 32.
+  - name: HASURA_DB_PASSWORD
+    label: Database password
+    description: Required. Use openssl rand -hex 32; applies when the database volume is created.
+  - name: HASURA_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the API and the console.
+    default: '8080'

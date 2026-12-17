@@ -1,0 +1,51 @@
+name: Kong
+slug: kong
+category: Networking
+type: compose
+image: kong:3.9.5
+compose: stacks/kong/docker-compose.yml
+description: >-
+  Open-source API gateway built on NGINX and OpenResty: routes, services and upstreams with load balancing and
+  health checks, and plugins for authentication, rate limiting, transformations, logging and caching, configured
+  through the Admin API or the Kong Manager web UI. Database migrations run in a one-shot container before
+  start. Includes private PostgreSQL 16. The Admin API and Kong Manager have no authentication in the open-source
+  edition, so all listeners stay on host loopback.
+note: >-
+  Generate KONG_DB_PASSWORD with openssl rand -hex 32; it applies when the database volume is created. Open Kong
+  Manager at http://localhost:8002 through an SSH tunnel that also forwards port 8001, because the browser calls
+  the Admin API directly. Anyone who reaches ports 8001 or 8002 controls the gateway: never publish them. Add a
+  gateway service for each upstream API and routes for it, then send clients to the proxy on port 8000 (HTTP) or
+  8443 (HTTPS with Kong's self-signed certificate until you add one). For public traffic put an HTTPS proxy in front
+  of port 8000 or change the proxy port bindings yourself. If you tunnel to other local ports, set KONG_MANAGER_URL
+  and KONG_ADMIN_URL to the addresses in the browser. Back up the database volume. Documentation:
+  https://developer.konghq.com/gateway/ and https://github.com/Kong/docker-kong
+logo: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/kong.svg
+website: https://konghq.com/
+env:
+  - name: KONG_DB_PASSWORD
+    label: Database password
+    description: Required. Use openssl rand -hex 32; applies when the database volume is created.
+  - name: KONG_MANAGER_URL
+    label: Kong Manager URL
+    description: Address of Kong Manager in the browser, used for the Admin API's CORS policy.
+    default: http://localhost:8002
+  - name: KONG_ADMIN_URL
+    label: Admin API URL
+    description: Address of the Admin API in the browser, used by Kong Manager.
+    default: http://localhost:8001
+  - name: KONG_MANAGER_PORT
+    label: Local Kong Manager port
+    description: Free host TCP port bound to 127.0.0.1 for Kong Manager.
+    default: '8002'
+  - name: KONG_ADMIN_PORT
+    label: Local Admin API port
+    description: Free host TCP port bound to 127.0.0.1 for the Admin API.
+    default: '8001'
+  - name: KONG_PROXY_PORT
+    label: Local proxy port
+    description: Free host TCP port bound to 127.0.0.1 for proxied HTTP traffic.
+    default: '8000'
+  - name: KONG_PROXY_TLS_PORT
+    label: Local TLS proxy port
+    description: Free host TCP port bound to 127.0.0.1 for proxied HTTPS traffic.
+    default: '8443'

@@ -975,6 +975,9 @@
     <loc>https://dockyard.kim1.ovh/apps/hasty-paste/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/hasura/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/hauk/</loc>
   </url>
   <url>
@@ -1240,6 +1243,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/komodo/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/kong/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/kopia/</loc>
@@ -1690,6 +1696,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/nord-vpn/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/novu/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/ntfy/</loc>
@@ -2599,6 +2608,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/txtai/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/tyk/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/typebot/</loc>
