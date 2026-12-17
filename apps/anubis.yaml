@@ -1,0 +1,49 @@
+name: Anubis
+slug: anubis
+category: Security
+type: compose
+image: ghcr.io/techarohq/anubis:v1.29.0
+compose: stacks/anubis/docker-compose.yml
+description: >-
+  Bot filter placed between your reverse proxy and a website to stop AI scrapers and other aggressive crawlers.
+  Browsers solve a short proof-of-work challenge once and get a signed cookie; known good bots and well-behaved
+  clients pass according to the built-in policy. Optionally serves a robots.txt that disallows AI crawlers. A
+  single stateless container protects one upstream address. Listens on host loopback.
+note: >-
+  Generate ANUBIS_PRIVATE_KEY with openssl rand -hex 32; it signs the challenge cookies, so keep it stable to avoid
+  new challenges after a restart. ANUBIS_TARGET is the website Anubis forwards verified requests to, for example
+  http://host.docker.internal:8080 for an app published on the Docker host or http://192.168.1.10:8080. Point your
+  reverse proxy at http://127.0.0.1:8923 instead of the website and make it send the Host and X-Real-IP
+  headers; Anubis uses the client address from X-Real-IP. Raise ANUBIS_DIFFICULTY to make the challenge slower.
+  Run one stack per protected website. Documentation: https://anubis.techaro.lol/docs/admin/installation and
+  https://anubis.techaro.lol/docs/admin/environments/docker-compose
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/anubis.png
+website: https://anubis.techaro.lol/
+env:
+  - name: ANUBIS_TARGET
+    label: Protected website
+    description: Required. URL of the website to protect, for example http://host.docker.internal:8080.
+  - name: ANUBIS_PRIVATE_KEY
+    label: Signing key
+    description: Required. Exactly 64 hex characters; use openssl rand -hex 32.
+  - name: ANUBIS_DIFFICULTY
+    label: Challenge difficulty
+    description: Number of leading zeroes the proof of work must find; each step makes it about 16 times slower.
+    default: '4'
+  - name: ANUBIS_SERVE_ROBOTS_TXT
+    label: Serve robots.txt
+    description: Serve a robots.txt that disallows AI crawlers and all other robots.
+    default: 'false'
+    select:
+      - text: 'off'
+        value: 'false'
+        default: true
+      - text: 'on'
+        value: 'true'
+  - name: ANUBIS_WEBMASTER_EMAIL
+    label: Contact e-mail
+    description: Optional. Shown on error pages so blocked visitors can contact you.
+  - name: ANUBIS_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 that the reverse proxy forwards to.
+    default: '8923'

@@ -103,6 +103,11 @@ The [HumHub–Isso setup guide](stacks/catalog-forums3.md) covers a social netwo
 intranet and two comment servers for websites, with a bundled MariaDB database, a
 first-visit HumHub installer, generated Isso configuration and an AMD64-only image.
 
+The [BunkerWeb–Anubis setup guide](stacks/catalog-waf2.md) covers a web application
+firewall and a bot filter for websites, with a public proxy and a loopback-only web UI, an
+administrator password policy, an internal API token, bundled PostgreSQL and Valkey, and a
+signing key for challenge cookies.
+
 The feed is served through [jsDelivr](https://www.jsdelivr.com/)'s CDN rather than raw.githubusercontent.com directly, for faster, more reliable loading worldwide. The scheduled workflows (below) purge jsDelivr's cache after every rebuild, so Portainer always sees the latest `templates.json` within seconds of a change landing on `main`.
 
 ## The website

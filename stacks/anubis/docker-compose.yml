@@ -1,0 +1,20 @@
+services:
+  anubis:
+    image: ghcr.io/techarohq/anubis:v1.29.0
+    restart: unless-stopped
+    environment:
+      BIND: ':8923'
+      TARGET: ${ANUBIS_TARGET:?Set ANUBIS_TARGET}
+      ED25519_PRIVATE_KEY_HEX: ${ANUBIS_PRIVATE_KEY:?Set ANUBIS_PRIVATE_KEY}
+      DIFFICULTY: ${ANUBIS_DIFFICULTY:-4}
+      SERVE_ROBOTS_TXT: ${ANUBIS_SERVE_ROBOTS_TXT:-false}
+      WEBMASTER_EMAIL: ${ANUBIS_WEBMASTER_EMAIL:-}
+    ports:
+      - 127.0.0.1:${ANUBIS_PORT:-8923}:8923
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    healthcheck:
+      test: [CMD, anubis, --healthcheck]
+      interval: 30s
+      timeout: 10s
+      retries: 3

@@ -67,6 +67,7 @@ SLUGS = [
     "pbs-client", "pbs-exporter", "proxlb", "pvmss", "pve-panel", "homelable",
     "prestashop", "evershop",
     "humhub", "remark42", "isso",
+    "bunkerweb", "anubis",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -258,6 +259,7 @@ EXAMPLES = {
     "PRESTASHOP_ADMIN_EMAIL": "admin@example.com",
     "PRESTASHOP_ADMIN_DIR": "admin-7f3k9",
     "ISSO_WEBSITE_URL": "https://blog.example.com",
+    "ANUBIS_TARGET": "http://host.docker.internal:8080",
 }
 
 
@@ -2289,3 +2291,60 @@ def test_forum_batch_shares_credentials_and_generates_comment_server_configurati
     assert config["hash"]["salt"] == values["isso"]["ISSO_HASH_SALT"] and config["moderation"]["enabled"] == "true"
     assert isso["services"]["isso"]["environment"]["ISSO_SETTINGS"] == "/etc/isso/isso.cfg"
     assert isso["services"]["isso"]["configs"][0]["target"] == "/etc/isso/isso.cfg"
+
+
+WAF_SLUGS = ["bunkerweb", "anubis"]
+
+
+def test_waf_batch_pins_images_and_publishes_only_the_proxy_publicly(additions):
+    stacks = {slug: yaml.safe_load((ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))["services"]
+              for slug in WAF_SLUGS}
+    for slug, services in stacks.items():
+        for name, service in services.items():
+            assert ":" in service["image"] and not service["image"].endswith(":latest"), (slug, name)
+            for key in ["build", "privileged", "cap_add", "devices", "network_mode", "ipc", "pid"]:
+                assert key not in service, (slug, name, key)
+            assert all(isinstance(volume, str) and not volume.startswith(("/", ".", "~", "$"))
+                       for volume in service.get("volumes", [])), (slug, name)
+            if (slug, name) != ("bunkerweb", "bunkerweb"):
+                assert all(port.startswith("127.0.0.1:") for port in service.get("ports", [])), (slug, name)
+    bunkerweb = stacks["bunkerweb"]
+    assert bunkerweb["bunkerweb"]["ports"] == ["${BUNKERWEB_HTTP_PORT:-80}:8080/tcp", "${BUNKERWEB_HTTPS_PORT:-443}:8443/tcp",
+                                               "${BUNKERWEB_HTTPS_PORT:-443}:8443/udp"]
+    assert "all host interfaces" in additions["bunkerweb"]["description"]
+    for name in ["bw-db", "redis", "bw-scheduler"]:
+        assert not bunkerweb[name].get("ports"), name
+    assert bunkerweb["bw-db"]["networks"] == ["bw-db"] and "bw-db" not in bunkerweb["bunkerweb"]["networks"]
+    assert bunkerweb["bw-db"]["image"] == yaml.safe_load((ROOT / "apps/postgresql.yaml").read_text(encoding="utf-8"))["image"]
+    assert bunkerweb["redis"]["image"] == yaml.safe_load((ROOT / "apps/valkey.yaml").read_text(encoding="utf-8"))["image"]
+    for slug, name in [("bunkerweb", "bunkerweb"), ("anubis", "anubis")]:
+        assert stacks[slug][name]["extra_hosts"] == ["host.docker.internal:host-gateway"], slug
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_waf_batch_shares_internal_credentials_and_configures_the_upstream(tmp_path, additions):
+    values = {slug: env_for(additions[slug]) for slug in WAF_SLUGS}
+    bunkerweb = resolved_stack(tmp_path, additions, "bunkerweb")
+    services = bunkerweb["services"]
+    token = values["bunkerweb"]["BUNKERWEB_API_TOKEN"]
+    database = f"postgresql://bunkerweb:{values['bunkerweb']['BUNKERWEB_DB_PASSWORD']}@bw-db:5432/db"
+    for name in ["bunkerweb", "bw-scheduler", "bw-ui"]:
+        assert services[name]["environment"]["API_TOKEN"] == token, name
+        assert services[name]["environment"]["API_WHITELIST_IP"] == "127.0.0.0/8 10.20.30.0/24", name
+    for name in ["bw-scheduler", "bw-ui"]:
+        assert services[name]["environment"]["DATABASE_URI"] == database, name
+    assert services["bw-db"]["environment"]["POSTGRES_PASSWORD"] == values["bunkerweb"]["BUNKERWEB_DB_PASSWORD"]
+    assert bunkerweb["networks"]["bw-universe"]["ipam"]["config"] == [{"subnet": "10.20.30.0/24"}]
+    scheduler = services["bw-scheduler"]["environment"]
+    assert scheduler["BUNKERWEB_INSTANCES"] in services and scheduler["REDIS_HOST"] in services
+    assert scheduler["MULTISITE"] == "yes" and scheduler["SERVER_NAME"] == ""
+    ui = services["bw-ui"]["environment"]
+    assert (ui["ADMIN_USERNAME"], ui["PROXY_NUMBERS"]) == ("admin", "0")
+    assert ui["ADMIN_PASSWORD"] == values["bunkerweb"]["BUNKERWEB_ADMIN_PASSWORD"]
+    assert "UI_HOST" not in scheduler
+    anubis = resolved_stack(tmp_path, additions, "anubis")["services"]["anubis"]
+    assert anubis["environment"]["TARGET"] == "http://host.docker.internal:8080"
+    assert anubis["environment"]["ED25519_PRIVATE_KEY_HEX"] == values["anubis"]["ANUBIS_PRIVATE_KEY"]
+    assert anubis["environment"]["BIND"] == ":8923"
+    assert [(port["host_ip"], port["published"], port["target"]) for port in anubis["ports"]] == [("127.0.0.1", "8923", 8923)]
+    assert anubis["healthcheck"]["test"] == ["CMD", "anubis", "--healthcheck"]
