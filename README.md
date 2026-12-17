@@ -114,6 +114,12 @@ volume ownership fixes, admin secrets, a loopback-only unauthenticated Kong Admi
 sign-up that closes after the first Novu account, and bundled PostgreSQL, MongoDB and
 Valkey.
 
+The [Redash–Airflow setup guide](stacks/catalog-data5.md) covers a SQL dashboard tool, a
+spreadsheet interface for PostgreSQL, a SQLite explorer and a workflow scheduler, with
+one-shot schema migrations, administrators created by the first visitor or from template
+variables, a login-free read-only Datasette, and the Superset image that ships without
+database drivers.
+
 The feed is served through [jsDelivr](https://www.jsdelivr.com/)'s CDN rather than raw.githubusercontent.com directly, for faster, more reliable loading worldwide. The scheduled workflows (below) purge jsDelivr's cache after every rebuild, so Portainer always sees the latest `templates.json` within seconds of a change landing on `main`.
 
 ## The website

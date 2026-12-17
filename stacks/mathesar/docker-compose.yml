@@ -1,0 +1,46 @@
+services:
+  mathesar:
+    image: mathesar/mathesar:0.12.0
+    restart: unless-stopped
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.production
+      SECRET_KEY: ${MATHESAR_SECRET_KEY:?Set MATHESAR_SECRET_KEY}
+      ALLOWED_HOSTS: '${MATHESAR_ALLOWED_HOSTS:-.localhost, 127.0.0.1, [::1]}'
+      DEBUG: 'false'
+      WEB_CONCURRENCY: '3'
+      PER_USER_DATABASES_ENABLED: 'false'
+      POSTGRES_DB: mathesar_django
+      POSTGRES_USER: mathesar
+      POSTGRES_PASSWORD: ${MATHESAR_DB_PASSWORD:?Set MATHESAR_DB_PASSWORD}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: '5432'
+    ports:
+      - 127.0.0.1:${MATHESAR_PORT:-8000}:8000
+    volumes:
+      - media:/code/.media
+    healthcheck:
+      test: [CMD, curl, -fsS, http://localhost:8000/healthz/ready/]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:18.6-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mathesar_django
+      POSTGRES_USER: mathesar
+      POSTGRES_PASSWORD: ${MATHESAR_DB_PASSWORD:?Set MATHESAR_DB_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U mathesar -d mathesar_django"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  database: {}
+  media: {}

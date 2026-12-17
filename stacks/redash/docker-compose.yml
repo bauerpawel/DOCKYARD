@@ -1,0 +1,107 @@
+services:
+  server:
+    image: redash/redash:26.9.0
+    restart: unless-stopped
+    command: server
+    environment:
+      PYTHONUNBUFFERED: '0'
+      REDASH_LOG_LEVEL: INFO
+      REDASH_HOST: ${REDASH_URL:-http://localhost:5000}
+      REDASH_DATABASE_URL: postgresql://redash:${REDASH_DB_PASSWORD:?Set REDASH_DB_PASSWORD}@db/redash
+      REDASH_REDIS_URL: redis://redis:6379/0
+      REDASH_COOKIE_SECRET: ${REDASH_COOKIE_SECRET:?Set REDASH_COOKIE_SECRET}
+      REDASH_SECRET_KEY: ${REDASH_SECRET_KEY:?Set REDASH_SECRET_KEY}
+      REDASH_ENFORCE_CSRF: 'true'
+      REDASH_GUNICORN_BIND: 0.0.0.0:5000
+      REDASH_GUNICORN_TIMEOUT: '60'
+      REDASH_WEB_WORKERS: '4'
+    ports:
+      - 127.0.0.1:${REDASH_PORT:-5000}:5000
+    healthcheck:
+      test: [CMD, curl, -fsS, http://127.0.0.1:5000/ping]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      migrations:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+  scheduler:
+    image: redash/redash:26.9.0
+    restart: unless-stopped
+    command: scheduler
+    environment:
+      PYTHONUNBUFFERED: '0'
+      REDASH_LOG_LEVEL: INFO
+      REDASH_HOST: ${REDASH_URL:-http://localhost:5000}
+      REDASH_DATABASE_URL: postgresql://redash:${REDASH_DB_PASSWORD:?Set REDASH_DB_PASSWORD}@db/redash
+      REDASH_REDIS_URL: redis://redis:6379/0
+      REDASH_COOKIE_SECRET: ${REDASH_COOKIE_SECRET:?Set REDASH_COOKIE_SECRET}
+      REDASH_SECRET_KEY: ${REDASH_SECRET_KEY:?Set REDASH_SECRET_KEY}
+      REDASH_ENFORCE_CSRF: 'true'
+    depends_on:
+      migrations:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+  worker:
+    image: redash/redash:26.9.0
+    restart: unless-stopped
+    command: worker
+    environment:
+      PYTHONUNBUFFERED: '0'
+      REDASH_LOG_LEVEL: INFO
+      REDASH_HOST: ${REDASH_URL:-http://localhost:5000}
+      REDASH_DATABASE_URL: postgresql://redash:${REDASH_DB_PASSWORD:?Set REDASH_DB_PASSWORD}@db/redash
+      REDASH_REDIS_URL: redis://redis:6379/0
+      REDASH_COOKIE_SECRET: ${REDASH_COOKIE_SECRET:?Set REDASH_COOKIE_SECRET}
+      REDASH_SECRET_KEY: ${REDASH_SECRET_KEY:?Set REDASH_SECRET_KEY}
+      REDASH_ENFORCE_CSRF: 'true'
+      QUEUES: queries,scheduled_queries,schemas,periodic,emails,default
+      WORKERS_COUNT: '2'
+    depends_on:
+      migrations:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+  migrations:
+    image: redash/redash:26.9.0
+    restart: "no"
+    entrypoint: [/bin/sh, -c]
+    command: [/app/manage.py database create_tables && /app/manage.py db upgrade]
+    environment:
+      PYTHONUNBUFFERED: '0'
+      REDASH_LOG_LEVEL: INFO
+      REDASH_HOST: ${REDASH_URL:-http://localhost:5000}
+      REDASH_DATABASE_URL: postgresql://redash:${REDASH_DB_PASSWORD:?Set REDASH_DB_PASSWORD}@db/redash
+      REDASH_REDIS_URL: redis://redis:6379/0
+      REDASH_COOKIE_SECRET: ${REDASH_COOKIE_SECRET:?Set REDASH_COOKIE_SECRET}
+      REDASH_SECRET_KEY: ${REDASH_SECRET_KEY:?Set REDASH_SECRET_KEY}
+      REDASH_ENFORCE_CSRF: 'true'
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:18.6-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: redash
+      POSTGRES_USER: redash
+      POSTGRES_PASSWORD: ${REDASH_DB_PASSWORD:?Set REDASH_DB_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U redash -d redash"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: valkey/valkey:9.1.3
+    restart: unless-stopped
+    volumes:
+      - redis:/data
+volumes:
+  database: {}
+  redis: {}

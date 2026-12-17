@@ -1,0 +1,41 @@
+name: Redash
+slug: redash
+category: Business & Finance
+type: compose
+image: redash/redash:26.9.0
+compose: stacks/redash/docker-compose.yml
+description: >-
+  Open-source SQL query editor and dashboard tool: write queries against PostgreSQL, MySQL, ClickHouse,
+  BigQuery, Elasticsearch, REST APIs and dozens of other sources, chart the results, build shared dashboards,
+  schedule refreshes and send alerts. Includes the web server, scheduler and a worker, private PostgreSQL for
+  Redash's own data and Valkey for queues. A one-shot container creates or upgrades the schema before start.
+  Listens on host loopback.
+note: >-
+  Generate REDASH_COOKIE_SECRET, REDASH_SECRET_KEY and REDASH_DB_PASSWORD with openssl rand -hex 32; the database
+  password applies when the volume is created. Keep REDASH_SECRET_KEY: it encrypts saved data source credentials.
+  There is no default account: open http://localhost:5000 right after deployment and create the administrator
+  and organization on the setup page, because the first visitor gets that page. Then add data sources, using
+  read-only database accounts. Without an e-mail server, Redash shows invitation and password reset links for the
+  administrator to pass on; to send e-mail, add the REDASH_MAIL_* variables to the server and worker services.
+  Set REDASH_URL to the address in the browser, for example behind an HTTPS proxy; it is used in links. Back up the
+  database volume. Documentation: https://redash.io/help/open-source/setup/ and https://github.com/getredash/setup
+logo: https://raw.githubusercontent.com/getredash/redash/v26.9.0/client/app/assets/images/redash_icon_small.png
+website: https://redash.io/
+env:
+  - name: REDASH_COOKIE_SECRET
+    label: Cookie secret
+    description: Required. Signs sessions; use openssl rand -hex 32.
+  - name: REDASH_SECRET_KEY
+    label: Data source encryption key
+    description: Required. Encrypts saved data source credentials, keep it; use openssl rand -hex 32.
+  - name: REDASH_DB_PASSWORD
+    label: Database password
+    description: Required. Use openssl rand -hex 32; applies when the database volume is created.
+  - name: REDASH_URL
+    label: Public URL
+    description: Address of Redash in the browser, used in links and alerts.
+    default: http://localhost:5000
+  - name: REDASH_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web interface.
+    default: '5000'

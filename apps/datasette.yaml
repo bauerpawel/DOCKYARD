@@ -1,0 +1,26 @@
+name: Datasette
+slug: datasette
+category: Database
+type: compose
+image: datasetteproject/datasette:0.65.7
+compose: stacks/datasette/docker-compose.yml
+description: >-
+  Tool for exploring and publishing SQLite databases: browse tables with facets and full-text search, run
+  read-only SQL queries, and get a JSON and CSV API for every table and query. Serves every database file in its
+  data volume, together with optional metadata, in configuration directory mode. Has no login: anyone who reaches
+  the port can read every served database. Listens on host loopback. The official image is AMD64 only.
+note: >-
+  Copy SQLite database files into the data volume, for example with docker cp mydata.db CONTAINER:/data/, then
+  restart the container: Datasette loads the files present at start. A metadata.yml file in the same volume sets
+  titles, descriptions, licenses and canned queries. Queries are read-only and time-limited. Publish the port, for
+  example behind an HTTPS proxy, only for data that everyone may read. Plugins installed with datasette install
+  are lost when the container is recreated. Back up the data volume. Documentation:
+  https://docs.datasette.io/en/stable/installation.html, https://docs.datasette.io/en/stable/settings.html and
+  https://docs.datasette.io/en/stable/metadata.html
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/datasette.svg
+website: https://datasette.io/
+env:
+  - name: DATASETTE_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web interface and API.
+    default: '8001'
