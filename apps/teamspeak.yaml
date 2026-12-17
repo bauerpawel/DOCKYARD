@@ -1,0 +1,29 @@
+name: TeamSpeak 3 Server
+slug: teamspeak
+category: Communication
+type: compose
+image: teamspeak:3.13.9
+compose: stacks/teamspeak/docker-compose.yml
+description: >-
+  Voice chat server for TeamSpeak clients, with channels, permissions and file transfer, from the official Docker
+  image. TeamSpeak is proprietary software: the server starts only after TEAMSPEAK_LICENSE is set to accept, and
+  without a license file it allows one virtual server with up to 32 slots. The image is AMD64 only. Voice and file
+  transfer ports are published; ServerQuery is bound to host loopback.
+note: >-
+  Read the license first: docker run --rm -e TS3SERVER_LICENSE=view teamspeak:3.13.9 prints it. On the first start
+  the server prints the ServerQuery password for serveradmin and a privilege key once; find them in the container
+  logs and keep them. Connect a TeamSpeak client to HOST, port 9987, and enter the privilege key to become server
+  admin. Clients need UDP 9987 and TCP 30033 open in the host firewall. Administration tools use ServerQuery on
+  127.0.0.1 at TEAMSPEAK_QUERY_PORT with the serveradmin password. The database, logs and uploaded files are in the
+  data volume; a licensekey.dat copied there is loaded at the next restart. Documentation:
+  https://github.com/docker-library/docs/blob/master/teamspeak/README.md
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/teamspeak.png
+website: https://teamspeak.com/
+env:
+  - name: TEAMSPEAK_LICENSE
+    label: License acceptance
+    description: Required. Set to accept after reading the TeamSpeak license; the server does not start otherwise.
+  - name: TEAMSPEAK_QUERY_PORT
+    label: Local ServerQuery port
+    description: Free host TCP port bound to 127.0.0.1 for ServerQuery.
+    default: '10011'

@@ -1,0 +1,18 @@
+services:
+  teamspeak:
+    image: teamspeak:3.13.9
+    restart: unless-stopped
+    environment:
+      # The server starts only after its license is accepted.
+      TS3SERVER_LICENSE: ${TEAMSPEAK_LICENSE:?Set TEAMSPEAK_LICENSE to accept after reading the license}
+    ports:
+      # Voice and file transfer, for TeamSpeak clients.
+      - '9987:9987/udp'
+      - '30033:30033'
+      # ServerQuery, for administration tools.
+      - 127.0.0.1:${TEAMSPEAK_QUERY_PORT:-10011}:10011
+    volumes:
+      - data:/var/ts3server
+
+volumes:
+  data: {}

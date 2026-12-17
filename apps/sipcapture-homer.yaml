@@ -1,0 +1,35 @@
+name: SIPCAPTURE Homer
+slug: sipcapture-homer
+category: Monitoring
+type: compose
+image: ghcr.io/sipcapture/homer:11.0.392
+compose: stacks/sipcapture-homer/docker-compose.yml
+description: >-
+  VoIP and RTC capture server from SIPCAPTURE: receives SIP, RTCP and logs over HEP from Asterisk, FreeSWITCH,
+  Kamailio, OpenSIPS or capture agents, stores them in a local DuckLake database and lets you search calls and
+  view call flows and quality statistics in its web interface. Runs the all-in-one Homer 11 container with storage on
+  the data volume only. The first start creates the admin user with a random password, the web port is bound to
+  host loopback, and the HEP port 9060 is published for senders.
+note: >-
+  Find the admin password with docker logs CONTAINER 2>&1 | grep bootstrap_password: Homer prints it once, on the
+  first start. Sign in as admin at http://localhost:9080 and change it in the web interface. Point HEP senders at
+  HOST:9060 over UDP or TCP, for example res_hep in Asterisk or heplify on a SIP server. Port 9060 is published on
+  every interface, so restrict it to your SIP servers, for example in Docker's DOCKER-USER firewall chain. Data older than HOMER_RETENTION_DAYS is deleted.
+  The project sizes the all-in-one container at about 8 GB of memory; HOMER_MEMORY_LIMIT caps DuckDB.
+  Documentation: https://github.com/sipcapture/homer/blob/11.0.392/examples/docker/README.md and
+  https://github.com/sipcapture/homer/blob/11.0.392/docs/RETENTION.md
+logo: https://raw.githubusercontent.com/sipcapture/homer/11.0.392/docs/assets/homer-logo.png
+website: https://sipcapture.org/
+env:
+  - name: HOMER_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web interface.
+    default: '9080'
+  - name: HOMER_RETENTION_DAYS
+    label: Retention in days
+    description: Captured data older than this many days is deleted; 0 keeps everything.
+    default: '30'
+  - name: HOMER_MEMORY_LIMIT
+    label: DuckDB memory limit
+    description: Memory DuckDB may use for storing data, such as 4GB.
+    default: 4GB

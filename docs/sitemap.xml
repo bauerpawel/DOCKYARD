@@ -1380,6 +1380,9 @@
     <loc>https://dockyard.kim1.ovh/apps/littlelink-server/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/livekit/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/liveswitch-stack/</loc>
   </url>
   <url>
@@ -1546,6 +1549,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/midarr/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/mikopbx/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/minecraft-server/</loc>
@@ -2262,6 +2268,9 @@
     <loc>https://dockyard.kim1.ovh/apps/roundcube/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/routr/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/rpcs3/</loc>
   </url>
   <url>
@@ -2392,6 +2401,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/sim/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/sipcapture-homer/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/siyuan/</loc>
@@ -2542,6 +2554,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/teable/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/teamspeak/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/technitium-dns/</loc>

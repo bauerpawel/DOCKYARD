@@ -136,6 +136,12 @@ devices, with how each one creates its first login, the ports OpenRemote publish
 protecting FHEMWEB with a password, and why ZoneMinder, motionEye, Shinobi, ThingsBoard
 and ChirpStack were left out.
 
+The [MikoPBX–LiveKit setup guide](stacks/catalog-voip9.md) covers a phone system, a SIP
+server, a SIP capture server, a voice chat server and a WebRTC media server, with the
+ports each one publishes, how each one gets its first login or API key, why MikoPBX uses
+host networking, and why Asterisk, FreeSWITCH, FreePBX, Kamailio, OpenSIPS and Flexisip
+were left out.
+
 The feed is served through [jsDelivr](https://www.jsdelivr.com/)'s CDN rather than raw.githubusercontent.com directly, for faster, more reliable loading worldwide. The scheduled workflows (below) purge jsDelivr's cache after every rebuild, so Portainer always sees the latest `templates.json` within seconds of a change landing on `main`.
 
 ## The website
