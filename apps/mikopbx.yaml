@@ -1,0 +1,40 @@
+name: MikoPBX
+slug: mikopbx
+category: Communication
+type: compose
+image: ghcr.io/mikopbx/mikopbx:2026.11.1
+compose: stacks/mikopbx/docker-compose.yml
+description: >-
+  Phone system (IP PBX) built on Asterisk, with a web interface for extensions, SIP trunks, call routing, IVR
+  menus, queues, call recording and modules. Uses host networking, as the project recommends, so SIP, the RTP
+  port range and the web interface listen directly on the host's network interfaces. The web password comes from
+  MIKOPBX_ADMIN_PASSWORD instead of the image default admin/admin, and SSH accepts keys only. Because of host
+  networking, deployment through the MCP plan needs MCP approval.
+note: >-
+  Requires a Linux host with host networking. Open http://HOST:8080 or https://HOST:8443 and sign in as admin with
+  MIKOPBX_ADMIN_PASSWORD. MikoPBX applies that variable at every start and treats it like a cloud image's starting
+  password: after signing in it asks for a new password, and a restart brings back the variable's value. To change
+  the password for good, change MIKOPBX_ADMIN_PASSWORD and redeploy. The PBX uses these host ports, which must be
+  free: SIP 5060 over UDP and TCP, SIP TLS 5061, RTP 10000-10200 over UDP, IAX 4569, AMI 5038, AJAM 8088 and 8089,
+  the web and SSH ports set here, and on loopback 6379 (Redis), 4229 (Beanstalk), 4223 and 8223 (NATS). Phones and
+  trunks need SIP and the RTP range open in the host firewall; behind NAT, enter the external address in the
+  network settings. SSH password login stays off: add a public key in the panel, or use docker exec. Documentation:
+  https://docs.mikopbx.com/mikopbx/english/setup/docker/running-mikopbx-using-docker-compose
+logo: https://raw.githubusercontent.com/mikopbx/Core/2026.11.1/sites/admin-cabinet/assets/img/android-chrome-512x512.png
+website: https://docs.mikopbx.com/mikopbx/english
+env:
+  - name: MIKOPBX_ADMIN_PASSWORD
+    label: Admin password
+    description: Required. Password for the admin web login, applied at every start; use openssl rand -base64 24.
+  - name: MIKOPBX_WEB_PORT
+    label: Web port
+    description: Free host TCP port for the web interface over HTTP.
+    default: '8080'
+  - name: MIKOPBX_HTTPS_PORT
+    label: HTTPS port
+    description: Free host TCP port for the web interface over HTTPS.
+    default: '8443'
+  - name: MIKOPBX_SSH_PORT
+    label: SSH port
+    description: Free host TCP port for SSH, which accepts keys only.
+    default: '2223'

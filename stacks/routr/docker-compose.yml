@@ -1,0 +1,87 @@
+services:
+  init:
+    image: alpine:3.23.4
+    restart: "no"
+    volumes:
+      - config:/config
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        if [ -f /config/routr.yaml ]; then exit 0; fi
+        cat > /config/routr.yaml <<'EOF'
+        # Starting configuration written by the Dockyard template; edits are kept.
+        # Routr fills the placeholders and secret://env references from its environment.
+        # Reference: https://docs.routr.io/reference/configuration
+        apiVersion: v3
+        kind: Routr
+        ref: routr-one
+        spec:
+          edgeport:
+            externalAddrs:
+              - "$${ROUTR_EXTERNAL_ADDRESS}"
+            transport:
+              - protocol: udp
+                port: 5060
+              - protocol: tcp
+                port: 5060
+          data:
+            backend: postgres
+            url: secret://env/DATABASE_URL
+            apiKeys:
+              - secret://env/ROUTR_API_KEY
+        EOF
+        chmod 644 /config/routr.yaml
+
+  postgres:
+    image: postgres:16.16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: routr
+      POSTGRES_USER: routr
+      POSTGRES_PASSWORD: ${ROUTR_DB_PASSWORD:?Set ROUTR_DB_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U routr -d routr"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrations:
+    image: fonoster/routr-pgdata-migrations:3.1.4
+    restart: "no"
+    environment:
+      DATABASE_URL: postgresql://routr:${ROUTR_DB_PASSWORD:?Set ROUTR_DB_PASSWORD}@postgres:5432/routr?schema=public
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  routr:
+    image: fonoster/routr-one:3.1.4
+    restart: unless-stopped
+    environment:
+      CONFIG_PATH: /config/routr.yaml
+      DATABASE_URL: postgresql://routr:${ROUTR_DB_PASSWORD:?Set ROUTR_DB_PASSWORD}@postgres:5432/routr?schema=public
+      ROUTR_API_KEY: ${ROUTR_API_KEY:?Set ROUTR_API_KEY}
+      # The address SIP phones and trunks reach this host at.
+      ROUTR_EXTERNAL_ADDRESS: ${ROUTR_EXTERNAL_ADDRESS:?Set ROUTR_EXTERNAL_ADDRESS}
+    ports:
+      - '5060:5060/udp'
+      - '5060:5060/tcp'
+      # The Data API that rctl and the SDK use.
+      - 127.0.0.1:${ROUTR_API_PORT:-51907}:51907
+    volumes:
+      - config:/config:ro
+      - certs:/etc/routr/certs
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      migrations:
+        condition: service_completed_successfully
+
+volumes:
+  config: {}
+  database: {}
+  certs: {}

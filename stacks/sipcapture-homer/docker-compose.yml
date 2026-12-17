@@ -1,0 +1,68 @@
+services:
+  homer:
+    image: ghcr.io/sipcapture/homer:11.0.392
+    restart: unless-stopped
+    # DuckDB creates temporary files relative to the working directory.
+    working_dir: /data/homer
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - 127.0.0.1:${HOMER_PORT:-9080}:8080
+      # HEP from SIP servers and capture agents.
+      - '9060:9060/udp'
+      - '9060:9060/tcp'
+    environment:
+      HOMER_INGEST_ENABLE: 'true'
+      HOMER_STORAGE_ENABLE: 'true'
+      HOMER_NODE_ENABLE: 'true'
+      HOMER_COORDINATOR_ENABLE: 'true'
+
+      HOMER_INGEST_UDP_ENABLE: 'true'
+      HOMER_INGEST_UDP_HOST: 0.0.0.0
+      HOMER_INGEST_UDP_PORT: '9060'
+      HOMER_INGEST_TCP_ENABLE: 'true'
+      HOMER_INGEST_TCP_HOST: 0.0.0.0
+      HOMER_INGEST_TCP_PORT: '9060'
+      HOMER_INGEST_HTTP_ENABLE: 'false'
+
+      HOMER_STORAGE_DUCKLAKE_CATALOG_TYPE: sqlite
+      HOMER_STORAGE_DUCKLAKE_CATALOG_PATH: /data/homer/homer_catalog.sqlite
+      HOMER_STORAGE_DUCKLAKE_DATA_PATH: /data/homer/parquet
+      HOMER_STORAGE_DUCKLAKE_LAKE_NAME: homer_lake
+      HOMER_STORAGE_DUCKLAKE_TUNING_MEMORY_LIMIT: ${HOMER_MEMORY_LIMIT:-4GB}
+      HOMER_STORAGE_DUCKLAKE_COMPACTION_ENABLE: 'true'
+      # Calls older than this many days are deleted.
+      HOMER_STORAGE_DUCKLAKE_COMPACTION_RETENTION_DAYS: ${HOMER_RETENTION_DAYS:-30}
+
+      # The query node and the coordinator talk inside the container; the node
+      # keeps a generated token in the data volume.
+      HOMER_NODE_FLIGHT_SERVER_HOST: 0.0.0.0
+      HOMER_NODE_FLIGHT_SERVER_PORT: '50051'
+      HOMER_NODE_DUCKLAKE_LAKE_NAME: homer_lake
+      HOMER_NODE_DUCKLAKE_VOLUMES_0_NAME: hot
+      HOMER_NODE_DUCKLAKE_VOLUMES_0_TYPE: local
+      HOMER_NODE_DUCKLAKE_VOLUMES_0_CATALOG_TYPE: sqlite
+      HOMER_NODE_DUCKLAKE_VOLUMES_0_CATALOG_PATH: /data/homer/homer_catalog.sqlite
+      HOMER_NODE_DUCKLAKE_VOLUMES_0_PATH: /data/homer/parquet
+
+      HOMER_COORDINATOR_HTTP_SERVER_ENABLE: 'true'
+      HOMER_COORDINATOR_HTTP_SERVER_HOST: 0.0.0.0
+      HOMER_COORDINATOR_HTTP_SERVER_PORT: '8080'
+      HOMER_COORDINATOR_HTTP_SERVER_STATIC_PATH: /usr/local/homer-core/dist
+      HOMER_COORDINATOR_NODES_0_NAME: local
+      HOMER_COORDINATOR_NODES_0_HOST: 127.0.0.1
+      HOMER_COORDINATOR_NODES_0_PORT: '50051'
+      HOMER_COORDINATOR_NODES_0_FLIGHTSQL_PORT: '0'
+      HOMER_COORDINATOR_NODES_0_USE_TLS: 'false'
+      HOMER_COORDINATOR_NODES_0_PRIORITY: '1'
+      HOMER_COORDINATOR_SETTINGS_DB_PATH: /data/homer/homer_settings.duckdb
+      # The first start creates the admin user with a random password and
+      # prints it once in the logs as bootstrap_password.
+      HOMER_COORDINATOR_AUTH_ADMIN_USER: admin
+    volumes:
+      - data:/data/homer
+
+volumes:
+  data: {}

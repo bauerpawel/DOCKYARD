@@ -1,0 +1,24 @@
+services:
+  mikopbx:
+    image: ghcr.io/mikopbx/mikopbx:2026.11.1
+    restart: unless-stopped
+    # Host networking, as MikoPBX recommends: SIP and the RTP port range reach
+    # Asterisk directly instead of through one Docker rule per port.
+    network_mode: host
+    tty: true
+    environment:
+      # Applied at every start; without it the web login is admin/admin.
+      WEB_ADMIN_PASSWORD: ${MIKOPBX_ADMIN_PASSWORD:?Set MIKOPBX_ADMIN_PASSWORD}
+      # Moved off 80, 443 and 22, which the host usually needs itself.
+      WEB_PORT: ${MIKOPBX_WEB_PORT:-8080}
+      WEB_HTTPS_PORT: ${MIKOPBX_HTTPS_PORT:-8443}
+      SSH_PORT: ${MIKOPBX_SSH_PORT:-2223}
+      # SSH accepts keys only; the image default is root with the password admin.
+      SSH_DISABLE_SSH_PASSWORD: '1'
+    volumes:
+      - cf:/cf
+      - storage:/storage
+
+volumes:
+  cf: {}
+  storage: {}

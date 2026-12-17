@@ -1,0 +1,34 @@
+name: LiveKit Server
+slug: livekit
+category: Communication
+type: compose
+image: livekit/livekit-server:v1.14.1
+compose: stacks/livekit/docker-compose.yml
+description: >-
+  Open-source WebRTC media server (SFU) for real-time voice and video rooms, used by LiveKit SDKs and by apps such
+  as Element Call. It has no user interface of its own: applications create rooms and access tokens with the API
+  key and secret. Media travels over one UDP port and one TCP port published on every interface; the signalling
+  and API port is bound to host loopback.
+note: >-
+  Set LIVEKIT_NODE_IP to the address clients reach this host at, such as its LAN or public IP; the server announces
+  it for media. Clients need UDP 7882 and TCP 7881 open in the host firewall. Browsers connect over wss://, so put an
+  HTTPS proxy with WebSocket support in front of 127.0.0.1:7880 and give apps that URL with the API key and secret.
+  Use a secret of at least 32 characters. No TURN server is configured: clients behind strict firewalls may need
+  one, such as coturn. Documentation: https://docs.livekit.io/transport/self-hosting/deployment/ and
+  https://docs.livekit.io/transport/self-hosting/ports-firewall/
+logo: https://livekit.com/images/livekit-apple-touch.png
+website: https://livekit.com/
+env:
+  - name: LIVEKIT_NODE_IP
+    label: Node IP address
+    description: Required. IP address clients use to reach this host for media, such as 192.168.1.10.
+  - name: LIVEKIT_API_KEY
+    label: API key
+    description: Required. API key name, letters and digits only, such as an API prefix and random letters.
+  - name: LIVEKIT_API_SECRET
+    label: API secret
+    description: Required. API secret of at least 32 characters; use openssl rand -hex 32.
+  - name: LIVEKIT_PORT
+    label: Local API port
+    description: Free host TCP port bound to 127.0.0.1 for signalling and the server API.
+    default: '7880'

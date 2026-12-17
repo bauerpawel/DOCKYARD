@@ -1,0 +1,38 @@
+name: Routr
+slug: routr
+category: Communication
+type: compose
+image: fonoster/routr-one:3.1.4
+compose: stacks/routr/docker-compose.yml
+description: >-
+  SIP server from Fonoster: registrar, location service and proxy that connects SIP phones, softphones and PBXs
+  with each other and with SIP trunks, managed with the rctl command-line tool or the SDK. Bundles PostgreSQL and
+  runs the official migrations before the server starts. It carries SIP signalling only; without an RTPEngine
+  relay, which this template does not include, media flows directly between the endpoints.
+  The database password and the Data API key come from required variables, and the API is bound to host loopback.
+note: >-
+  SIP listens on port 5060 over UDP and TCP on every interface; ROUTR_EXTERNAL_ADDRESS must be the IP address or
+  name the phones and trunks use for this host. Routr has no web interface. Install rctl with npm install -g
+  @routr/ctl (Node.js 22 or later), export ROUTR_API_KEY with the same key, and run commands such as rctl domains
+  create --insecure on the Docker host. The Data API has no TLS and listens on 127.0.0.1 at ROUTR_API_PORT; add
+  --endpoint localhost:PORT when that is not 51907. Create a domain, then
+  agents with credentials for the phones, and peers or trunks as needed. The settings are in routr.yaml in the
+  config volume: the init job writes it on first start and keeps your edits. Use only letters and digits in
+  ROUTR_DB_PASSWORD, which is part of the connection URL. Documentation: https://docs.routr.io/ and
+  https://docs.routr.io/reference/rctl
+logo: https://raw.githubusercontent.com/fonoster/routr/v3.1.4/docs-site/favicon.svg
+website: https://routr.io/
+env:
+  - name: ROUTR_EXTERNAL_ADDRESS
+    label: External address
+    description: Required. IP address or host name that SIP phones and trunks use to reach this host, such as 192.168.1.10.
+  - name: ROUTR_API_KEY
+    label: Data API key
+    description: Required. Key that rctl and the SDK send to the Data API; use openssl rand -hex 32.
+  - name: ROUTR_DB_PASSWORD
+    label: Database password
+    description: Required. PostgreSQL password, letters and digits only; use openssl rand -hex 24.
+  - name: ROUTR_API_PORT
+    label: Local Data API port
+    description: Free host TCP port bound to 127.0.0.1 for the Data API.
+    default: '51907'

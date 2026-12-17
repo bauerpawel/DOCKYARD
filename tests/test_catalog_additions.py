@@ -74,6 +74,7 @@ SLUGS = [
     "mailu", "addy",
     "osrm", "valhalla", "open-meteo", "tileserver-gl", "martin",
     "viseron", "kerberos-agent", "openremote", "fhem", "tasmoadmin",
+    "mikopbx", "routr", "sipcapture-homer", "teamspeak", "livekit",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -277,6 +278,10 @@ EXAMPLES = {
     "VALHALLA_THREADS": "",
     "OPENREMOTE_HOSTNAME": "iot.example.com",
     "OPENREMOTE_LE_EMAIL": "",
+    "ROUTR_EXTERNAL_ADDRESS": "192.0.2.10",
+    "TEAMSPEAK_LICENSE": "accept",
+    "LIVEKIT_NODE_IP": "192.0.2.10",
+    "LIVEKIT_API_KEY": "APIdockyard",
 }
 
 
@@ -382,12 +387,12 @@ def test_new_apps_keep_descriptions_setup_notes_and_secrets_in_mcp(additions, mc
     assert plan["description"] == app["description"]
     assert plan["note"] == app["note"]
     assert plan["ready"] is True, plan["blockers"]
-    if slug not in {"komodo", "windmill", "anythingllm", "librenms", "dockhand", "phpipam", "music-assistant", "borgmatic", "shoko-server", "lyrion", "scrypted", "zigbee2mqtt", "zwave-js-ui", "diun", "ntopng", "wud", "photoview", "docker-mailserver", "wg-easy", "crowdsec", "coder", "gluetun", "pigallery2", "portainer-agent", "ersatztv", "keystone", "vllm", "subgen", "lingarr", "sglang", "unsloth", "proxmox-datacenter-manager", "pbs-client"}:
+    if slug not in {"komodo", "windmill", "anythingllm", "librenms", "dockhand", "phpipam", "music-assistant", "borgmatic", "shoko-server", "lyrion", "scrypted", "zigbee2mqtt", "zwave-js-ui", "diun", "ntopng", "wud", "photoview", "docker-mailserver", "wg-easy", "crowdsec", "coder", "gluetun", "pigallery2", "portainer-agent", "ersatztv", "keystone", "vllm", "subgen", "lingarr", "sglang", "unsloth", "proxmox-datacenter-manager", "pbs-client", "mikopbx"}:
         assert result["plan"]["ready"] is True, result["plan"]["blockers"]
     if source["type"] == "compose":
-        assert bool(plan["published_ports"]) is (slug not in {"borgmatic", "recyclarr", "scrypted", "keystone", "proxlb", "pbs-client"}), slug
+        assert bool(plan["published_ports"]) is (slug not in {"borgmatic", "recyclarr", "scrypted", "keystone", "proxlb", "pbs-client", "mikopbx"}), slug
         assert not any("${" in port for port in plan["published_ports"])
-    if slug in {"valkey", "borgmatic", "recyclarr", "scrypted", "keystone", "proxlb", "pbs-client"}:
+    if slug in {"valkey", "borgmatic", "recyclarr", "scrypted", "keystone", "proxlb", "pbs-client", "mikopbx"}:
         assert plan["suggested_url"] is None
     if slug == "paperless-gpt":
         assert plan["suggested_url"] == "http://localhost:8087"
@@ -1254,7 +1259,7 @@ def test_required_compose_values_cannot_be_silently_omitted(tmp_path, additions)
         text = (ROOT / app["compose"]).read_text(encoding="utf-8")
         # Escaped $${...} belongs to embedded scripts executed inside containers.
         required = set(re.findall(r"(?<!\$)\$\{([A-Z_0-9]+):\?", text))
-        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane", "multi-scrobbler", "kokoro-fastapi", "chroma", "bolt-diy", "big-agi", "scriberr", "ebook2audiobook", "moneyprinterturbo", "mistral-rs", "local-deep-research", "pegaprox", "datasette", "open-meteo", "tileserver-gl", "viseron", "fhem", "tasmoadmin"}, slug
+        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane", "multi-scrobbler", "kokoro-fastapi", "chroma", "bolt-diy", "big-agi", "scriberr", "ebook2audiobook", "moneyprinterturbo", "mistral-rs", "local-deep-research", "pegaprox", "datasette", "open-meteo", "tileserver-gl", "viseron", "fhem", "tasmoadmin", "sipcapture-homer"}, slug
         declared = {spec["name"] for spec in app["env"]}
         assert required <= declared, (slug, required - declared)
         for missing in required:
@@ -2750,3 +2755,106 @@ def test_nvr_iot_batch_resolves_logins_hosts_and_starting_config(tmp_path, addit
     tasmoadmin = resolved_stack(tmp_path, additions, "tasmoadmin")["services"]["tasmoadmin"]
     assert "environment" not in tasmoadmin
     assert [volume["target"] for volume in tasmoadmin["volumes"]] == ["/data"]
+
+
+VOIP_SLUGS = ["mikopbx", "routr", "sipcapture-homer", "teamspeak", "livekit"]
+
+
+def test_voip_batch_pins_images_and_limits_ports(additions):
+    stacks = {slug: yaml.safe_load((ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))["services"]
+              for slug in VOIP_SLUGS}
+    for slug, services in stacks.items():
+        for name, service in services.items():
+            assert ":" in service["image"] and not service["image"].endswith(":latest"), (slug, name)
+            for key in ["build", "privileged", "cap_add", "devices", "ipc", "pid", "user"]:
+                assert key not in service, (slug, name, key)
+            assert all(isinstance(volume, str) and not volume.startswith(("/", ".", "~", "$"))
+                       for volume in service.get("volumes", [])), (slug, name)
+    # MikoPBX alone uses host networking, as its documentation recommends for SIP and RTP.
+    assert {(slug, name) for slug, services in stacks.items() for name, service in services.items()
+            if "network_mode" in service} == {("mikopbx", "mikopbx")}
+    assert stacks["mikopbx"]["mikopbx"]["network_mode"] == "host"
+    published = {slug: {name: service["ports"] for name, service in services.items() if service.get("ports")}
+                 for slug, services in stacks.items()}
+    assert published == {
+        "mikopbx": {},
+        "routr": {"routr": ["5060:5060/udp", "5060:5060/tcp", "127.0.0.1:${ROUTR_API_PORT:-51907}:51907"]},
+        "sipcapture-homer": {"homer": ["127.0.0.1:${HOMER_PORT:-9080}:8080", "9060:9060/udp", "9060:9060/tcp"]},
+        "teamspeak": {"teamspeak": ["9987:9987/udp", "30033:30033", "127.0.0.1:${TEAMSPEAK_QUERY_PORT:-10011}:10011"]},
+        "livekit": {"livekit": ["127.0.0.1:${LIVEKIT_PORT:-7880}:7880", "7881:7881", "7882:7882/udp"]},
+    }
+    for slug in ["mikopbx", "sipcapture-homer", "teamspeak", "livekit"]:
+        assert [service["image"] for service in stacks[slug].values()] == [additions[slug]["image"]], slug
+    homer = stacks["sipcapture-homer"]["homer"]
+    assert homer["cap_drop"] == ["ALL"] and homer["security_opt"] == ["no-new-privileges:true"]
+    assert homer["working_dir"] == "/data/homer"
+    routr = stacks["routr"]
+    assert routr["routr"]["image"] == additions["routr"]["image"]
+    assert [service["image"].split(":")[0] for service in routr.values()] == [
+        "alpine", "postgres", "fonoster/routr-pgdata-migrations", "fonoster/routr-one"]
+    assert routr["migrations"]["image"].split(":")[1] == routr["routr"]["image"].split(":")[1]
+    assert routr["init"]["restart"] == routr["migrations"]["restart"] == "no"
+    assert routr["migrations"]["depends_on"]["postgres"]["condition"] == "service_healthy"
+    assert {name: dependency["condition"] for name, dependency in routr["routr"]["depends_on"].items()} == {
+        "init": "service_completed_successfully", "migrations": "service_completed_successfully"}
+    assert routr["routr"]["volumes"] == ["config:/config:ro", "certs:/etc/routr/certs"]
+    assert routr["postgres"]["volumes"] == ["database:/var/lib/postgresql/data"]
+    secrets = {slug: {spec["name"] for spec in additions[slug]["env"]
+                      if re.search(r"PASSWORD|SECRET|(?:^|_)KEY$", spec["name"])} for slug in VOIP_SLUGS}
+    assert secrets == {"mikopbx": {"MIKOPBX_ADMIN_PASSWORD"}, "routr": {"ROUTR_API_KEY", "ROUTR_DB_PASSWORD"},
+                       "sipcapture-homer": set(), "teamspeak": set(),
+                       "livekit": {"LIVEKIT_API_KEY", "LIVEKIT_API_SECRET"}}
+    assert all("default" not in spec for slug in VOIP_SLUGS for spec in additions[slug]["env"]
+               if spec["name"] in secrets[slug] | {"TEAMSPEAK_LICENSE", "ROUTR_EXTERNAL_ADDRESS", "LIVEKIT_NODE_IP"})
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_voip_batch_resolves_logins_addresses_and_starting_config(tmp_path, additions):
+    values = {slug: env_for(additions[slug]) for slug in VOIP_SLUGS}
+    mikopbx = resolved_stack(tmp_path, additions, "mikopbx")["services"]["mikopbx"]
+    # The web password replaces admin/admin, and SSH never accepts the image's root/admin password.
+    assert mikopbx["environment"] == {
+        "WEB_ADMIN_PASSWORD": values["mikopbx"]["MIKOPBX_ADMIN_PASSWORD"], "WEB_PORT": "8080",
+        "WEB_HTTPS_PORT": "8443", "SSH_PORT": "2223", "SSH_DISABLE_SSH_PASSWORD": "1"}
+    assert [volume["target"] for volume in mikopbx["volumes"]] == ["/cf", "/storage"]
+    routr = resolved_stack(tmp_path, additions, "routr")["services"]
+    database = values["routr"]["ROUTR_DB_PASSWORD"]
+    url = f"postgresql://routr:{database}@postgres:5432/routr?schema=public"
+    assert routr["postgres"]["environment"] == {
+        "POSTGRES_DB": "routr", "POSTGRES_USER": "routr", "POSTGRES_PASSWORD": database}
+    assert routr["migrations"]["environment"] == {"DATABASE_URL": url}
+    assert routr["routr"]["environment"] == {
+        "CONFIG_PATH": "/config/routr.yaml", "DATABASE_URL": url, "ROUTR_API_KEY": values["routr"]["ROUTR_API_KEY"],
+        "ROUTR_EXTERNAL_ADDRESS": "192.0.2.10"}
+    # Compose turns $$ into $; the script itself never expands the placeholder.
+    script = routr["init"]["command"][2].replace("$$", "$")
+    assert script.index("if [ -f /config/routr.yaml ]; then exit 0; fi") < script.index("cat > /config/routr.yaml")
+    starting = yaml.safe_load(script.split("<<'EOF'\n", 1)[1].split("\nEOF", 1)[0])
+    assert starting == {"apiVersion": "v3", "kind": "Routr", "ref": "routr-one", "spec": {
+        "edgeport": {"externalAddrs": ["${ROUTR_EXTERNAL_ADDRESS}"],
+                     "transport": [{"protocol": "udp", "port": 5060}, {"protocol": "tcp", "port": 5060}]},
+        "data": {"backend": "postgres", "url": "secret://env/DATABASE_URL",
+                 "apiKeys": ["secret://env/ROUTR_API_KEY"]}}}
+    homer = resolved_stack(tmp_path, additions, "sipcapture-homer")["services"]["homer"]["environment"]
+    assert homer["HOMER_STORAGE_DUCKLAKE_COMPACTION_RETENTION_DAYS"] == "30"
+    assert homer["HOMER_STORAGE_DUCKLAKE_TUNING_MEMORY_LIMIT"] == "4GB"
+    assert homer["HOMER_INGEST_HTTP_ENABLE"] == "false"
+    # No fixed admin password: Homer generates one on the first start.
+    assert not any("PASSWORD" in key or "S3" in key for key in homer)
+    assert {key: value for key, value in homer.items() if key.endswith("_PATH")} == {
+        "HOMER_STORAGE_DUCKLAKE_CATALOG_PATH": "/data/homer/homer_catalog.sqlite",
+        "HOMER_STORAGE_DUCKLAKE_DATA_PATH": "/data/homer/parquet",
+        "HOMER_NODE_DUCKLAKE_VOLUMES_0_CATALOG_PATH": "/data/homer/homer_catalog.sqlite",
+        "HOMER_NODE_DUCKLAKE_VOLUMES_0_PATH": "/data/homer/parquet",
+        "HOMER_COORDINATOR_HTTP_SERVER_STATIC_PATH": "/usr/local/homer-core/dist",
+        "HOMER_COORDINATOR_SETTINGS_DB_PATH": "/data/homer/homer_settings.duckdb"}
+    teamspeak = resolved_stack(tmp_path, additions, "teamspeak")["services"]["teamspeak"]
+    assert teamspeak["environment"] == {"TS3SERVER_LICENSE": "accept"}
+    assert [volume["target"] for volume in teamspeak["volumes"]] == ["/var/ts3server"]
+    livekit = resolved_stack(tmp_path, additions, "livekit")["services"]["livekit"]
+    assert livekit["environment"] == {
+        "LIVEKIT_KEYS": "APIdockyard: " + values["livekit"]["LIVEKIT_API_SECRET"],
+        "NODE_IP": "192.0.2.10", "UDP_PORT": "7882"}
+    assert yaml.safe_load(livekit["environment"]["LIVEKIT_KEYS"]) == {
+        "APIdockyard": values["livekit"]["LIVEKIT_API_SECRET"]}
+    assert "volumes" not in livekit
