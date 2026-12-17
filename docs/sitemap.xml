@@ -1467,6 +1467,9 @@
     <loc>https://dockyard.kim1.ovh/apps/marreta/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/martin/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/mastodon-container/</loc>
   </url>
   <url>
@@ -1782,6 +1785,9 @@
     <loc>https://dockyard.kim1.ovh/apps/open-webui/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/open-meteo/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/openamt/</loc>
   </url>
   <url>
@@ -1858,6 +1864,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/oscam/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/osrm/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/outline/</loc>
@@ -2559,6 +2568,9 @@
     <loc>https://dockyard.kim1.ovh/apps/tiddlywiki/</loc>
   </url>
   <url>
+    <loc>https://dockyard.kim1.ovh/apps/tileserver-gl/</loc>
+  </url>
+  <url>
     <loc>https://dockyard.kim1.ovh/apps/timescale-db/</loc>
   </url>
   <url>
@@ -2680,6 +2692,9 @@
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/urlwatch/</loc>
+  </url>
+  <url>
+    <loc>https://dockyard.kim1.ovh/apps/valhalla/</loc>
   </url>
   <url>
     <loc>https://dockyard.kim1.ovh/apps/valheim-server/</loc>

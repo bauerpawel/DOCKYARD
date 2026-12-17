@@ -72,6 +72,7 @@ SLUGS = [
     "kong", "hasura", "tyk", "novu",
     "redash", "mathesar", "datasette", "airflow",
     "mailu", "addy",
+    "osrm", "valhalla", "open-meteo", "tileserver-gl", "martin",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -270,6 +271,9 @@ EXAMPLES = {
     "ADDY_DOMAIN": "example.org",
     "ADDY_HOSTNAME": "mail.example.org",
     "ADDY_ADMIN_USERNAME": "owner",
+    "OSRM_PBF_URL": "https://download.geofabrik.de/europe/monaco/monaco-latest.osm.pbf",
+    "VALHALLA_PBF_URL": "https://download.geofabrik.de/europe/andorra/andorra-latest.osm.pbf",
+    "VALHALLA_THREADS": "",
 }
 
 
@@ -1247,7 +1251,7 @@ def test_required_compose_values_cannot_be_silently_omitted(tmp_path, additions)
         text = (ROOT / app["compose"]).read_text(encoding="utf-8")
         # Escaped $${...} belongs to embedded scripts executed inside containers.
         required = set(re.findall(r"(?<!\$)\$\{([A-Z_0-9]+):\?", text))
-        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane", "multi-scrobbler", "kokoro-fastapi", "chroma", "bolt-diy", "big-agi", "scriberr", "ebook2audiobook", "moneyprinterturbo", "mistral-rs", "local-deep-research", "pegaprox", "datasette"}, slug
+        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane", "multi-scrobbler", "kokoro-fastapi", "chroma", "bolt-diy", "big-agi", "scriberr", "ebook2audiobook", "moneyprinterturbo", "mistral-rs", "local-deep-research", "pegaprox", "datasette", "open-meteo", "tileserver-gl"}, slug
         declared = {spec["name"] for spec in app["env"]}
         assert required <= declared, (slug, required - declared)
         for missing in required:
@@ -2592,3 +2596,74 @@ def test_mail_batch_wires_domains_credentials_and_resolvers(tmp_path, additions)
     assert (environment["ANONADDY_ENABLE_REGISTRATION"], environment["RSPAMD_ENABLE"], environment["APP_DEBUG"]) == (
         "true", "true", "false")
     assert environment["REDIS_HOST"] in addy
+
+
+MAP_SLUGS = ["osrm", "valhalla", "open-meteo", "tileserver-gl", "martin"]
+
+
+def test_map_batch_pins_images_and_keeps_ports_local(additions):
+    stacks = {slug: yaml.safe_load((ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))["services"]
+              for slug in MAP_SLUGS}
+    for slug, services in stacks.items():
+        for name, service in services.items():
+            assert ":" in service["image"] and not service["image"].endswith(":latest"), (slug, name)
+            for key in ["build", "privileged", "cap_add", "devices", "network_mode", "ipc", "pid", "user"]:
+                assert key not in service, (slug, name, key)
+            assert all(isinstance(volume, str) and not volume.startswith(("/", ".", "~", "$"))
+                       for volume in service.get("volumes", [])), (slug, name)
+            assert all(port.startswith("127.0.0.1:") for port in service.get("ports", [])), (slug, name)
+    published = {slug: [name for name, service in services.items() if service.get("ports")]
+                 for slug, services in stacks.items()}
+    assert published == {"osrm": ["osrm"], "valhalla": ["valhalla"], "open-meteo": ["open-meteo"],
+                         "tileserver-gl": ["tileserver"], "martin": ["martin", "db"]}
+    # The web or API port comes first, so the deploy plan suggests it.
+    assert stacks["martin"]["martin"]["ports"] == ["127.0.0.1:${MARTIN_PORT:-3000}:3000"]
+    osrm = stacks["osrm"]
+    assert osrm["osrm"]["image"] == osrm["prepare"]["image"] == additions["osrm"]["image"]
+    for name in ["download", "prepare"]:
+        assert osrm[name]["restart"] == "no", name
+    assert osrm["prepare"]["depends_on"]["download"]["condition"] == "service_completed_successfully"
+    assert osrm["osrm"]["depends_on"]["prepare"]["condition"] == "service_completed_successfully"
+    assert {tuple(service["volumes"]) for service in osrm.values()} == {("data:/data",)}
+    profiles = next(spec for spec in additions["osrm"]["env"] if spec["name"] == "OSRM_PROFILE")
+    assert [option["value"] for option in profiles["select"]] == ["car", "bicycle", "foot"]
+    for slug in ["valhalla", "open-meteo", "tileserver-gl"]:
+        assert [service["image"] for service in stacks[slug].values()] == [additions[slug]["image"]], slug
+    martin = stacks["martin"]
+    assert martin["martin"]["image"] == additions["martin"]["image"]
+    assert martin["db"]["image"].startswith("postgis/postgis:18-") and martin["db"]["platform"] == "linux/amd64"
+    assert martin["db"]["volumes"] == ["database:/var/lib/postgresql"]
+    assert martin["martin"]["depends_on"]["db"]["condition"] == "service_healthy"
+    assert "AMD64 only" in additions["martin"]["description"] and "AVX2" in additions["open-meteo"]["description"]
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_map_batch_resolves_regions_profiles_and_credentials(tmp_path, additions):
+    values = {slug: env_for(additions[slug]) for slug in MAP_SLUGS}
+    osrm = resolved_stack(tmp_path, additions, "osrm")["services"]
+    assert osrm["download"]["environment"]["OSRM_PBF_URL"] == EXAMPLES["OSRM_PBF_URL"]
+    assert osrm["prepare"]["environment"]["OSRM_PROFILE"] == "car"
+    assert osrm["osrm"]["command"] == ["osrm-routed", "--algorithm", "mld", "/data/region.osrm"]
+    download = osrm["download"]["command"][2].replace("$$", "$")
+    prepare = osrm["prepare"]["command"][2].replace("$$", "$")
+    # Each job skips its work only when the marker records the current URL or profile.
+    assert '[ "$(cat region.url 2>/dev/null)" = "$OSRM_PBF_URL" ]' in download
+    assert 'wget -O region.osm.pbf.part "$OSRM_PBF_URL"' in download and "rm -f region.osm.pbf region.ready" in download
+    assert '[ "$(cat region.ready)" = "$OSRM_PROFILE" ]' in prepare
+    assert prepare.index('osrm-extract -p "/opt/$OSRM_PROFILE.lua" region.osm.pbf') < prepare.index(
+        "osrm-partition region.osrm") < prepare.index("osrm-customize region.osrm") < prepare.index("> region.ready")
+    valhalla = resolved_stack(tmp_path, additions, "valhalla")["services"]["valhalla"]["environment"]
+    assert valhalla["tile_urls"] == EXAMPLES["VALHALLA_PBF_URL"] and valhalla["server_threads"] == ""
+    assert (valhalla["use_tiles_ignore_pbf"], valhalla["build_elevation"], valhalla["serve_tiles"]) == (
+        "True", "False", "True")
+    meteo = resolved_stack(tmp_path, additions, "open-meteo")["services"]["open-meteo"]["environment"]
+    assert meteo == {"REMOTE_DATA_DIRECTORY": "https://openmeteo.s3.amazonaws.com/data/", "CACHE_SIZE": "8GB"}
+    tileserver = resolved_stack(tmp_path, additions, "tileserver-gl")["services"]["tileserver"]
+    assert tileserver["environment"]["TILESERVER_GL_ALLOWED_HOSTS"] == "localhost,127.0.0.1"
+    assert "http://127.0.0.1:8080/health" in tileserver["healthcheck"]["test"][-1]
+    martin = resolved_stack(tmp_path, additions, "martin")["services"]
+    password = values["martin"]["MARTIN_DB_PASSWORD"]
+    database = martin["db"]["environment"]
+    assert (database["POSTGRES_DB"], database["POSTGRES_USER"], database["POSTGRES_PASSWORD"]) == ("martin", "martin", password)
+    assert martin["martin"]["command"] == ["--webui", "enable-for-all", f"postgres://martin:{password}@db/martin", "/files"]
+    assert {volume["source"] for volume in martin["martin"]["volumes"]} == {"files"}

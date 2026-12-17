@@ -1,0 +1,32 @@
+name: TileServer GL
+slug: tileserver-gl
+category: Development
+type: compose
+image: maptiler/tileserver-gl:v5.8.0
+compose: stacks/tileserver-gl/docker-compose.yml
+description: >-
+  Map tile server for vector and raster maps from MBTiles and PMTiles files: serves vector tiles, renders raster
+  tiles and static map images on the server with MapLibre GL Native, and offers TileJSON, WMTS and a web viewer
+  for every style and dataset. Works with MapLibre GL JS, Leaflet, OpenLayers, mobile SDKs and GIS tools. With an
+  empty data volume it downloads a small sample of Zurich, so it shows a map right away. No login; it listens on
+  host loopback.
+note: >-
+  Open http://localhost:8080 for the list of styles and datasets. Copy your own .mbtiles or .pmtiles file into the
+  data volume, for example with docker cp planet.mbtiles CONTAINER:/data/, remove the sample file and restart; with
+  no config.json the server serves the first file it finds. For several files, custom styles, fonts and sprites,
+  put a config.json in the volume as described in the configuration documentation. Response URLs use the request
+  host only for the hosts in TILESERVER_ALLOWED_HOSTS and are relative otherwise, so add your domain there when you
+  publish the server, behind an HTTPS proxy. Map data and styles keep their own licences and attribution
+  requirements. Documentation: https://tileserver.readthedocs.io/en/latest/deployment.html and
+  https://tileserver.readthedocs.io/en/latest/config.html
+logo: https://raw.githubusercontent.com/maptiler/tileserver-gl/v5.8.0/public/resources/images/logo.png
+website: https://tileserver.readthedocs.io/en/latest/
+env:
+  - name: TILESERVER_ALLOWED_HOSTS
+    label: Allowed host names
+    description: Comma-separated host names used to build absolute URLs in responses, such as tiles.example.com.
+    default: localhost,127.0.0.1
+  - name: TILESERVER_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the tiles and the web viewer.
+    default: '8080'

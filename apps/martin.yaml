@@ -1,0 +1,36 @@
+name: Martin
+slug: martin
+category: Development
+type: compose
+image: ghcr.io/maplibre/martin:2.1.0
+compose: stacks/martin/docker-compose.yml
+description: >-
+  Fast vector tile server from the MapLibre project: publishes every PostGIS table and view with a geometry column
+  and every tile function as Mapbox Vector Tiles, serves MBTiles and PMTiles files, combines several sources into
+  one tile and generates TileJSON, with a built-in web interface for browsing the sources. Includes private
+  PostgreSQL with PostGIS, whose port is bound to host loopback for loading data; Martin also listens on host
+  loopback, with no login. The bundled PostGIS image is AMD64 only, and Martin needs AVX2 on x86-64.
+note: >-
+  Load data into PostGIS from the host, for example with ogr2ogr -f PostgreSQL
+  "PG:host=127.0.0.1 port=5432 dbname=martin user=martin password=..." roads.geojson, or with osm2pgsql or QGIS,
+  then restart the martin container: it discovers tables and functions at start. The user and database are both
+  named martin. Copy .mbtiles and .pmtiles files into the files volume, for example with docker cp map.pmtiles
+  CONTAINER:/files/, and restart as well. Open http://localhost:3000 for the web interface; tiles are at
+  /SOURCE/{z}/{x}/{y} and the list of sources at /catalog. Use only letters and digits in MARTIN_DB_PASSWORD,
+  because it is part of the connection URL; it applies when the database volume is created. Put an HTTPS proxy in
+  front of the port before publishing it. Documentation: https://maplibre.org/martin/run-with-docker-compose/,
+  https://maplibre.org/martin/sources-pg-tables/ and https://maplibre.org/martin/run-with-docker/
+logo: https://raw.githubusercontent.com/maplibre/martin/martin-v2.1.0/graphics/m.svg
+website: https://maplibre.org/martin/
+env:
+  - name: MARTIN_DB_PASSWORD
+    label: Database password
+    description: Required. Letters and digits only; use openssl rand -hex 32. Applies when the database volume is created.
+  - name: MARTIN_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the tiles and the web interface.
+    default: '3000'
+  - name: MARTIN_DB_PORT
+    label: Local database port
+    description: Free host TCP port bound to 127.0.0.1 for loading data into PostGIS.
+    default: '5432'

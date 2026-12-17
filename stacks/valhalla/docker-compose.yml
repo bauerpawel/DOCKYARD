@@ -1,0 +1,19 @@
+services:
+  valhalla:
+    image: ghcr.io/valhalla/valhalla-scripted:3.9.3
+    restart: unless-stopped
+    environment:
+      tile_urls: ${VALHALLA_PBF_URL:?Set VALHALLA_PBF_URL}
+      server_threads: ${VALHALLA_THREADS:-}
+      use_tiles_ignore_pbf: 'True'
+      build_admins: 'True'
+      build_time_zones: 'True'
+      build_elevation: 'False'
+      build_transit: 'False'
+      serve_tiles: 'True'
+    ports:
+      - 127.0.0.1:${VALHALLA_PORT:-8002}:8002
+    volumes:
+      - custom_files:/custom_files
+volumes:
+  custom_files: {}

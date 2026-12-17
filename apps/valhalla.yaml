@@ -1,0 +1,39 @@
+name: Valhalla
+slug: valhalla
+category: Development
+type: compose
+image: ghcr.io/valhalla/valhalla-scripted:3.9.3
+compose: stacks/valhalla/docker-compose.yml
+description: >-
+  Open-source routing engine for OpenStreetMap data with an HTTP API for turn-by-turn directions with narrative,
+  time-distance matrices, isochrones, map matching and optimised routes. One set of tiles serves every costing
+  model at request time: car, truck, motor scooter, bicycle, pedestrian and more. The official scripted image
+  downloads the extract from the URL you give at first start, builds the routing tiles with the admin and time
+  zone databases and then starts the service. An API only, with no web interface and no login; it listens on host
+  loopback.
+note: >-
+  Choose a region extract in .osm.pbf format, for example from https://download.geofabrik.de/, and start with a
+  small one: the first start builds the tiles, which can take hours and a lot of memory for a large country. Follow
+  the container logs; the API answers once the tiles are built, and later restarts reuse them. If the build is
+  killed for lack of memory, set VALHALLA_THREADS to a lower number. Test it with curl
+  http://localhost:8002/status, then send routes as JSON, for example curl -X POST http://localhost:8002/route -d
+  '{"locations":[{"lat":43.7311,"lon":7.4197},{"lat":43.7384,"lon":7.4246}],"costing":"auto"}' with coordinates
+  inside your region. The extract is downloaded only when the volume has none, so to switch regions remove the
+  custom_files volume. Settings such as route length limits are in valhalla.json in the same volume. The API has
+  no authentication, so put an HTTPS proxy with access control in front of it before publishing the port. Routing
+  data comes from OpenStreetMap under the ODbL and needs attribution. Documentation:
+  https://github.com/valhalla/valhalla/blob/3.9.3/docker/README.md and
+  https://valhalla.github.io/valhalla/api/turn-by-turn/api-reference/
+logo: https://raw.githubusercontent.com/valhalla/valhalla/3.9.3/docs/docs/images/valhalla_logo.svg
+website: https://valhalla.github.io/valhalla/
+env:
+  - name: VALHALLA_PBF_URL
+    label: OpenStreetMap extract URL
+    description: Required. Download URL of an .osm.pbf extract, such as https://download.geofabrik.de/europe/monaco/monaco-latest.osm.pbf.
+  - name: VALHALLA_THREADS
+    label: Threads
+    description: Threads for building tiles and serving requests; empty uses every processor core.
+  - name: VALHALLA_PORT
+    label: Local API port
+    description: Free host TCP port bound to 127.0.0.1 for the routing API.
+    default: '8002'

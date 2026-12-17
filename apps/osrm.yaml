@@ -1,0 +1,45 @@
+name: OSRM
+slug: osrm
+category: Development
+type: compose
+image: ghcr.io/project-osrm/osrm-backend:v26.11.0-debian
+compose: stacks/osrm/docker-compose.yml
+description: >-
+  Open Source Routing Machine: a fast routing engine for OpenStreetMap data with an HTTP API for shortest routes,
+  distance and duration tables, map matching of GPS traces, nearest roads and trip optimisation. At first start a
+  one-shot job downloads the OpenStreetMap extract from the URL you give and another prepares the routing graph for
+  the car, bicycle or foot profile with the multi-level Dijkstra pipeline. An API only, with no web interface and no
+  login; it listens on host loopback.
+note: >-
+  Choose a region extract in .osm.pbf format, for example from https://download.geofabrik.de/, and start with a
+  small one: preparing the graph needs several times the file size in memory and can take hours for a large
+  country. Follow the logs of the download and prepare containers; the API starts once both finish. Test it with
+  curl "http://localhost:5000/route/v1/driving/7.4197,43.7311;7.4246,43.7384?overview=false" using coordinates
+  inside your region, as longitude,latitude. Changing OSRM_PBF_URL downloads the new extract and changing
+  OSRM_PROFILE rebuilds the graph at the next deploy; to refresh the same URL, remove the data volume. The API has
+  no authentication, so put an HTTPS proxy with access control in front of it before publishing the port. Routing
+  data comes from OpenStreetMap under the ODbL and needs attribution. Documentation:
+  https://github.com/Project-OSRM/osrm-backend/blob/v26.11.0/README.md#using-docker and
+  https://github.com/Project-OSRM/osrm-backend/blob/v26.11.0/docs/http.md
+logo: https://raw.githubusercontent.com/Project-OSRM/project-osrm.github.com/65402ca04a9fec80541738f3136e84b99506391c/images/osrm_logo.svg
+website: https://project-osrm.org/
+env:
+  - name: OSRM_PBF_URL
+    label: OpenStreetMap extract URL
+    description: Required. Download URL of an .osm.pbf extract, such as https://download.geofabrik.de/europe/monaco/monaco-latest.osm.pbf.
+  - name: OSRM_PROFILE
+    label: Routing profile
+    description: Means of transport the graph is prepared for; changing it rebuilds the graph.
+    default: car
+    select:
+      - text: Car
+        value: car
+        default: true
+      - text: Bicycle
+        value: bicycle
+      - text: Foot
+        value: foot
+  - name: OSRM_PORT
+    label: Local API port
+    description: Free host TCP port bound to 127.0.0.1 for the routing API.
+    default: '5000'
