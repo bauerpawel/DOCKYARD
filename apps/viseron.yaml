@@ -1,0 +1,33 @@
+name: Viseron
+slug: viseron
+category: Media
+type: compose
+image: roflcoopter/viseron:3.7.0
+compose: stacks/viseron/docker-compose.yml
+description: >-
+  Self-hosted network video recorder with object, motion and face detection: records IP cameras through FFmpeg,
+  keeps event clips, snapshots and timelapses, offers live view through the bundled go2rtc, and is configured in
+  YAML from its web interface. The template turns the login on, so the first visit creates the admin account, and
+  binds the web port to host loopback. Object detection on the processor is demanding; the CUDA, Jetson and other
+  hardware-specific images are separate.
+note: >-
+  Open http://localhost:8888 right after deploying: the first visit shows an onboarding page that creates the
+  admin account. A one-shot init job writes config.yaml with the login turned on (webserver: auth:) only when the
+  config volume has none, so your later changes are kept. Add cameras with the ffmpeg component, a detector such as
+  darknet or mog2, and the nvr component in the Configuration Editor under Settings > Configuration, then save and
+  restart Viseron. Recordings fill the segments volume; set how long they are kept with the storage component. The internal
+  PostgreSQL database lives in the config volume. VAAPI, NVIDIA and Coral acceleration need device access that this
+  template does not grant. Documentation: https://viseron.netlify.app/docs/documentation/installation,
+  https://viseron.netlify.app/docs/documentation/configuration and
+  https://viseron.netlify.app/docs/documentation/configuration/authentication
+logo: https://cdn.jsdelivr.net/gh/selfhst/icons/png/viseron.png
+website: https://viseron.netlify.app/
+env:
+  - name: VISERON_TZ
+    label: Time zone
+    description: IANA time zone for recordings and schedules, for example Europe/Warsaw.
+    default: Etc/UTC
+  - name: VISERON_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web interface.
+    default: '8888'

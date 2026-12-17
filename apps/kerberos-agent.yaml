@@ -1,0 +1,33 @@
+name: Kerberos Agent
+slug: kerberos-agent
+category: Media
+type: compose
+image: kerberos/agent:v3.16.1
+compose: stacks/kerberos-agent/docker-compose.yml
+description: >-
+  Lightweight video surveillance agent from Kerberos.io: connects to one IP camera over RTSP, records continuously
+  or on motion, shows live view and recordings in its web interface, and can forward events to MQTT and recordings
+  to Kerberos Hub or Vault. One deployment serves one camera. Its single account is read from KERBEROS_USERNAME and
+  KERBEROS_PASSWORD at every start, replacing the image default, and the web port is bound to host loopback.
+note: >-
+  Open http://localhost:8080 and sign in with KERBEROS_USERNAME and KERBEROS_PASSWORD; changing either takes effect
+  at the next restart. In the settings, enter the camera's RTSP address, and optionally a sub stream for live view,
+  then choose continuous or motion-based recording, and set the camera's time zone (the image default is
+  Africa/Ceuta). Recordings go to the recordings volume, and auto clean deletes the oldest ones; set a maximum size
+  for them in the settings, or they may fill the disk. The Agent creates its token signing key on first start and keeps it in
+  the config volume. For more cameras, deploy the stack again under another name with another KERBEROS_PORT.
+  Documentation: https://github.com/kerberos-io/agent/blob/v3.16.1/README.md and https://doc.kerberos.io/agent/
+logo: https://raw.githubusercontent.com/kerberos-io/agent/v3.16.1/assets/img/logo.png
+website: https://kerberos.io/
+env:
+  - name: KERBEROS_PASSWORD
+    label: Login password
+    description: Required. Password for the web interface; use openssl rand -base64 24.
+  - name: KERBEROS_USERNAME
+    label: Login username
+    description: Username for the web interface.
+    default: admin
+  - name: KERBEROS_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web interface.
+    default: '8080'

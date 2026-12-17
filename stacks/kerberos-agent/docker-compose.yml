@@ -1,0 +1,17 @@
+services:
+  agent:
+    image: kerberos/agent:v3.16.1
+    restart: unless-stopped
+    environment:
+      # The Agent has a single account, read from these variables at every start.
+      AGENT_USERNAME: ${KERBEROS_USERNAME:-admin}
+      AGENT_PASSWORD: ${KERBEROS_PASSWORD:?Set KERBEROS_PASSWORD}
+    ports:
+      - 127.0.0.1:${KERBEROS_PORT:-8080}:80
+    volumes:
+      - config:/home/agent/data/config
+      - recordings:/home/agent/data/recordings
+
+volumes:
+  config: {}
+  recordings: {}

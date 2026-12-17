@@ -1,0 +1,11 @@
+services:
+  tasmoadmin:
+    image: ghcr.io/tasmoadmin/tasmoadmin:v5.1.2
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:${TASMOADMIN_PORT:-8080}:80
+    volumes:
+      - data:/data
+
+volumes:
+  data: {}

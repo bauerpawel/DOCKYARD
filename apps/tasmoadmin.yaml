@@ -1,0 +1,23 @@
+name: TasmoAdmin
+slug: tasmoadmin
+category: Automation
+type: compose
+image: ghcr.io/tasmoadmin/tasmoadmin:v5.1.2
+compose: stacks/tasmoadmin/docker-compose.yml
+description: >-
+  Web interface for managing devices flashed with Tasmota firmware: finds them by network scan or MQTT discovery,
+  shows their state and sensor data, switches them, and updates firmware on many devices at once. The first visit
+  sets the login, and the web port is bound to host loopback.
+note: >-
+  Open http://localhost:8080 right after deploying and set the username and password on the first visit. Add
+  devices by IP address, with the network scan, or through MQTT discovery after entering your broker in the
+  settings; the container reaches your LAN through Docker's bridge network. Device passwords are encrypted with a
+  key that TasmoAdmin generates in the data volume, so back up the whole volume. Documentation:
+  https://github.com/TasmoAdmin/TasmoAdmin/blob/v5.1.2/README.md
+logo: https://raw.githubusercontent.com/TasmoAdmin/TasmoAdmin/v5.1.2/tasmoadmin/resources/img/favicons/android-chrome-512x512.png
+website: https://github.com/TasmoAdmin/TasmoAdmin
+env:
+  - name: TASMOADMIN_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for the web interface.
+    default: '8080'

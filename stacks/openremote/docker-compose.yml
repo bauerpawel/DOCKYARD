@@ -1,0 +1,57 @@
+services:
+  proxy:
+    image: openremote/proxy:3.2.19.0
+    restart: unless-stopped
+    depends_on:
+      manager:
+        condition: service_healthy
+    ports:
+      # Port 80 answers Let's Encrypt challenges; 8883 is MQTT over TLS for devices.
+      - '80:80'
+      - '443:443'
+      - '8883:8883'
+    environment:
+      # An IP address or a name without a dot gets a self-signed certificate;
+      # a public domain name gets a Let's Encrypt certificate.
+      DOMAINNAMES: ${OPENREMOTE_HOSTNAME:?Set OPENREMOTE_HOSTNAME}
+      LE_EMAIL: ${OPENREMOTE_LE_EMAIL:-}
+    volumes:
+      - proxy-data:/deployment
+
+  postgresql:
+    image: openremote/postgresql:17.11.1.0-slim
+    restart: unless-stopped
+    shm_size: 128mb
+    environment:
+      POSTGRES_PASSWORD: ${OPENREMOTE_DB_PASSWORD:?Set OPENREMOTE_DB_PASSWORD}
+    volumes:
+      - postgresql-data:/var/lib/postgresql/data
+
+  keycloak:
+    image: openremote/keycloak:26.8.2.1
+    restart: unless-stopped
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    environment:
+      KC_DB_PASSWORD: ${OPENREMOTE_DB_PASSWORD:?Set OPENREMOTE_DB_PASSWORD}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${OPENREMOTE_ADMIN_PASSWORD:?Set OPENREMOTE_ADMIN_PASSWORD}
+      KC_HOSTNAME: https://${OPENREMOTE_HOSTNAME:?Set OPENREMOTE_HOSTNAME}/auth
+
+  manager:
+    image: openremote/manager:1.36.0
+    restart: unless-stopped
+    depends_on:
+      keycloak:
+        condition: service_healthy
+    environment:
+      OR_ADMIN_PASSWORD: ${OPENREMOTE_ADMIN_PASSWORD:?Set OPENREMOTE_ADMIN_PASSWORD}
+      OR_DB_PASSWORD: ${OPENREMOTE_DB_PASSWORD:?Set OPENREMOTE_DB_PASSWORD}
+      OR_HOSTNAME: ${OPENREMOTE_HOSTNAME:?Set OPENREMOTE_HOSTNAME}
+    volumes:
+      - manager-data:/storage
+
+volumes:
+  proxy-data: {}
+  postgresql-data: {}
+  manager-data: {}

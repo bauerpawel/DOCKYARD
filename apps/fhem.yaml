@@ -1,0 +1,27 @@
+name: FHEM
+slug: fhem
+category: Automation
+type: compose
+image: ghcr.io/fhem/fhem-minimal-docker:5.6.1-bookworm
+compose: stacks/fhem/docker-compose.yml
+description: >-
+  Perl home automation server with modules for hundreds of protocols and devices, including FS20, HomeMatic, KNX,
+  Z-Wave and MQTT, and the FHEMWEB interface for devices, plots and commands. Uses the official minimal image.
+  FHEMWEB has no password by default and runs any command entered in it, so the port is bound to host loopback.
+note: >-
+  Open http://localhost:8083. Before making the port reachable from other machines, protect FHEMWEB by entering
+  these commands one by one in its command field: define allowedWEB allowed, attr allowedWEB validFor WEB,
+  set allowedWEB basicAuth USER PASSWORD, and save. The configuration is fhem.cfg in the data volume, and logs are
+  in its log folder. USB radio sticks such as a CUL need a device mapping that this template does not include.
+  Documentation: https://github.com/fhem/fhem-docker/blob/v5.6.1/README.md and https://fhem.de/commandref.html
+logo: https://raw.githubusercontent.com/fhem/fhem-mirror/4bcb3dabe7dc1703e9b471a975527ae66231c1c3/fhem/www/images/default/fhemicon.png
+website: https://fhem.de/
+env:
+  - name: FHEM_TZ
+    label: Time zone
+    description: IANA time zone for timers and logs, for example Europe/Warsaw.
+    default: Etc/UTC
+  - name: FHEM_PORT
+    label: Local web port
+    description: Free host TCP port bound to 127.0.0.1 for FHEMWEB.
+    default: '8083'

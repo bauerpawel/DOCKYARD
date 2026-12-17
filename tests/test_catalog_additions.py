@@ -73,6 +73,7 @@ SLUGS = [
     "redash", "mathesar", "datasette", "airflow",
     "mailu", "addy",
     "osrm", "valhalla", "open-meteo", "tileserver-gl", "martin",
+    "viseron", "kerberos-agent", "openremote", "fhem", "tasmoadmin",
 ]
 PHP = shutil.which("php")
 STANDALONE = ROOT / ".venv/docker-compose.exe"
@@ -274,6 +275,8 @@ EXAMPLES = {
     "OSRM_PBF_URL": "https://download.geofabrik.de/europe/monaco/monaco-latest.osm.pbf",
     "VALHALLA_PBF_URL": "https://download.geofabrik.de/europe/andorra/andorra-latest.osm.pbf",
     "VALHALLA_THREADS": "",
+    "OPENREMOTE_HOSTNAME": "iot.example.com",
+    "OPENREMOTE_LE_EMAIL": "",
 }
 
 
@@ -1251,7 +1254,7 @@ def test_required_compose_values_cannot_be_silently_omitted(tmp_path, additions)
         text = (ROOT / app["compose"]).read_text(encoding="utf-8")
         # Escaped $${...} belongs to embedded scripts executed inside containers.
         required = set(re.findall(r"(?<!\$)\$\{([A-Z_0-9]+):\?", text))
-        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane", "multi-scrobbler", "kokoro-fastapi", "chroma", "bolt-diy", "big-agi", "scriberr", "ebook2audiobook", "moneyprinterturbo", "mistral-rs", "local-deep-research", "pegaprox", "datasette", "open-meteo", "tileserver-gl"}, slug
+        assert required or slug in {"myspeed", "olivetin", "libretranslate", "languagetool", "paperless-ai", "fileflows", "dockhand", "zoraxy", "victoriametrics", "kanboard", "owncast", "cleanuparr", "openbao", "blocky", "bytebase", "scrypted", "unpackerr", "invokeai", "cross-seed", "owntracks-recorder", "jaeger", "filebrowser-quantum", "kroki", "vane", "multi-scrobbler", "kokoro-fastapi", "chroma", "bolt-diy", "big-agi", "scriberr", "ebook2audiobook", "moneyprinterturbo", "mistral-rs", "local-deep-research", "pegaprox", "datasette", "open-meteo", "tileserver-gl", "viseron", "fhem", "tasmoadmin"}, slug
         declared = {spec["name"] for spec in app["env"]}
         assert required <= declared, (slug, required - declared)
         for missing in required:
@@ -2667,3 +2670,83 @@ def test_map_batch_resolves_regions_profiles_and_credentials(tmp_path, additions
     assert (database["POSTGRES_DB"], database["POSTGRES_USER"], database["POSTGRES_PASSWORD"]) == ("martin", "martin", password)
     assert martin["martin"]["command"] == ["--webui", "enable-for-all", f"postgres://martin:{password}@db/martin", "/files"]
     assert {volume["source"] for volume in martin["martin"]["volumes"]} == {"files"}
+
+
+NVR_IOT_SLUGS = ["viseron", "kerberos-agent", "openremote", "fhem", "tasmoadmin"]
+
+
+def test_nvr_iot_batch_pins_images_and_limits_ports(additions):
+    stacks = {slug: yaml.safe_load((ROOT / additions[slug]["compose"]).read_text(encoding="utf-8"))["services"]
+              for slug in NVR_IOT_SLUGS}
+    for slug, services in stacks.items():
+        for name, service in services.items():
+            assert ":" in service["image"] and not service["image"].endswith(":latest"), (slug, name)
+            for key in ["build", "privileged", "cap_add", "devices", "network_mode", "ipc", "pid", "user"]:
+                assert key not in service, (slug, name, key)
+            assert all(isinstance(volume, str) and not volume.startswith(("/", ".", "~", "$"))
+                       for volume in service.get("volumes", [])), (slug, name)
+    published = {slug: {name: service["ports"] for name, service in services.items() if service.get("ports")}
+                 for slug, services in stacks.items()}
+    assert published == {
+        "viseron": {"viseron": ["127.0.0.1:${VISERON_PORT:-8888}:8888"]},
+        "kerberos-agent": {"agent": ["127.0.0.1:${KERBEROS_PORT:-8080}:80"]},
+        # Only the proxy is public: HTTP for Let's Encrypt, HTTPS, and MQTT over TLS.
+        "openremote": {"proxy": ["80:80", "443:443", "8883:8883"]},
+        "fhem": {"fhem": ["127.0.0.1:${FHEM_PORT:-8083}:8083"]},
+        "tasmoadmin": {"tasmoadmin": ["127.0.0.1:${TASMOADMIN_PORT:-8080}:80"]},
+    }
+    for slug in ["kerberos-agent", "fhem", "tasmoadmin"]:
+        assert [service["image"] for service in stacks[slug].values()] == [additions[slug]["image"]], slug
+    viseron = stacks["viseron"]
+    assert viseron["viseron"]["image"] == additions["viseron"]["image"]
+    assert viseron["init"]["restart"] == "no" and viseron["init"]["volumes"] == ["config:/config"]
+    assert viseron["viseron"]["depends_on"]["init"]["condition"] == "service_completed_successfully"
+    assert viseron["viseron"]["shm_size"] == "1024mb"
+    openremote = stacks["openremote"]
+    assert openremote["manager"]["image"] == additions["openremote"]["image"]
+    assert [service["image"].split(":")[0] for service in openremote.values()] == [
+        "openremote/proxy", "openremote/postgresql", "openremote/keycloak", "openremote/manager"]
+    assert openremote["proxy"]["depends_on"]["manager"]["condition"] == "service_healthy"
+    assert openremote["manager"]["depends_on"]["keycloak"]["condition"] == "service_healthy"
+    assert openremote["keycloak"]["depends_on"]["postgresql"]["condition"] == "service_healthy"
+    assert openremote["postgresql"]["volumes"] == ["postgresql-data:/var/lib/postgresql/data"]
+    secrets = {slug: {spec["name"] for spec in additions[slug]["env"] if "PASSWORD" in spec["name"]}
+               for slug in NVR_IOT_SLUGS}
+    assert secrets == {"viseron": set(), "kerberos-agent": {"KERBEROS_PASSWORD"},
+                       "openremote": {"OPENREMOTE_ADMIN_PASSWORD", "OPENREMOTE_DB_PASSWORD"},
+                       "fhem": set(), "tasmoadmin": set()}
+    assert all("default" not in spec for slug in NVR_IOT_SLUGS for spec in additions[slug]["env"]
+               if "PASSWORD" in spec["name"])
+
+
+@pytest.mark.skipif(COMPOSE is None, reason="Docker Compose config CLI is not installed")
+def test_nvr_iot_batch_resolves_logins_hosts_and_starting_config(tmp_path, additions):
+    values = {slug: env_for(additions[slug]) for slug in NVR_IOT_SLUGS}
+    viseron = resolved_stack(tmp_path, additions, "viseron")["services"]
+    assert viseron["viseron"]["environment"] == {"TZ": "Etc/UTC"}
+    script = viseron["init"]["command"][2]
+    # The starting configuration is written only once, so later edits survive redeploys.
+    assert script.index("if [ -f /config/config.yaml ]; then exit 0; fi") < script.index("cat > /config/config.yaml")
+    starting = yaml.safe_load(script.split("<<'EOF'\n", 1)[1].split("\nEOF", 1)[0])
+    assert starting == {"webserver": {"auth": None}}
+    agent = resolved_stack(tmp_path, additions, "kerberos-agent")["services"]["agent"]
+    assert agent["environment"] == {"AGENT_USERNAME": "admin",
+                                    "AGENT_PASSWORD": values["kerberos-agent"]["KERBEROS_PASSWORD"]}
+    assert {volume["target"] for volume in agent["volumes"]} == {
+        "/home/agent/data/config", "/home/agent/data/recordings"}
+    openremote = resolved_stack(tmp_path, additions, "openremote")["services"]
+    admin = values["openremote"]["OPENREMOTE_ADMIN_PASSWORD"]
+    database = values["openremote"]["OPENREMOTE_DB_PASSWORD"]
+    assert openremote["proxy"]["environment"] == {"DOMAINNAMES": "iot.example.com", "LE_EMAIL": ""}
+    assert openremote["postgresql"]["environment"] == {"POSTGRES_PASSWORD": database}
+    assert openremote["keycloak"]["environment"] == {
+        "KC_DB_PASSWORD": database, "KC_BOOTSTRAP_ADMIN_PASSWORD": admin,
+        "KC_HOSTNAME": "https://iot.example.com/auth"}
+    assert openremote["manager"]["environment"] == {
+        "OR_ADMIN_PASSWORD": admin, "OR_DB_PASSWORD": database, "OR_HOSTNAME": "iot.example.com"}
+    fhem = resolved_stack(tmp_path, additions, "fhem")["services"]["fhem"]
+    assert fhem["environment"] == {"TZ": "Etc/UTC"}
+    assert [volume["target"] for volume in fhem["volumes"]] == ["/opt/fhem"]
+    tasmoadmin = resolved_stack(tmp_path, additions, "tasmoadmin")["services"]["tasmoadmin"]
+    assert "environment" not in tasmoadmin
+    assert [volume["target"] for volume in tasmoadmin["volumes"]] == ["/data"]
