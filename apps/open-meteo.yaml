@@ -1,0 +1,32 @@
+name: Open-Meteo
+slug: open-meteo
+category: Science & Learning
+type: compose
+image: ghcr.io/open-meteo/open-meteo:1.9.0
+compose: stacks/open-meteo/docker-compose.yml
+description: >-
+  Self-hosted weather API compatible with open-meteo.com: hourly and daily forecasts from national weather services
+  and ECMWF models, with the same query parameters and JSON responses as the public service. Reads weather data
+  directly from the Open-Meteo open-data distribution on AWS and keeps what it fetches in a local cache in its data
+  volume, so no full datasets are downloaded. An API only, with no login; it listens on host loopback. On x86-64 it
+  needs a processor at Intel Skylake level or newer with AVX2; ARM64 is also supported.
+note: >-
+  Test it with curl "http://localhost:8080/v1/forecast?latitude=52.23&longitude=21.01&hourly=temperature_2m"; the
+  first request takes a few seconds while the cache fills. Upstream recommends 8 GB of memory or more and fast
+  storage for the cache; OPEN_METEO_CACHE_SIZE sets the size of the cache file in the data volume. The server checks
+  the remote data for new forecast runs about every two minutes. The API has no authentication, so put an HTTPS proxy
+  with access control in front of it before publishing the port. Weather data is licensed under CC BY 4.0 and needs
+  attribution, and the server code under AGPL-3.0. Documentation:
+  https://github.com/open-meteo/open-meteo/blob/1.9.0/docs/getting-started.md,
+  https://github.com/open-meteo/open-meteo/blob/1.9.0/docs/remote-data.md and https://open-meteo.com/en/docs
+logo: https://raw.githubusercontent.com/open-meteo/open-meteo/1.9.0/Public/apple-touch-icon.png
+website: https://open-meteo.com/
+env:
+  - name: OPEN_METEO_CACHE_SIZE
+    label: Cache size
+    description: Size of the local cache of weather data, such as 8GB or 50GB.
+    default: 8GB
+  - name: OPEN_METEO_PORT
+    label: Local API port
+    description: Free host TCP port bound to 127.0.0.1 for the weather API.
+    default: '8080'

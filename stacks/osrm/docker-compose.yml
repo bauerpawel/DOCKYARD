@@ -1,0 +1,54 @@
+services:
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend:v26.11.0-debian
+    restart: unless-stopped
+    command: [osrm-routed, --algorithm, mld, /data/region.osrm]
+    ports:
+      - 127.0.0.1:${OSRM_PORT:-5000}:5000
+    volumes:
+      - data:/data
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+  prepare:
+    image: ghcr.io/project-osrm/osrm-backend:v26.11.0-debian
+    restart: "no"
+    environment:
+      OSRM_PROFILE: ${OSRM_PROFILE:-car}
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        cd /data
+        if [ -f region.ready ] && [ "$$(cat region.ready)" = "$$OSRM_PROFILE" ]; then exit 0; fi
+        rm -f region.ready region.osrm*
+        osrm-extract -p "/opt/$$OSRM_PROFILE.lua" region.osm.pbf
+        osrm-partition region.osrm
+        osrm-customize region.osrm
+        printf '%s\n' "$$OSRM_PROFILE" > region.ready
+    volumes:
+      - data:/data
+    depends_on:
+      download:
+        condition: service_completed_successfully
+  download:
+    image: alpine:3.23.4
+    restart: "no"
+    environment:
+      OSRM_PBF_URL: ${OSRM_PBF_URL:?Set OSRM_PBF_URL}
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        cd /data
+        if [ -f region.osm.pbf ] && [ "$$(cat region.url 2>/dev/null)" = "$$OSRM_PBF_URL" ]; then exit 0; fi
+        rm -f region.osm.pbf region.ready
+        wget -O region.osm.pbf.part "$$OSRM_PBF_URL"
+        mv region.osm.pbf.part region.osm.pbf
+        printf '%s\n' "$$OSRM_PBF_URL" > region.url
+    volumes:
+      - data:/data
+volumes:
+  data: {}

@@ -1,0 +1,36 @@
+services:
+  martin:
+    image: ghcr.io/maplibre/martin:2.1.0
+    restart: unless-stopped
+    command:
+      - --webui
+      - enable-for-all
+      - postgres://martin:${MARTIN_DB_PASSWORD:?Set MARTIN_DB_PASSWORD}@db/martin
+      - /files
+    ports:
+      - 127.0.0.1:${MARTIN_PORT:-3000}:3000
+    volumes:
+      - files:/files
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgis/postgis:18-3.6
+    platform: linux/amd64
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: martin
+      POSTGRES_USER: martin
+      POSTGRES_PASSWORD: ${MARTIN_DB_PASSWORD:?Set MARTIN_DB_PASSWORD}
+    ports:
+      - 127.0.0.1:${MARTIN_DB_PORT:-5432}:5432
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U martin -d martin"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  database: {}
+  files: {}

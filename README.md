@@ -125,6 +125,11 @@ an anonymous e-mail forwarding service, with the DNS records and open port 25 th
 administrators created from template variables or by the first registration, DKIM keys,
 and why SimpleLogin, Postal, Mox and Maddy were left out.
 
+The [OSRM–Martin setup guide](stacks/catalog-maps7.md) covers two routing engines that
+build their graphs from an OpenStreetMap extract, a self-hosted weather API and two map
+tile servers, with the memory a graph build needs, the data licences that require
+attribution, loading data into PostGIS, and why Nominatim and GraphHopper were left out.
+
 The feed is served through [jsDelivr](https://www.jsdelivr.com/)'s CDN rather than raw.githubusercontent.com directly, for faster, more reliable loading worldwide. The scheduled workflows (below) purge jsDelivr's cache after every rebuild, so Portainer always sees the latest `templates.json` within seconds of a change landing on `main`.
 
 ## The website

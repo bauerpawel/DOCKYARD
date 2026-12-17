@@ -1,0 +1,13 @@
+services:
+  open-meteo:
+    image: ghcr.io/open-meteo/open-meteo:1.9.0
+    restart: unless-stopped
+    environment:
+      REMOTE_DATA_DIRECTORY: https://openmeteo.s3.amazonaws.com/data/
+      CACHE_SIZE: ${OPEN_METEO_CACHE_SIZE:-8GB}
+    ports:
+      - 127.0.0.1:${OPEN_METEO_PORT:-8080}:8080
+    volumes:
+      - data:/app/data
+volumes:
+  data: {}
