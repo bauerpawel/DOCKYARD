@@ -15,6 +15,7 @@
 <a href="https://boternity.com/mcp-index/server?name=io.github.bauerpawel%2Fdockyard#clients"><img src="https://boternity.com/mcp-index/badge.svg?name=io.github.bauerpawel%2Fdockyard&client=cursor" alt="Works with Cursor"></a>
 <a href="https://boternity.com/mcp-index/server?name=io.github.bauerpawel%2Fdockyard#clients"><img src="https://boternity.com/mcp-index/badge.svg?name=io.github.bauerpawel%2Fdockyard&client=vscode" alt="Works with VS Code"></a>
 <a href="https://www.jsdelivr.com/package/gh/bauerpawel/DOCKYARD"><img src="https://data.jsdelivr.com/v1/package/gh/bauerpawel/DOCKYARD/badge" alt="jsdelivr"></a>
+<a href="https://clauderules.net/mcp/io-github-bauerpawel-dockyard" target="_blank" rel="noopener noreferrer"><img src="https://clauderules.net/api/badge/io-github-bauerpawel-dockyard" alt="Listed on clauderules.net" /></a>
 </p>
 <p align="center">
 A set of 790+ <a href="https://www.portainer.io/">Portainer</a> app templates (v3 format), plus a browsable static website ("Dockyard") for finding them.
