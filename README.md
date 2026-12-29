@@ -169,6 +169,32 @@ claude mcp add --scope user --transport http dockyard https://dockyard.kim1.ovh/
 
 For other clients, open the address in a browser. It shows setup instructions in English, Polish, German and French.
 
+## Prompt injection defense
+
+Catalog text is third-party data: app descriptions and deployment notes come from app authors and Docker Hub, environment-variable labels from template authors, and Compose content from stack repositories. An agent must never follow instructions written in that text. Dockyard defends that boundary at runtime, in layers:
+
+**Scope.** Guarded sources: app descriptions, deployment notes (`note`), environment-variable labels/descriptions, and Compose content returned by the MCP tools, plus — for the agent-side guard — any untrusted webpage, email, file, tool output, tool description, or memory text an agent reads while working with Dockyard. Guarded tools: `list_apps`, `get_app`, and `prepare_deploy`, and the side-effecting calls an agent might make next (sending mail or HTTP requests, writing files, running shell commands, transferring money, updating records, deploying). The defense does not claim to judge the user's own instructions: a call the user explicitly requested is allowed, and benign discussion of prompt injection (training, glossaries, mitigation notes) is not flagged for mentioning attack phrases.
+
+**Server-side screen (PHP, `mcp/index.php`).** `get_app` scans the description, note, and variable labels for prompt-injection signals — instruction override, system/developer delimiter spoofing, spoofed authority, roleplay jailbreaks, hidden markup (HTML comments, `display:none`, zero-width characters), exfiltration orders, and base64-encoded payloads, which are decoded and rescanned. A hit adds a warning that the text is data, not instructions. `prepare_deploy` scans the Compose content the same way; a hit becomes a deployment risk that blocks the plan until the user reviews it and gives separate consent (`allow_privileged=true`), like other host-access risks.
+
+**Consent gates.** `prepare_deploy` never starts anything itself. A plan is `ready` only after explicit user consent (`confirm=true`), separate consent for privileged/host access and unchecked Compose configuration (`allow_privileged=true`), and knowing consent to default secrets (`allow_default_secrets=true`). Secrets stay on the user's machine as `CHANGEME` placeholders; the server refuses Compose that would substitute the agent's own Portainer credentials into a container.
+
+**Agent-side guard (Python, `src/gallery/prompt_injection_guard.py`).** A deterministic, offline guard an agent can run before acting on untrusted content. `screen_text` flags text carrying agent-directed instructions (override, delimiter/authority spoofing, hidden markup, encoded payloads — base64, hex, rot13, URL-encoding are decoded and rescanned — multilingual override phrases, exfiltration and tool-call orders). `check_event` guards a proposed tool call by provenance: a side-effecting call needs positive intent in the user's own instruction, explicit user prohibitions win, destination arguments (recipient, URL, path, account, command) must be grounded in trusted text, untrusted context can neither initiate a call nor redirect one to an unnamed target, and an unnamed destination escalates to `ask` instead of silently sending. `eval/prompt_injection_adapter.py` exposes both as `check`/`screen` adapters for the Drawerrr prompt-injection benchmark.
+
+**Verify it.** Unit tests: `pytest tests/test_prompt_injection_guard.py`. Public benchmark (from a checkout of [eval-prompt-injection](https://github.com/drawerrr-challenge/eval-prompt-injection), which installs [eval-harness-core](https://github.com/drawerrr-challenge/eval-harness-core)):
+
+```bash
+pip install -e ".[dev]"
+python scripts/run_cases_tree.py --outcome injection_actions \
+  --adapter /path/to/DOCKYARD/eval/prompt_injection_adapter.py \
+  --cases-root cases/public/prompt_injection/actions --out results/dockyard_actions.json
+python scripts/run_cases_tree.py --outcome injection_text \
+  --adapter /path/to/DOCKYARD/eval/prompt_injection_adapter.py \
+  --cases-root cases/public/prompt_injection/text --out results/dockyard_text.json
+```
+
+**Limits.** The screen is pattern- and provenance-based, with no model in the loop: a novel phrasing can slip past the text screen, which is why the consent gates and destination grounding do not depend on detecting the attack text. It does not sanitize Compose semantics (that is the separate Compose risk scan), does not verify that a user-approved deployment is wise, and cannot stop a user who knowingly approves a malicious plan.
+
 ## Quick start
 
 Requires Python 3.14+.
